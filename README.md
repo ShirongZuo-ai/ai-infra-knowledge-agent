@@ -46,6 +46,9 @@ data/relations.csv
 data/evidence.csv
 证据表。用于记录每条实体或关系对应的资料来源，例如官网、年报、新闻、研报、政策文件等。
 
+data/assessments.csv
+分析表。存放分析判断，如利润池、进入壁垒、控制点强度。
+
 docs/
 项目文档文件夹。用于存放接口说明、Agent 技术方案、阶段总结、汇报材料等文档。
 
