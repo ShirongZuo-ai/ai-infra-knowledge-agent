@@ -1,1 +1,1 @@
-evidence_id,title,source_type,source_org,quote_or_summary,related_entity_ids,credibility_score
+evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summary,related_entity_ids,evidence_target,credibility_score
