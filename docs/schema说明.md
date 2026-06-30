@@ -108,8 +108,8 @@ evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summa
 | `title` | 必填 | 资料标题 | `NVIDIA FY2025 Annual Report` |
 | `source_type` | 必填 | 来源类型，只能从来源类型枚举中选择 | `年报` |
 | `source_org` | 必填 | 来源机构、发布方或媒体名称 | `NVIDIA` |
-| `publish_date` | 可选 | 发布时间，建议用 `YYYY-MM-DD` | `2025-02-26` |
-| `url_or_page` | 可选 | 链接、页码或文件位置 | `https://...`、`第15页` |
+| `publish_date` | 必填 | 发布时间，建议用 `YYYY-MM-DD` | `2025-02-26` |
+| `url_or_page` | 必填 | 链接、页码或文件位置 | `https://...`、`第15页` |
 | `quote_or_summary` | 必填 | 关键摘录或摘要，用于说明证据支持什么 | `年报披露其数据中心业务与GPU产品相关。` |
 | `related_entity_ids` | 必填 | 关联实体 ID，多个值用英文分号分隔 | `company_nvidia;product_gpu` |
 | `evidence_target` | 必填 | 证据支撑对象类型，只能从证据目标枚举中选择 | `企业关系` |
@@ -281,13 +281,5 @@ assess_001,segment_ai_chip,利润池,高,5,AI芯片环节具有较高利润池�
 ## 十二、给各负责人使用方式
 
 | 负责人 | 需要使用的内容 |
-|---|---|
-| 产品与 Schema 负责人 | 维护实体类型、关系类型、分析类型和验收规则 |
-| 产业链结构负责人 | 按 `IndustrySegment` 和 `layer` 填产业链分层 |
-| 企业与技术负责人 | 按 `Company`、`ProductService`、`Technology` 填企业、产品、技术 |
-| 价值链与利润池负责人 | 使用 `CREATES_VALUE_FOR` 关系和 `assessments.csv` 填价值作用、利润池 |
-| 控制点与风险负责人 | 使用 `ControlPoint`、`CONTROLS`、`CONSTRAINS` 和 `assessments.csv` 填控制点、壁垒、风险 |
-| 资料与证据负责人 | 按 `evidence.csv` 填来源、摘要、可信度和支撑对象 |
-| 数据工程负责人 | 按四张表生成可被前端和后端读取的数据文件 |
 | 前端与可视化负责人 | 使用 `layer`、`segment`、`relation_type`、`assessment_type` 做框架图、搜索、详情和分析视图 |
 | 后端与 Agent 负责人 | 使用 `relations.csv`、`evidence.csv`、`assessments.csv` 做问答、推荐和证据追溯 |
