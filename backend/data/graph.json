@@ -1,0 +1,139 @@
+{
+  "nodes": [
+    {
+      "id": "company_nvidia",
+      "name": "NVIDIA",
+      "type": "Company",
+      "layer": "上游基础层",
+      "segment": "AI芯片/GPU",
+      "summary": "全球主要 GPU 和 AI 加速芯片企业，为 AI 训练和推理提供核心算力硬件。",
+      "evidence_ids": ["ev_001"]
+    },
+    {
+      "id": "product_gpu",
+      "name": "GPU",
+      "type": "Product",
+      "layer": "上游基础层",
+      "segment": "AI芯片/GPU",
+      "description": "用于并行计算的核心加速芯片，是 AI 训练、推理和高性能计算的重要硬件基础。",
+      "evidence_id": "ev_001"
+    },
+    {
+      "id": "company_inspur",
+      "name": "浪潮信息",
+      "type": "Company",
+      "layer": "中游设施层",
+      "segment": "AI服务器",
+      "summary": "AI 服务器和算力基础设施供应商，面向数据中心和智算中心提供服务器产品。",
+      "evidence_ids": ["ev_002"]
+    },
+    {
+      "id": "product_ai_server",
+      "name": "AI服务器",
+      "type": "Product",
+      "layer": "中游设施层",
+      "segment": "AI服务器",
+      "summary": "承载 GPU 等加速芯片的服务器设备，是智算中心建设的关键硬件。",
+      "evidence_ids": ["ev_002"]
+    },
+    {
+      "id": "infra_data_center",
+      "name": "数据中心",
+      "type": "Infrastructure",
+      "layer": "中游设施层",
+      "segment": "数据中心",
+      "summary": "集中部署服务器、网络、电力和制冷系统的基础设施，是 AI 算力运行的重要载体。",
+      "evidence_ids": ["ev_003"]
+    },
+    {
+      "id": "tech_liquid_cooling",
+      "name": "液冷技术",
+      "type": "Technology",
+      "layer": "支撑生态层",
+      "segment": "散热与能耗管理",
+      "summary": "通过液体介质提升高密度算力设备散热效率，缓解 AI 数据中心能耗和散热压力。",
+      "evidence_ids": ["ev_003"]
+    }
+  ],
+  "edges": [
+    {
+      "id": "rel_001",
+      "source": "company_nvidia",
+      "target": "product_gpu",
+      "type": "PRODUCES",
+      "name": "生产/提供",
+      "summary": "NVIDIA 提供 GPU 等 AI 加速芯片产品。",
+      "confidence": 5,
+      "evidence_ids": ["ev_001"]
+    },
+    {
+      "id": "rel_002",
+      "source": "product_gpu",
+      "target": "product_ai_server",
+      "type": "SUPPLIES_TO",
+      "name": "供应给",
+      "summary": "GPU 作为核心加速部件，被集成到 AI 服务器中。",
+      "confidence": 4,
+      "evidence_ids": ["ev_001", "ev_002"]
+    },
+    {
+      "id": "rel_003",
+      "source": "company_inspur",
+      "target": "product_ai_server",
+      "type": "PRODUCES",
+      "name": "生产/提供",
+      "description": "浪潮信息提供 AI 服务器等算力基础设施产品。",
+      "confidence": 4,
+      "evidence_id": "ev_002"
+    },
+    {
+      "id": "rel_004",
+      "source": "tech_liquid_cooling",
+      "target": "infra_data_center",
+      "type": "APPLIES_TO",
+      "name": "应用于",
+      "summary": "液冷技术可应用于高密度数据中心，用于提升散热效率和能耗管理能力。",
+      "confidence": 4,
+      "evidence_ids": ["ev_003"]
+    },
+    {
+      "id": "rel_005",
+      "source": "product_ai_server",
+      "target": "infra_data_center",
+      "type": "SUPPORTS",
+      "name": "支撑",
+      "summary": "AI 服务器部署在数据中心或智算中心中，为 AI 应用提供算力支撑。",
+      "confidence": 4,
+      "evidence_ids": ["ev_002", "ev_003"]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "title": "NVIDIA 数据中心业务与 GPU 产品资料",
+      "source_type": "官网/年报",
+      "source_org": "NVIDIA",
+      "summary": "公开资料显示，NVIDIA 数据中心业务与 GPU、AI 加速计算产品密切相关。",
+      "related_node_ids": ["company_nvidia", "product_gpu"],
+      "credibility_score": 5
+    },
+    {
+      "id": "ev_002",
+      "title": "浪潮信息 AI 服务器产品资料",
+      "source_type": "官网/公告",
+      "source_org": "浪潮信息",
+      "summary": "公开资料显示，浪潮信息提供 AI 服务器等算力基础设施产品。",
+      "related_node_ids": ["company_inspur", "product_ai_server"],
+      "credibility_score": 4
+    },
+    {
+      "id": "ev_003",
+      "title": "数据中心液冷与能耗管理资料",
+      "source_type": "研报/新闻",
+      "source_org": "行业公开资料",
+      "summary": "行业资料普遍认为，高密度 AI 数据中心需要更高效的散热和能耗管理方案，液冷是重要技术方向之一。",
+      "related_node_ids": ["infra_data_center", "tech_liquid_cooling"],
+      "credibility_score": 4
+    }
+  ]
+}
