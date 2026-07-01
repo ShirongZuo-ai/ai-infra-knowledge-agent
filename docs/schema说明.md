@@ -108,7 +108,7 @@ evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summa
 | `title` | 必填 | 资料标题 | `NVIDIA FY2025 Annual Report` |
 | `source_type` | 必填 | 来源类型，只能从来源类型枚举中选择 | `年报` |
 | `source_org` | 必填 | 来源机构、发布方或媒体名称 | `NVIDIA` |
-| `publish_date` | 必填 | 发布时间，建议用 `YYYY-MM-DD` | `2025-02-26` |
+| `publish_date` | 可选 | 发布时间，建议用 `YYYY-MM-DD` | `2025-02-26` |
 | `url_or_page` | 必填 | 链接、页码或文件位置 | `https://...`、`第15页` |
 | `quote_or_summary` | 必填 | 关键摘录或摘要，用于说明证据支持什么 | `年报披露其数据中心业务与GPU产品相关。` |
 | `related_entity_ids` | 必填 | 关联实体 ID，多个值用英文分号分隔 | `company_nvidia;product_gpu` |
