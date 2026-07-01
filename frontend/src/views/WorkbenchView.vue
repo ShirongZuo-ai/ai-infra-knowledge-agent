@@ -1,0 +1,130 @@
+<template>
+  <el-config-provider>
+    <main class="workbench">
+      <header class="workbench-header">
+        <div class="brand-block">
+          <div class="brand-mark">AI</div>
+          <div>
+            <h1>AI 基建产业链知识图谱</h1>
+            <p>产业链分层、主体关系、证据追溯与 Agent 问答工作台</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <el-select model-value="AI基建" size="large" class="industry-select" disabled>
+            <el-option label="AI基建" value="AI基建" />
+          </el-select>
+          <el-button :icon="Refresh" :loading="loading" @click="initialize">刷新数据</el-button>
+          <el-tag :type="health?.status === 'ok' ? 'success' : 'warning'" effect="light">
+            {{ health?.status === 'ok' ? '后端在线' : '等待后端' }}
+          </el-tag>
+        </div>
+      </header>
+
+      <section class="metrics-row">
+        <MetricCard label="节点" :value="metrics.nodes" hint="产业主体" :icon="Grid" />
+        <MetricCard label="关系" :value="metrics.edges" hint="上下游连接" :icon="Connection" />
+        <MetricCard label="证据" :value="metrics.evidence" hint="来源追溯" :icon="DocumentChecked" />
+        <MetricCard label="层级" :value="metrics.layers" hint="产业分层" :icon="DataLine" />
+      </section>
+
+      <section class="workspace-grid">
+        <LayerSidebar
+          :layer-groups="layerGroups"
+          :selected-node-id="selectedNodeId"
+          @select-node="selectNode"
+        />
+
+        <section class="workspace-main">
+          <SearchCommand
+            :query="searchQuery"
+            :result="searchResult"
+            :loading="searching"
+            @search="runSearch"
+            @clear="clearSearch"
+            @select-node="selectNode"
+          />
+
+          <el-card class="main-card" shadow="never">
+            <el-tabs v-model="activeMainTab" class="main-tabs">
+              <el-tab-pane label="产业地图" name="map">
+                <IndustryMap
+                  v-loading="loading"
+                  :layer-groups="layerGroups"
+                  :selected-node-id="selectedNodeId"
+                  @select-node="selectNode"
+                />
+              </el-tab-pane>
+              <el-tab-pane label="关系网络" name="network">
+                <RelationNetwork
+                  :graph="graph"
+                  :selected-node-id="selectedNodeId"
+                  :active="activeMainTab === 'network'"
+                  @select-node="selectNode"
+                />
+              </el-tab-pane>
+            </el-tabs>
+          </el-card>
+        </section>
+
+        <section class="workspace-right">
+          <NodeDetailPanel :node="selectedNode" :detail="nodeDetail" :loading="detailLoading" />
+          <AgentPanel
+            :result="askResult"
+            :loading="asking"
+            @ask="ask"
+            @select-node="selectNode"
+          />
+        </section>
+      </section>
+    </main>
+  </el-config-provider>
+</template>
+
+<script setup lang="ts">
+import {
+  Connection,
+  DataLine,
+  DocumentChecked,
+  Grid,
+  Refresh,
+} from '@element-plus/icons-vue';
+import { onMounted, ref } from 'vue';
+
+import AgentPanel from '@/components/AgentPanel.vue';
+import IndustryMap from '@/components/IndustryMap.vue';
+import LayerSidebar from '@/components/LayerSidebar.vue';
+import MetricCard from '@/components/MetricCard.vue';
+import NodeDetailPanel from '@/components/NodeDetailPanel.vue';
+import RelationNetwork from '@/components/RelationNetwork.vue';
+import SearchCommand from '@/components/SearchCommand.vue';
+import { useGraphWorkbench } from '@/composables/useGraphWorkbench';
+
+const activeMainTab = ref('map');
+
+const {
+  loading,
+  searching,
+  detailLoading,
+  asking,
+  health,
+  graph,
+  selectedNode,
+  selectedNodeId,
+  nodeDetail,
+  searchQuery,
+  searchResult,
+  askResult,
+  layerGroups,
+  metrics,
+  initialize,
+  selectNode,
+  runSearch,
+  clearSearch,
+  ask,
+} = useGraphWorkbench();
+
+onMounted(() => {
+  initialize();
+});
+</script>
