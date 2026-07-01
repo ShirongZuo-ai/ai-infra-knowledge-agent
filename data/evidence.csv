@@ -1,4 +1,12 @@
 evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summary,related_entity_ids,evidence_target,credibility_score
+ev_001,英伟达2026财年全年营收2159亿美元同比增长65%,新闻,bianews,2026-02-26,https://www.bianews.com,2026财年全年总营收达2159亿美元同比增长65%；净利润1200亿美元同比增长67%。,segment_ai_chip;segment_ai_chip,企业财务,4
+ev_002,英伟达2026财年Q2数据中心业务收入411亿美元,研报,mystockhk,2026-08-15,https://www.mystockhk.com,2026财年Q2数据中心业务收入411亿美元同比增长56%；计算GPU收入338.4亿美元Blackwell贡献超270亿美元。,segment_ai_chip;segment_ai_chip,企业财务,3
+ev_003,英伟达2026财年Q1数据中心收入391亿美元Blackwell贡献70%,新闻,每日经济新闻,2026-05-28,https://www.nbd.com.cn,2026财年Q1数据中心收入391亿美元；Blackwell芯片贡献数据中心收入70%。,segment_ai_chip;segment_ai_chip,企业财务,4
+ev_004,英伟达GTC大会公布Blackwell+Rubin至2026年底合计出货2000万颗,新闻,finet.hk,2025-10-29,https://www.finet.hk,Blackwell+Rubin至2026年底将合计出货2000万颗带来5000亿美元收入；截至目前Blackwell已出货600万颗。[reference:0],segment_ai_chip;segment_ai_chip,企业财务,3
+ev_005,英伟达2026财年Q4数据中心营收750亿美元同比增长92%,研报,华南永昌证券,2026-05-21,https://ovs.entrust.com.tw,截至4月26日一季数据中心营收750亿美元年增92%；GB300和VL72需求强劲。[reference:1],segment_ai_chip;segment_ai_chip,企业财务,4
+ev_006,2025年中国AI芯片市场规模达2600亿元同比增长82%,研报,Bernstein,2026-05-29,https://www.semi.org.cn,2025年中国AI芯片市场规模达2600亿元同比增长82%；Bernstein预计2026年突破3800亿元。[reference:2],segment_ai_chip,产业链划分,4
+ev_007,2025年上半年中国加速服务器AI芯片出货超190万张,研报,IDC,2025-10-15,https://www.idc.com,2025上半年中国加速（AI芯片）服务器市场规模达160亿美元出货超190万张；英伟达约占62%国产AI芯片约占35%。[reference:3],segment_ai_chip,产业链划分,4
+ev_008,2025年中国AI计算加速芯片市场规模预计达2398亿元,研报,中商产业研究院,2025-11-03,https://www.askci.com,2025年中国AI计算加速芯片市场规模将达到2398亿元；加速芯片主要类型包括GPU、ASIC、FPGA及NPU。[reference:4],segment_ai_chip,产业链划分,3
 ev_101,Data Centers Built for Advanced AI Reasoning,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/,NVIDIA官网将data center GPUs HGX networking和cluster管理纳入AI数据中心平台范围 可作为AI芯片和智算中心环节划分的依据,segment_ai_chip;segment_intelligent_compute_center,产业链划分,5
 ev_102,Intel Xeon 6 with P-Core Processors,官网,Intel,,https://www.intel.com/content/www/us/en/products/details/processors/xeon.html,Intel官网将Xeon 6定义为server data center and AI processors 并强调其适用于AI和HPC工作负载 可支撑CPU环节定义,segment_cpu_dpu_npu,产业链划分,5
 ev_103,High-bandwidth memory HBM,官网,Micron,,https://www.micron.com/products/memory/hbm,Micron官网将HBM列在Memory产品线下 并将AI data center与data center and servers作为应用方向 可支撑存储与内存环节定义,segment_memory_storage,产业链划分,5
