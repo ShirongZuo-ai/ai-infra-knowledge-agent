@@ -12,7 +12,7 @@ def _contains_keyword(values: List[Any], keyword: str) -> bool:
 def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str, Any]:
     keyword = query.strip()
     if not keyword:
-        return {"query": query, "nodes": [], "edges": [], "evidence": []}
+        return {"query": query, "nodes": [], "edges": [], "evidence": [], "assessments": []}
 
     nodes = [
         node
@@ -50,6 +50,21 @@ def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str
         if _contains_keyword([item.get("title"), item.get("summary"), item.get("description")], keyword)
     ]
 
+    assessments = [
+        item
+        for item in graph.get("assessments", [])
+        if _contains_keyword(
+            [
+                item.get("target_entity_id"),
+                item.get("type"),
+                item.get("value_level"),
+                item.get("summary"),
+                item.get("basis"),
+            ],
+            keyword,
+        )
+    ]
+
     matched_node_ids = {node["id"] for node in nodes}
     matched_evidence_ids = {item["id"] for item in evidence}
 
@@ -62,6 +77,15 @@ def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str
     for node in nodes:
         matched_evidence_ids.update(node.get("evidence_ids", []))
 
+    for assessment in graph.get("assessments", []):
+        if assessment.get("target_entity_id") in matched_node_ids:
+            if assessment not in assessments:
+                assessments.append(assessment)
+            matched_evidence_ids.update(assessment.get("evidence_ids", []))
+
+    for assessment in assessments:
+        matched_evidence_ids.update(assessment.get("evidence_ids", []))
+
     for item in graph["evidence"]:
         if item["id"] in matched_evidence_ids and item not in evidence:
             evidence.append(item)
@@ -71,4 +95,5 @@ def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str
         "nodes": nodes,
         "edges": edges,
         "evidence": evidence,
+        "assessments": assessments,
     }

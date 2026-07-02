@@ -1,1 +1,36 @@
 assessment_id,target_entity_id,assessment_type,value_level,score,summary,basis,evidence_ids
+assess_001,segment_ai_chip,利润池,高,5,AI芯片/GPU环节利润池高,NVIDIA数据中心平台覆盖GPU CPU 网络和软件生态 年报入口可核验其AI计算业务财务表现 说明该环节商业价值集中,ev_201;ev_213
+assess_002,segment_ai_chip,控制点强度,高,5,AI芯片/GPU是算力基础设施核心控制点,高端GPU和NVLink等互联技术直接决定训练推理性能和生态绑定能力,ev_201;ev_202
+assess_003,segment_cpu_dpu_npu,价值作用,高,4,CPU/DPU/NPU为AI服务器提供通用计算 网络卸载和安全基础,Intel Xeon定位服务器数据中心AI处理器 NVIDIA BlueField DPU提供网络存储和安全卸载能力,ev_204;ev_201
+assess_004,segment_cpu_dpu_npu,进入壁垒,高,4,服务器级处理器进入壁垒高,该环节涉及处理器架构 企业级可靠性 安全能力和数据中心生态适配,ev_204
+assess_005,segment_memory_storage,控制点强度,高,5,HBM和高速存储是大模型训练推理的重要性能控制点,Micron说明HBM面向AI和HPC 且HBM4带宽和能效提升可缓解数据吞吐瓶颈,ev_205
+assess_006,segment_memory_storage,利润池,高,5,高带宽内存环节具备较高利润池潜力,大模型工作负载持续拉动高带宽低功耗内存需求 先进HBM供给能力稀缺,ev_205
+assess_007,segment_network_optics,价值作用,高,5,网络与光模块决定大规模AI集群训练效率,NVIDIA将网络定义为AI数据中心基础设施 并列出InfiniBand Spectrum-X和400G/800G互联能力,ev_203
+assess_008,segment_network_optics,控制点强度,高,4,高速互联是AI集群扩展的关键控制点,跨GPU和跨机柜通信性能影响集群利用率和训练效率 Spectrum-X和InfiniBand体现技术门槛,ev_203
+assess_009,segment_cooling,进入壁垒,中,4,散热与液冷环节进入壁垒中高,AI数据中心功率密度提升使集成冷却设计 运维和能效能力成为交付门槛,ev_206;ev_210
+assess_010,segment_cooling,风险水平,高,4,散热不足会直接影响数据中心可用性和扩容能力,Schneider数据中心方案将冷却和电力管理列为核心基础设施 IEA报告关注AI能源需求,ev_206;ev_210
+assess_011,segment_power,控制点强度,高,5,电力设备和供电能力是AI数据中心核心控制点,数据中心对可用电力需求上升 供配电 UPS和能源管理直接约束机柜密度与扩容,ev_206;ev_210
+assess_012,segment_power,风险水平,高,5,电力供应和能源成本是AI基建高风险项,IEA将AI能源需求 供给和能源安全列为专门议题 数据中心方案也强调电力管理,ev_210;ev_206
+assess_013,segment_ai_server,价值作用,高,5,AI服务器是上游芯片 内存和网络能力的整机承载层,HGX平台面向多GPU AI和HPC工作负载 集成GPU CPU互联和软件栈,ev_202;ev_201
+assess_014,segment_ai_server,利润池,中,3,AI服务器利润池中等偏高但受核心芯片和客户议价影响,整机环节创造集成交付价值 但关键利润和控制力更多集中在GPU 网络和软件生态,ev_202;ev_201
+assess_015,segment_data_center,进入壁垒,高,4,数据中心建设进入壁垒高,该环节需要机房 电力 冷却 安全 网络连接和云生态资源 Equinix拥有全球AI-ready数据中心网络,ev_207;ev_206
+assess_016,segment_data_center,风险水平,高,4,数据中心面临能源 选址和运维可靠性风险,IEA关注AI能源需求与供应 Equinix强调全球AI-ready机房和生态连接能力,ev_210;ev_207
+assess_017,segment_intelligent_compute_center,市场空间,高,5,智算中心市场空间高,AI训练推理需要全栈AI工厂和大规模集群管理能力 政策也鼓励算力资源协同共享,ev_201;ev_208;ev_212
+assess_018,segment_intelligent_compute_center,进入壁垒,高,5,智算中心建设壁垒高,高性能GPU服务器 网络 电力冷却 运维调度和合规要求需要系统集成能力,ev_201;ev_206;ev_208
+assess_019,segment_compute_scheduling,价值作用,高,4,算力调度平台提升集群利用率和成本效率,Base Command Manager支持AI集群配置 管理 监控和按需云集群 成为调度运维核心工具,ev_208
+assess_020,segment_compute_scheduling,控制点强度,中,3,算力调度平台具备中等控制点强度,平台能影响资源利用和成本 但通常依赖底层GPU集群 云资源和客户工作负载,ev_208;ev_212
+assess_021,segment_integration_ops,合作价值,中,3,集成与运维是AI基础设施落地的必要协作环节,Schneider提供数据中心基础设施和DCIM能力 NVIDIA BCM覆盖端到端集群运营,ev_206;ev_208
+assess_022,segment_integration_ops,风险水平,中,3,集成运维风险来自复杂异构环境和持续可用性要求,AI集群从少量节点到大规模部署都需要自动化管理监控和稳定发布,ev_208
+assess_023,segment_cloud_compute,市场空间,高,5,云算力服务市场空间高,企业可通过云GPU和机器学习平台获取弹性训练推理能力 无需自建物理数据中心,ev_209;ev_201
+assess_024,segment_cloud_compute,利润池,中,4,云算力服务利润池中高但资本开支压力大,云平台通过弹性GPU训练推理收费创造价值 但底层算力采购和能耗成本较高,ev_209;ev_210
+assess_025,segment_model_platform,市场空间,高,5,大模型平台市场空间高,PAI覆盖数据标注 模型构建 训练 优化 推理部署和资产管理 支撑企业级AI工程化,ev_209
+assess_026,segment_model_platform,控制点强度,中,4,大模型平台具备中等偏高控制点强度,平台掌握模型部署 数据资产 生命周期管理和运维监控入口 但仍依赖底层算力和模型生态,ev_209
+assess_027,segment_ai_app_company,合作价值,高,4,AI应用企业是算力和模型能力商业化落地的关键合作方,PAI页面展示AI工程能力可应用于多行业场景 应用企业承接客户需求并形成解决方案,ev_209;ev_212
+assess_028,segment_industry_customer,市场空间,高,4,行业客户是AI基建需求兑现的终端采购方,生成式AI政策鼓励各行业各领域创新应用 云平台也提供面向企业的建模训练部署能力,ev_212;ev_209
+assess_029,segment_application_scenario,价值作用,高,4,终端应用场景决定AI基建价值是否被业务吸收,政策鼓励优化应用场景和构建应用生态 平台工具覆盖从数据到部署的AI工程流程,ev_212;ev_209
+assess_030,segment_policy_regulation,风险水平,高,5,政策监管对AI基建和模型服务影响高,生成式AI服务需遵守安全评估 算法备案 个人信息保护和训练数据质量等要求,ev_212
+assess_031,segment_capital_investment,进入壁垒,高,4,大规模AI数据中心和算力平台资本壁垒高,AI-ready数据中心网络和全栈AI平台需要持续建设机房 服务器 网络和能源基础设施,ev_207;ev_213
+assess_032,segment_energy_low_carbon,控制点强度,高,5,绿色低碳能源能力是可扩展算力控制点,IEA关注AI能源需求和气候影响 Schneider数据中心方案强调高效韧性的电力与能源管理,ev_210;ev_206
+assess_033,segment_data_resources,控制点强度,高,5,数据资源是模型训练与持续优化关键控制点,政策推动公共训练数据资源建设 PAI提供数据集 模型 镜像和输出数据的生命周期管理,ev_212;ev_209
+assess_034,segment_security_compliance,风险水平,高,5,安全合规是AI平台与数据中心的硬约束,NIST AI RMF强调AI风险管理 网信办办法规定安全评估 算法备案和个人信息保护义务,ev_211;ev_212
+assess_035,segment_security_compliance,合作价值,中,4,安全合规能力可成为基础设施服务差异化能力,NVIDIA数据中心方案包含Confidential Computing NIST风险框架也强调可信AI设计和评估,ev_214;ev_211
