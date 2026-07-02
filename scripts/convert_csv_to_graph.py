@@ -301,43 +301,45 @@ def convert(args):
     entity_fields, entities = read_csv(DATA_DIR / "entities.csv")
     relation_fields, relations = read_csv(DATA_DIR / "relations.csv")
     evidence_fields, evidence_rows = read_csv(DATA_DIR / "evidence.csv")
-    assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
 
     validate_fields(entity_fields, "entities.csv")
     validate_fields(relation_fields, "relations.csv")
     validate_fields(evidence_fields, "evidence.csv")
-    validate_fields(assessment_fields, "assessments.csv")
 
     require_unique(entities, "entity_id", "entities.csv")
     require_unique(relations, "relation_id", "relations.csv")
     require_unique(evidence_rows, "evidence_id", "evidence.csv")
-    require_unique(assessments, "assessment_id", "assessments.csv")
 
     if not evidence_rows:
         warnings.append("evidence.csv 只有表头，没有数据行。")
-    if not assessments:
-        warnings.append("assessments.csv 只有表头，没有数据行。")
 
     entity_ids = {(row.get("entity_id") or "").strip() for row in entities}
     evidence_ids = {(row.get("evidence_id") or "").strip() for row in evidence_rows}
 
     validate_relation_refs(relations, entity_ids)
     validate_evidence_related_refs(evidence_rows, entity_ids)
-    validate_assessment_refs(assessments, entity_ids)
     validate_evidence_refs(entities, "entity_id", "entities.csv", evidence_ids)
     validate_evidence_refs(relations, "relation_id", "relations.csv", evidence_ids)
-    validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids)
 
     warn_empty_evidence_ids(entities, "entity_id", "entities.csv", warnings)
     warn_empty_evidence_ids(relations, "relation_id", "relations.csv", warnings)
-    warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
 
     graph = {
         "nodes": convert_entities(entities, args.normalize_layer, args.normalize_entity_type),
         "edges": convert_relations(relations),
         "evidence": convert_evidence(evidence_rows),
-        "assessments": convert_assessments(assessments),
     }
+
+    if args.include_assessments:
+        assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
+        validate_fields(assessment_fields, "assessments.csv")
+        require_unique(assessments, "assessment_id", "assessments.csv")
+        if not assessments:
+            warnings.append("assessments.csv 只有表头，没有数据行。")
+        validate_assessment_refs(assessments, entity_ids)
+        validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids)
+        warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
+        graph["assessments"] = convert_assessments(assessments)
 
     output_path = args.output.resolve()
     if output_path == BACKEND_GRAPH and not args.overwrite_graph:
@@ -354,7 +356,11 @@ def convert(args):
     print(f"节点数：{len(graph['nodes'])}")
     print(f"关系数：{len(graph['edges'])}")
     print(f"证据数：{len(graph['evidence'])}")
-    print(f"分析判断数：{len(graph['assessments'])}")
+    if "assessments" in graph:
+        print(f"分析判断数：{len(graph['assessments'])}")
+    else:
+        print()
+        # print("分析判断：未写入 graph.json（assessments.csv 单独保留）")
     print(f"警告数：{len(warnings)}")
     for warning in warnings:
         print(f"警告：{warning}")
@@ -374,6 +380,11 @@ def parse_args():
         "--overwrite-graph",
         action="store_true",
         help="当 --output 指向 backend/data/graph.json 时，允许覆盖该文件。",
+    )
+    parser.add_argument(
+        "--include-assessments",
+        action="store_true",
+        help="可选：将 assessments.csv 也写入 graph.json。默认不写入，保持当前 API 说明格式。",
     )
     parser.add_argument(
         "--normalize-layer",

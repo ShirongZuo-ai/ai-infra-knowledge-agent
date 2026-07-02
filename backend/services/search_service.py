@@ -12,7 +12,10 @@ def _contains_keyword(values: List[Any], keyword: str) -> bool:
 def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str, Any]:
     keyword = query.strip()
     if not keyword:
-        return {"query": query, "nodes": [], "edges": [], "evidence": [], "assessments": []}
+        result = {"query": query, "nodes": [], "edges": [], "evidence": []}
+        if "assessments" in graph:
+            result["assessments"] = []
+        return result
 
     nodes = [
         node
@@ -90,10 +93,12 @@ def search_graph(graph: Dict[str, List[Dict[str, Any]]], query: str) -> Dict[str
         if item["id"] in matched_evidence_ids and item not in evidence:
             evidence.append(item)
 
-    return {
+    result = {
         "query": query,
         "nodes": nodes,
         "edges": edges,
         "evidence": evidence,
-        "assessments": assessments,
     }
+    if "assessments" in graph:
+        result["assessments"] = assessments
+    return result

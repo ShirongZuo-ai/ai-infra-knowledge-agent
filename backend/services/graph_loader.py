@@ -80,7 +80,7 @@ def _normalize_assessment(item: Dict[str, Any]) -> Dict[str, Any]:
 
 def load_graph() -> Dict[str, List[Dict[str, Any]]]:
     if not GRAPH_PATH.exists() or GRAPH_PATH.stat().st_size == 0:
-        return {"nodes": [], "edges": [], "evidence": [], "assessments": []}
+        return {"nodes": [], "edges": [], "evidence": []}
 
     with GRAPH_PATH.open("r", encoding="utf-8") as file:
         raw_graph = json.load(file)
@@ -88,14 +88,17 @@ def load_graph() -> Dict[str, List[Dict[str, Any]]]:
     nodes = raw_graph.get("nodes") or raw_graph.get("entities") or []
     edges = raw_graph.get("edges") or raw_graph.get("relations") or []
     evidence = raw_graph.get("evidence") or []
-    assessments = raw_graph.get("assessments") or []
 
-    return {
+    graph = {
         "nodes": [_normalize_node(node) for node in nodes],
         "edges": [_normalize_edge(edge) for edge in edges],
         "evidence": [_normalize_evidence(item) for item in evidence],
-        "assessments": [_normalize_assessment(item) for item in assessments],
     }
+    if "assessments" in raw_graph:
+        graph["assessments"] = [
+            _normalize_assessment(item) for item in raw_graph.get("assessments", [])
+        ]
+    return graph
 
 
 def get_node_detail(node_id: str) -> Dict[str, Any]:
@@ -131,17 +134,19 @@ def get_node_detail(node_id: str) -> Dict[str, Any]:
     )
     assessments = [
         assessment
-        for assessment in graph["assessments"]
+        for assessment in graph.get("assessments", [])
         if assessment["target_entity_id"] == node_id
     ]
     for assessment in assessments:
         evidence_ids.update(assessment.get("evidence_ids", []))
 
-    return {
+    detail = {
         "node": node,
         "related_edges": related_edges,
         "upstream_nodes": upstream_nodes,
         "downstream_nodes": downstream_nodes,
-        "assessments": assessments,
         "evidence": [evidence_by_id[item_id] for item_id in evidence_ids if item_id in evidence_by_id],
     }
+    if assessments:
+        detail["assessments"] = assessments
+    return detail

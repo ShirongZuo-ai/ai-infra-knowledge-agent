@@ -149,129 +149,129 @@
 </g>
 <g class="nodes">
 <g class="node">
-  <title>AI芯片/GPU｜AI训练和推理的核心加速芯片环节｜利润池:高</title>
+  <title>AI芯片/GPU｜AI训练和推理的核心加速芯片环节｜</title>
   <circle cx="900.0" cy="335.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="893.0" cy="327.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="900.0" y="373.0" class="node-label">AI芯片/GP</text>
 <text x="900.0" y="388.0" class="node-label">U</text>
 </g>
 <g class="node">
-  <title>CPU/DPU/NPU｜通用计算和专用加速芯片环节｜价值作用:高</title>
+  <title>CPU/DPU/NPU｜通用计算和专用加速芯片环节｜</title>
   <circle cx="875.0" cy="190.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="868.0" cy="182.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="875.0" y="228.0" class="node-label">CPU/DPU</text>
 <text x="875.0" y="243.0" class="node-label">/NPU</text>
 </g>
 <g class="node">
-  <title>存储与内存｜HBM和数据存储构成的关键性能支撑环节｜控制点强度:高</title>
+  <title>存储与内存｜HBM和数据存储构成的关键性能支撑环节｜</title>
   <circle cx="830.0" cy="500.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="823.0" cy="492.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="830.0" y="538.0" class="node-label">存储与内存</text>
 </g>
 <g class="node">
-  <title>网络与光模块｜支撑AI数据中心高速互联和数据传输的环节｜价值作用:高</title>
+  <title>网络与光模块｜支撑AI数据中心高速互联和数据传输的环节｜</title>
   <circle cx="640.0" cy="130.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="633.0" cy="122.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="640.0" y="168.0" class="node-label">网络与光模块</text>
 </g>
 <g class="node">
-  <title>散热与液冷｜为高密度算力设备提供热管理和液冷能力的环节｜进入壁垒:中</title>
+  <title>散热与液冷｜为高密度算力设备提供热管理和液冷能力的环节｜</title>
   <circle cx="740.0" cy="170.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="733.0" cy="162.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="740.0" y="208.0" class="node-label">散热与液冷</text>
 </g>
 <g class="node">
-  <title>电力设备｜为数据中心和AI基础设施提供供配电和UPS能力的环节｜控制点强度:高</title>
+  <title>电力设备｜为数据中心和AI基础设施提供供配电和UPS能力的环节｜</title>
   <circle cx="640.0" cy="505.0" r="22" fill="#2563eb" filter="url(#soft-shadow)"/>
   <circle cx="633.0" cy="497.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="640.0" y="543.0" class="node-label">电力设备</text>
 </g>
 <g class="node">
-  <title>AI服务器｜集成CPU GPU网络和存储的AI计算整机环节｜价值作用:高</title>
+  <title>AI服务器｜集成CPU GPU网络和存储的AI计算整机环节｜</title>
   <circle cx="725.0" cy="330.0" r="25" fill="#059669" filter="url(#soft-shadow)"/>
   <circle cx="717.0" cy="321.5" r="6.5" fill="#ffffff" opacity="0.18"/>
   <text x="725.0" y="371.0" class="node-label">AI服务器</text>
 </g>
 <g class="node">
-  <title>数据中心｜承载服务器和网络并提供电力制冷与连接设施的环节｜进入壁垒:高</title>
+  <title>数据中心｜承载服务器和网络并提供电力制冷与连接设施的环节｜</title>
   <circle cx="570.0" cy="310.0" r="34" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="559.1" cy="298.4" r="8.8" fill="#ffffff" opacity="0.18"/>
   <text x="570.0" y="360.0" class="node-label">数据中心</text>
 </g>
 <g class="node">
-  <title>智算中心｜面向AI训练和推理优化建设的专用算力基础设施环节｜市场空间:高</title>
+  <title>智算中心｜面向AI训练和推理优化建设的专用算力基础设施环节｜</title>
   <circle cx="445.0" cy="240.0" r="26" fill="#059669" filter="url(#soft-shadow)"/>
   <circle cx="436.7" cy="231.2" r="6.8" fill="#ffffff" opacity="0.18"/>
   <text x="445.0" y="282.0" class="node-label">智算中心</text>
 </g>
 <g class="node">
-  <title>算力调度平台｜管理和调度AI集群资源并提升利用率的平台环节｜价值作用:高</title>
+  <title>算力调度平台｜管理和调度AI集群资源并提升利用率的平台环节｜</title>
   <circle cx="335.0" cy="165.0" r="22" fill="#059669" filter="url(#soft-shadow)"/>
   <circle cx="328.0" cy="157.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="335.0" y="203.0" class="node-label">算力调度平台</text>
 </g>
 <g class="node">
-  <title>集成与运维｜为AI基础设施提供部署监控运维和优化服务的环节｜合作价值:中</title>
+  <title>集成与运维｜为AI基础设施提供部署监控运维和优化服务的环节｜</title>
   <circle cx="445.0" cy="92.0" r="22" fill="#059669" filter="url(#soft-shadow)"/>
   <circle cx="438.0" cy="84.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="445.0" y="130.0" class="node-label">集成与运维</text>
 </g>
 <g class="node">
-  <title>云算力服务｜通过云平台向外提供弹性算力资源的服务环节｜市场空间:高</title>
+  <title>云算力服务｜通过云平台向外提供弹性算力资源的服务环节｜</title>
   <circle cx="345.0" cy="395.0" r="23" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="337.6" cy="387.2" r="6.0" fill="#ffffff" opacity="0.18"/>
   <text x="345.0" y="434.0" class="node-label">云算力服务</text>
 </g>
 <g class="node">
-  <title>大模型平台｜提供模型训练推理部署与API能力的平台环节｜市场空间:高</title>
+  <title>大模型平台｜提供模型训练推理部署与API能力的平台环节｜</title>
   <circle cx="465.0" cy="485.0" r="25" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="457.0" cy="476.5" r="6.5" fill="#ffffff" opacity="0.18"/>
   <text x="465.0" y="526.0" class="node-label">大模型平台</text>
 </g>
 <g class="node">
-  <title>AI应用企业｜基于模型和算力开发解决方案与产品的企业群体｜合作价值:高</title>
+  <title>AI应用企业｜基于模型和算力开发解决方案与产品的企业群体｜</title>
   <circle cx="335.0" cy="565.0" r="23" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="327.6" cy="557.2" r="6.0" fill="#ffffff" opacity="0.18"/>
   <text x="335.0" y="604.0" class="node-label">AI应用企业</text>
 </g>
 <g class="node">
-  <title>行业客户｜采购和使用AI能力完成业务升级的客户群体｜市场空间:高</title>
+  <title>行业客户｜采购和使用AI能力完成业务升级的客户群体｜</title>
   <circle cx="220.0" cy="455.0" r="23" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="212.6" cy="447.2" r="6.0" fill="#ffffff" opacity="0.18"/>
   <text x="220.0" y="494.0" class="node-label">行业客户</text>
 </g>
 <g class="node">
-  <title>终端应用场景｜AI能力最终落地的具体业务场景｜价值作用:高</title>
+  <title>终端应用场景｜AI能力最终落地的具体业务场景｜</title>
   <circle cx="190.0" cy="335.0" r="22" fill="#f59e0b" filter="url(#soft-shadow)"/>
   <circle cx="183.0" cy="327.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="190.0" y="373.0" class="node-label">终端应用场景</text>
 </g>
 <g class="node">
-  <title>政策监管｜影响算力基础设施建设布局能耗和数据治理的政策约束｜风险水平:高</title>
+  <title>政策监管｜影响算力基础设施建设布局能耗和数据治理的政策约束｜</title>
   <circle cx="505.0" cy="415.0" r="22" fill="#7c3aed" filter="url(#soft-shadow)"/>
   <circle cx="498.0" cy="407.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="505.0" y="453.0" class="node-label">政策监管</text>
 </g>
 <g class="node">
-  <title>资本投资｜支撑企业扩张和基础设施建设的融资投资活动｜进入壁垒:高</title>
+  <title>资本投资｜支撑企业扩张和基础设施建设的融资投资活动｜</title>
   <circle cx="640.0" cy="625.0" r="23" fill="#7c3aed" filter="url(#soft-shadow)"/>
   <circle cx="632.6" cy="617.2" r="6.0" fill="#ffffff" opacity="0.18"/>
   <text x="640.0" y="664.0" class="node-label">资本投资</text>
 </g>
 <g class="node">
-  <title>能源与绿色低碳｜影响数据中心建设和运营成本的能源与节能减碳要素｜控制点强度:高</title>
+  <title>能源与绿色低碳｜影响数据中心建设和运营成本的能源与节能减碳要素｜</title>
   <circle cx="425.0" cy="330.0" r="22" fill="#7c3aed" filter="url(#soft-shadow)"/>
   <circle cx="418.0" cy="322.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="425.0" y="368.0" class="node-label">能源与绿色低碳</text>
 </g>
 <g class="node">
-  <title>数据资源｜模型训练推理依赖的数据资产和治理体系环节｜控制点强度:高</title>
+  <title>数据资源｜模型训练推理依赖的数据资产和治理体系环节｜</title>
   <circle cx="505.0" cy="620.0" r="22" fill="#7c3aed" filter="url(#soft-shadow)"/>
   <circle cx="498.0" cy="612.5" r="5.7" fill="#ffffff" opacity="0.18"/>
   <text x="505.0" y="658.0" class="node-label">数据资源</text>
 </g>
 <g class="node">
-  <title>安全与合规｜覆盖数据安全模型安全和基础设施安全的保障环节｜风险水平:高</title>
+  <title>安全与合规｜覆盖数据安全模型安全和基础设施安全的保障环节｜</title>
   <circle cx="545.0" cy="465.0" r="23" fill="#7c3aed" filter="url(#soft-shadow)"/>
   <circle cx="537.6" cy="457.2" r="6.0" fill="#ffffff" opacity="0.18"/>
   <text x="545.0" y="504.0" class="node-label">安全与合规</text>
@@ -280,7 +280,7 @@
 <g class="legend">
   <text x="28" y="35" class="title">AI 基建产业链知识图谱</text>
   <text x="28" y="58" class="subtitle">按产业链层级着色，曲线箭头表示供应、支撑、服务、约束等关系</text>
-  <text x="1068" y="35" class="stats">节点 21   关系 22   证据 127   分析 35</text>
+  <text x="1068" y="35" class="stats">节点 21   关系 22   证据 127   分析 0</text>
   <circle cx="28" cy="668" r="7" fill="#2563eb"/><text x="41" y="673" class="legend-text">上游基础层</text><circle cx="144" cy="668" r="7" fill="#059669"/><text x="157" y="673" class="legend-text">中游设施层</text><circle cx="260" cy="668" r="7" fill="#f59e0b"/><text x="273" y="673" class="legend-text">下游服务层</text><circle cx="376" cy="668" r="7" fill="#7c3aed"/><text x="389" y="673" class="legend-text">支撑生态层</text>
   <line x1="690" y1="668" x2="730" y2="668" stroke="#60a5fa" stroke-width="4"/><text x="740" y="672" class="legend-text">主链路/供应</text><line x1="810" y1="668" x2="850" y2="668" stroke="#34d399" stroke-width="2" opacity="0.65"/><text x="860" y="672" class="legend-text">支撑</text><line x1="920" y1="668" x2="960" y2="668" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5 4"/><text x="970" y="672" class="legend-text">约束/影响</text>
 </g>

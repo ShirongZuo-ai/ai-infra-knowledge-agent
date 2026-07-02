@@ -140,12 +140,14 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
         )
         answer = "\n".join(parts)
 
-    return {
+    result = {
         "question": question,
         "keywords": keywords,
         "answer": answer,
         "matched_nodes": nodes,
         "matched_edges": edges,
-        "matched_assessments": assessments,
         "evidence": evidence,
     }
+    if assessments:
+        result["matched_assessments"] = assessments
+    return result

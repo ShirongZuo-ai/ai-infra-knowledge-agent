@@ -25,14 +25,15 @@ data/assessments.csv
 backend/data/graph.json
 ```
 
-生成后的 JSON 包含四类数据：
+生成后的 JSON 默认包含三类数据：
 
 ```text
 nodes        图谱节点，来自 entities.csv
 edges        节点关系，来自 relations.csv
 evidence     证据来源，来自 evidence.csv
-assessments  分析判断，来自 assessments.csv
 ```
+
+`data/assessments.csv` 当前单独保留，不写入默认 `graph.json`。后续 Agent 需要读取分析判断时，可以再接入该表。
 
 脚本会自动检查：
 
@@ -41,8 +42,13 @@ assessments  分析判断，来自 assessments.csv
 ID 是否重复
 关系 source / target 是否存在于 entities.csv
 证据 related_entity_ids 是否存在于 entities.csv
-assessments target_entity_id 是否存在于 entities.csv
 所有 evidence_ids 是否存在于 evidence.csv
+```
+
+如果后续需要临时验证 `assessments.csv` 并写入 JSON，可以使用：
+
+```bash
+python scripts/convert_csv_to_graph.py --output backend/data/graph.json --overwrite-graph --include-assessments
 ```
 
 如果数据有问题，脚本会输出中文错误，例如：
