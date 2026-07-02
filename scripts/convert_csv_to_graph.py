@@ -19,7 +19,52 @@ LAYER_MAP = {
 ENTITY_TYPE_MAP = {
     "企业": "Company",
     "技术": "Technology",
-    "产品": "Product",
+    "产品": "ProductService",
+}
+
+REQUIRED_FIELDS = {
+    "entities.csv": [
+        "entity_id",
+        "name",
+        "entity_type",
+        "industry",
+        "layer",
+        "segment",
+        "summary",
+        "evidence_ids",
+    ],
+    "relations.csv": [
+        "relation_id",
+        "source_entity_id",
+        "target_entity_id",
+        "relation_type",
+        "relation_name_cn",
+        "summary",
+        "confidence",
+        "evidence_ids",
+    ],
+    "evidence.csv": [
+        "evidence_id",
+        "title",
+        "source_type",
+        "source_org",
+        "publish_date",
+        "url_or_page",
+        "quote_or_summary",
+        "related_entity_ids",
+        "evidence_target",
+        "credibility_score",
+    ],
+    "assessments.csv": [
+        "assessment_id",
+        "target_entity_id",
+        "assessment_type",
+        "value_level",
+        "score",
+        "summary",
+        "basis",
+        "evidence_ids",
+    ],
 }
 
 
@@ -29,7 +74,7 @@ class ConversionError(Exception):
 
 def read_csv(path):
     if not path.exists():
-        raise ConversionError(f"CSV file not found: {path}")
+        raise ConversionError(f"CSV 文件不存在：{path}")
 
     with path.open("r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
@@ -54,6 +99,13 @@ def to_int_or_original(value):
         return text
 
 
+def validate_fields(fieldnames, label):
+    required = REQUIRED_FIELDS[label]
+    missing = [field for field in required if field not in fieldnames]
+    if missing:
+        raise ConversionError(f"{label} 缺少必要字段：{', '.join(missing)}")
+
+
 def require_unique(rows, id_field, label):
     seen = {}
     duplicates = []
@@ -61,7 +113,7 @@ def require_unique(rows, id_field, label):
     for row_number, row in enumerate(rows, start=2):
         item_id = (row.get(id_field) or "").strip()
         if not item_id:
-            raise ConversionError(f"{label} row {row_number} has empty {id_field}")
+            raise ConversionError(f"{label} 第 {row_number} 行的 {id_field} 为空")
         if item_id in seen:
             duplicates.append((item_id, seen[item_id], row_number))
         else:
@@ -69,10 +121,10 @@ def require_unique(rows, id_field, label):
 
     if duplicates:
         detail = "; ".join(
-            f"{item_id} at rows {first_row} and {second_row}"
+            f"{item_id} 出现在第 {first_row} 行和第 {second_row} 行"
             for item_id, first_row, second_row in duplicates[:10]
         )
-        raise ConversionError(f"Duplicate {id_field} in {label}: {detail}")
+        raise ConversionError(f"{label} 中的 {id_field} 重复：{detail}")
 
 
 def warn_empty_evidence_ids(rows, id_field, label, warnings):
@@ -83,9 +135,9 @@ def warn_empty_evidence_ids(rows, id_field, label, warnings):
     ]
 
     if empty_rows:
-        sample = ", ".join(f"row {row_number} ({item_id})" for row_number, item_id in empty_rows[:5])
+        sample = ", ".join(f"第 {row_number} 行（{item_id}）" for row_number, item_id in empty_rows[:5])
         warnings.append(
-            f"{label}: {len(empty_rows)} rows have empty evidence_ids. Examples: {sample}"
+            f"{label} 有 {len(empty_rows)} 行没有填写 evidence_ids。示例：{sample}"
         )
 
 
@@ -97,12 +149,16 @@ def validate_relation_refs(relations, entity_ids):
         target = (row.get("target_entity_id") or "").strip()
 
         if source not in entity_ids:
-            errors.append(f"relation {relation_id} row {row_number}: source_entity_id {source} not found")
+            errors.append(
+                f"关系 {relation_id} 第 {row_number} 行：source_entity_id {source} 不存在于 entities.csv"
+            )
         if target not in entity_ids:
-            errors.append(f"relation {relation_id} row {row_number}: target_entity_id {target} not found")
+            errors.append(
+                f"关系 {relation_id} 第 {row_number} 行：target_entity_id {target} 不存在于 entities.csv"
+            )
 
     if errors:
-        raise ConversionError("Invalid relation entity references:\n" + "\n".join(errors[:30]))
+        raise ConversionError("关系表引用了不存在的实体：\n" + "\n".join(errors[:30]))
 
 
 def validate_evidence_refs(rows, id_field, label, evidence_ids):
@@ -112,11 +168,40 @@ def validate_evidence_refs(rows, id_field, label, evidence_ids):
         for evidence_id in split_ids(row.get("evidence_ids", "")):
             if evidence_id not in evidence_ids:
                 errors.append(
-                    f"{label} {item_id} row {row_number}: evidence_id {evidence_id} not found"
+                    f"{label} {item_id} 第 {row_number} 行：evidence_id {evidence_id} 不存在于 evidence.csv"
                 )
 
     if errors:
-        raise ConversionError("Invalid evidence references:\n" + "\n".join(errors[:30]))
+        raise ConversionError("引用了不存在的证据 ID：\n" + "\n".join(errors[:30]))
+
+
+def validate_evidence_related_refs(evidence_rows, entity_ids):
+    errors = []
+    for row_number, row in enumerate(evidence_rows, start=2):
+        evidence_id = (row.get("evidence_id") or "").strip()
+        for entity_id in split_ids(row.get("related_entity_ids", "")):
+            if entity_id not in entity_ids:
+                errors.append(
+                    f"证据 {evidence_id} 第 {row_number} 行：related_entity_id {entity_id} 不存在于 entities.csv"
+                )
+
+    if errors:
+        raise ConversionError("证据表关联了不存在的实体：\n" + "\n".join(errors[:30]))
+
+
+def validate_assessment_refs(assessments, entity_ids):
+    errors = []
+    for row_number, row in enumerate(assessments, start=2):
+        assessment_id = (row.get("assessment_id") or "").strip()
+        target = (row.get("target_entity_id") or "").strip()
+
+        if target not in entity_ids:
+            errors.append(
+                f"分析判断 {assessment_id} 第 {row_number} 行：target_entity_id {target} 不存在于 entities.csv"
+            )
+
+    if errors:
+        raise ConversionError("分析判断表引用了不存在的实体：\n" + "\n".join(errors[:30]))
 
 
 def convert_entities(rows, normalize_layer, normalize_entity_type):
@@ -192,24 +277,47 @@ def convert_evidence(rows):
     return evidence
 
 
+def convert_assessments(rows):
+    assessments = []
+    for row in rows:
+        assessments.append(
+            {
+                "id": (row.get("assessment_id") or "").strip(),
+                "target_entity_id": (row.get("target_entity_id") or "").strip(),
+                "type": (row.get("assessment_type") or "").strip(),
+                "value_level": (row.get("value_level") or "").strip(),
+                "score": to_int_or_original(row.get("score", "")),
+                "summary": (row.get("summary") or "").strip(),
+                "basis": (row.get("basis") or "").strip(),
+                "evidence_ids": split_ids(row.get("evidence_ids", "")),
+            }
+        )
+    return assessments
+
+
 def convert(args):
     warnings = []
 
-    _, entities = read_csv(DATA_DIR / "entities.csv")
-    _, relations = read_csv(DATA_DIR / "relations.csv")
-    _, evidence_rows = read_csv(DATA_DIR / "evidence.csv")
+    entity_fields, entities = read_csv(DATA_DIR / "entities.csv")
+    relation_fields, relations = read_csv(DATA_DIR / "relations.csv")
+    evidence_fields, evidence_rows = read_csv(DATA_DIR / "evidence.csv")
+
+    validate_fields(entity_fields, "entities.csv")
+    validate_fields(relation_fields, "relations.csv")
+    validate_fields(evidence_fields, "evidence.csv")
 
     require_unique(entities, "entity_id", "entities.csv")
     require_unique(relations, "relation_id", "relations.csv")
     require_unique(evidence_rows, "evidence_id", "evidence.csv")
 
     if not evidence_rows:
-        warnings.append("evidence.csv has header only or no data rows.")
+        warnings.append("evidence.csv 只有表头，没有数据行。")
 
     entity_ids = {(row.get("entity_id") or "").strip() for row in entities}
     evidence_ids = {(row.get("evidence_id") or "").strip() for row in evidence_rows}
 
     validate_relation_refs(relations, entity_ids)
+    validate_evidence_related_refs(evidence_rows, entity_ids)
     validate_evidence_refs(entities, "entity_id", "entities.csv", evidence_ids)
     validate_evidence_refs(relations, "relation_id", "relations.csv", evidence_ids)
 
@@ -222,10 +330,21 @@ def convert(args):
         "evidence": convert_evidence(evidence_rows),
     }
 
+    if args.include_assessments:
+        assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
+        validate_fields(assessment_fields, "assessments.csv")
+        require_unique(assessments, "assessment_id", "assessments.csv")
+        if not assessments:
+            warnings.append("assessments.csv 只有表头，没有数据行。")
+        validate_assessment_refs(assessments, entity_ids)
+        validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids)
+        warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
+        graph["assessments"] = convert_assessments(assessments)
+
     output_path = args.output.resolve()
     if output_path == BACKEND_GRAPH and not args.overwrite_graph:
         raise ConversionError(
-            "Refusing to overwrite backend/data/graph.json without --overwrite-graph"
+            "拒绝覆盖 backend/data/graph.json：如果确认要覆盖，请添加 --overwrite-graph"
         )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -233,41 +352,51 @@ def convert(args):
         json.dump(graph, file, ensure_ascii=False, indent=2)
         file.write("\n")
 
-    print(f"Output: {output_path}")
-    print(f"nodes: {len(graph['nodes'])}")
-    print(f"edges: {len(graph['edges'])}")
-    print(f"evidence: {len(graph['evidence'])}")
-    print(f"warnings: {len(warnings)}")
+    print(f"输出文件：{output_path}")
+    print(f"节点数：{len(graph['nodes'])}")
+    print(f"关系数：{len(graph['edges'])}")
+    print(f"证据数：{len(graph['evidence'])}")
+    if "assessments" in graph:
+        print(f"分析判断数：{len(graph['assessments'])}")
+    else:
+        print()
+        # print("分析判断：未写入 graph.json（assessments.csv 单独保留）")
+    print(f"警告数：{len(warnings)}")
     for warning in warnings:
-        print(f"WARNING: {warning}")
+        print(f"警告：{warning}")
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Convert data/*.csv files into backend graph JSON."
+        description="将 data/*.csv 转换为后端可读取的知识图谱 JSON。"
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=DEFAULT_OUTPUT,
-        help="Output JSON path. Default: backend/data/graph.generated.json",
+        help="输出 JSON 路径。默认：backend/data/graph.generated.json",
     )
     parser.add_argument(
         "--overwrite-graph",
         action="store_true",
-        help="Allow overwriting backend/data/graph.json when --output points to it.",
+        help="当 --output 指向 backend/data/graph.json 时，允许覆盖该文件。",
+    )
+    parser.add_argument(
+        "--include-assessments",
+        action="store_true",
+        help="可选：将 assessments.csv 也写入 graph.json。默认不写入，保持当前 API 说明格式。",
     )
     parser.add_argument(
         "--normalize-layer",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="Normalize layer values such as 基础层 -> 上游基础层. Default: true.",
+        help="规范化 layer 值，例如 基础层 -> 上游基础层。默认开启。",
     )
     parser.add_argument(
         "--normalize-entity-type",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="Normalize entity_type values such as 企业 -> Company. Default: true.",
+        help="规范化 entity_type 值，例如 企业 -> Company。默认开启。",
     )
     return parser.parse_args()
 
@@ -276,7 +405,7 @@ def main():
     try:
         convert(parse_args())
     except ConversionError as error:
-        print(f"ERROR: {error}")
+        print(f"错误：{error}")
         raise SystemExit(1)
 
 

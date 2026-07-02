@@ -65,6 +65,19 @@ def _normalize_evidence(item: Dict[str, Any]) -> Dict[str, Any]:
     return normalized
 
 
+def _normalize_assessment(item: Dict[str, Any]) -> Dict[str, Any]:
+    normalized = dict(item)
+    normalized["id"] = _text(item.get("id") or item.get("assessment_id"))
+    normalized["target_entity_id"] = _text(item.get("target_entity_id") or item.get("target"))
+    normalized["type"] = _text(item.get("type") or item.get("assessment_type"))
+    normalized["value_level"] = _text(item.get("value_level"))
+    normalized["score"] = item.get("score", "")
+    normalized["summary"] = _text(item.get("summary"))
+    normalized["basis"] = _text(item.get("basis"))
+    normalized["evidence_ids"] = _as_list(item.get("evidence_ids") or item.get("evidence_id"))
+    return normalized
+
+
 def load_graph() -> Dict[str, List[Dict[str, Any]]]:
     if not GRAPH_PATH.exists() or GRAPH_PATH.stat().st_size == 0:
         return {"nodes": [], "edges": [], "evidence": []}
@@ -76,11 +89,16 @@ def load_graph() -> Dict[str, List[Dict[str, Any]]]:
     edges = raw_graph.get("edges") or raw_graph.get("relations") or []
     evidence = raw_graph.get("evidence") or []
 
-    return {
+    graph = {
         "nodes": [_normalize_node(node) for node in nodes],
         "edges": [_normalize_edge(edge) for edge in edges],
         "evidence": [_normalize_evidence(item) for item in evidence],
     }
+    if "assessments" in raw_graph:
+        graph["assessments"] = [
+            _normalize_assessment(item) for item in raw_graph.get("assessments", [])
+        ]
+    return graph
 
 
 def get_node_detail(node_id: str) -> Dict[str, Any]:
@@ -114,11 +132,21 @@ def get_node_detail(node_id: str) -> Dict[str, Any]:
     evidence_ids.update(
         item["id"] for item in graph["evidence"] if node_id in item.get("related_node_ids", [])
     )
+    assessments = [
+        assessment
+        for assessment in graph.get("assessments", [])
+        if assessment["target_entity_id"] == node_id
+    ]
+    for assessment in assessments:
+        evidence_ids.update(assessment.get("evidence_ids", []))
 
-    return {
+    detail = {
         "node": node,
         "related_edges": related_edges,
         "upstream_nodes": upstream_nodes,
         "downstream_nodes": downstream_nodes,
         "evidence": [evidence_by_id[item_id] for item_id in evidence_ids if item_id in evidence_by_id],
     }
+    if assessments:
+        detail["assessments"] = assessments
+    return detail

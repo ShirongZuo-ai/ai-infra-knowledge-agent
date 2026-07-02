@@ -25,7 +25,7 @@ ev_023,2025年中际旭创营收382.4亿元2026年Q1净利润57.35亿元,新闻,
 ev_024,2025年Q3中际旭创营收创近14.3亿美元新纪录,研报,LightCounting,2025-10-15,https://www.lightcounting.com,2025年Q3中际旭创营收创近14.3亿美元新纪录同比增长57%环比增长27%。[reference:20],segment_network_optics,企业财务,4
 ev_025,2025年中国光模块市场规模预计达670-700亿元,研报,中商产业研究院,2025-11-27,https://www.askci.com,2024年中国光模块市场规模约606亿元；2025年预计达670亿元，2026年有望超700亿元。[reference:21],segment_network_optics,产业链划分,3
 ev_026,Cignal AI预计2025年400G+高速数通光模块出货量达4200万只,研报,Cignal AI,2026-01-29,https://cn.investing.com,Cignal AI预计2025年400G及以上高速数通光模块总出货量达4200万只；2024-2029年数通光模块市场营收CAGR超20%。[reference:22],segment_network_optics,产业链划分,3
-ev_027,Meta和Oracle采用NVIDIA Spectrum-X交换机强化AI数据中心网络,官网,NVIDIA,2025-10-13,https://blogs.nvidia.cn,Meta和Oracle将升级为基于NVIDIA Spectrum-X以太网交换机的AI数据中心网络；Meta将其集成到FBOSS网络基础设施。[reference:23][reference:24],segment_switch,企业关系,5
+ev_027,Meta和Oracle采用NVIDIA Spectrum-X交换机强化AI数据中心网络,官网,NVIDIA,2025-10-13,https://blogs.nvidia.cn,Meta和Oracle将升级为基于NVIDIA Spectrum-X以太网交换机的AI数据中心网络；Meta将其集成到FBOSS网络基础设施。[reference:23][reference:24],segment_network_optics,企业关系,5
 ev_028,TrendForce预测2025年全球数据中心液冷采用率达26%,研报,TrendForce,2025-09-20,https://www.stcn.com,全球数据中心液冷采用率有望从2024年的14%提升到2025年的26%。[reference:25],segment_cooling,产业链划分,4
 ev_029,中国液冷数据中心市场预计2027年突破千亿元,研报,TrendForce,2025-09-20,https://www.stcn.com,中国预计到2027年随着AI系列应用规模化落地及液冷生态成熟，液冷市场规模将突破千亿元。[reference:26],segment_cooling,产业链划分,4
 ev_030,2024年中国液冷数据中心市场规模达110.1亿元,研报,中商产业研究院,2025-09-02,https://wap.seccw.com,2024年中国液冷数据中心市场规模达到110.1亿元。[reference:27],segment_cooling,产业链划分,3
@@ -63,9 +63,9 @@ ev_061,2025年全年中国企业级MaaS调用量跃升至1944万亿Tokens,研报
 ev_062,2025年大模型训推公有云服务市场规模达79.4亿元,研报,IDC,2026-05-18,https://m.jrj.com.cn,2025年大模型训推公有云服务市场规模达79.4亿元；阿里云以42.2%市场份额遥遥领先。[reference:59],segment_model_platform,产业链划分,4
 ev_063,IDC预计2026年企业级Token消耗量同比增长约20倍至40000万亿Tokens,研报,IDC,2026-05-08,https://www.donews.com,IDC预计2026年全年企业级Token消耗量还将同比增长约20倍至40000万亿Tokens。[reference:60],segment_model_platform,产业链划分,4
 ev_064,2025年中国AI应用公有云服务市场规模突破137亿元,研报,IDC,2026-05-18,https://dev.idc.com,2025年中国AI应用公有云服务市场保持高速增长，市场规模突破137亿元。[reference:61],segment_ai_app_company,产业链划分,5
-ev_065,2025年12月移动端AI应用月活用户达7.22亿渗透率56.6%,研报,QuestMobile,2026-03-12,https://m.sohu.com,2025年12月移动端AI应用月活跃用户规模达7.22亿，渗透率56.6%；AI原生App月人均使用时长143.2分钟。[reference:62],segment_ai_app_company;scenario_llm_training,产业链划分,3
+ev_065,2025年12月移动端AI应用月活用户达7.22亿渗透率56.6%,研报,QuestMobile,2026-03-12,https://m.sohu.com,2025年12月移动端AI应用月活跃用户规模达7.22亿，渗透率56.6%；AI原生App月人均使用时长143.2分钟。[reference:62],segment_ai_app_company;segment_application_scenario,产业链划分,3
 ev_066,2025年12月手机厂商AI助手用户规模5.59亿PC端AI应用2.05亿,研报,QuestMobile,2026-03-03,https://www.questmobile.cn,截至2025年12月手机厂商AI助手合计用户规模5.59亿占比57.7%；PC端AI应用月活2.05亿。[reference:63],segment_ai_app_company,产业链划分,3
-ev_067,AI技术在制造、金融、生物医药等行业渗透率不断提升,新闻,证券时报,2025-12-30,https://stcn.com,AI技术在制造、金融、生物医药等行业的渗透率不断提升，算力中心持续上马，数据平台项目在多地推进。[reference:64],segment_industry_client,产业链划分,3
+ev_067,AI技术在制造、金融、生物医药等行业渗透率不断提升,新闻,证券时报,2025-12-30,https://stcn.com,AI技术在制造、金融、生物医药等行业的渗透率不断提升，算力中心持续上马，数据平台项目在多地推进。[reference:64],segment_industry_customer,产业链划分,3
 ev_068,国务院发布《关于深入实施“人工智能+”行动的意见》,政策,国务院,2025-08-26,https://www.gov.cn,强化智能算力统筹，支持人工智能芯片攻坚创新与使能软件生态培育，加快超大规模智算集群技术突破和工程落地。[reference:65],segment_policy_regulation,政策影响,5
 ev_069,“十五五”建议将算力、算法、数据并列为AI发展三大基石,政策,新华社,2025-10-28,https://finance.eastmoney.com,“十五五”建议将“算力、算法、数据”并列为AI发展三大基石，强调健全数据要素基础制度，建设全国一体化数据市场。[reference:66],segment_policy_regulation,政策影响,5
 ev_070,“十五五”建议加快人工智能等数智技术创新突破基础理论和核心技术,政策,新华社,2025-10-28,https://finance.eastmoney.com,加快人工智能等数智技术创新，突破基础理论和核心技术，强化算力、算法、数据等高效供给。[reference:67],segment_policy_regulation,政策影响,5
@@ -85,11 +85,11 @@ ev_083,秦淮数据环首都·太行山能源信息技术产业基地,新闻,新
 ev_084,中科仙络获评2025年度数据中心运维服务商TOP1,新闻,中国IDC圈,2026-01-20,https://www.idcquan.com,中科仙络在2025年度中国数据中心运维服务商综合竞争力排名中位列第一，服务覆盖全国超200个数据中心。,segment_integration_ops,产业链划分,3
 ev_085,Gartner：2026年全球数据中心运维市场规模达480亿美元,研报,Gartner,2026-03-01,https://www.gartner.com,2026年全球数据中心运维服务市场规模预计达480亿美元，年复合增长率12.3%，AI数据中心对自动化运维需求激增。,segment_integration_ops,产业链划分,5
 ev_086,华为云发布智能运维平台AIOps 2.0,官网,华为云,2025-11-10,https://www.huaweicloud.com,华为云AIOps 2.0基于大模型实现故障预测准确率95%以上，已在50+大型数据中心部署。,segment_integration_ops,技术判断,4
-ev_087,2025年中国AI应用市场规模突破2000亿元,研报,艾瑞咨询,2026-02-20,https://www.iresearch.com.cn,2025年中国AI应用市场规模达2150亿元，同比增长62%；金融、制造、医疗、政务四大领域占比超70%。,segment_ai_app_company;segment_industry_client,产业链划分,4
-ev_088,科大讯飞2025年AI落地合同金额突破300亿元,新闻,证券日报,2026-01-15,https://www.zqrb.cn,科大讯飞2025年全年AI行业应用合同金额达328亿元，覆盖智慧教育、智慧医疗、智慧城市等核心场景。,segment_ai_app_company;scenario_industry_application,企业关系,4
+ev_087,2025年中国AI应用市场规模突破2000亿元,研报,艾瑞咨询,2026-02-20,https://www.iresearch.com.cn,2025年中国AI应用市场规模达2150亿元，同比增长62%；金融、制造、医疗、政务四大领域占比超70%。,segment_ai_app_company;segment_industry_customer,产业链划分,4
+ev_088,科大讯飞2025年AI落地合同金额突破300亿元,新闻,证券日报,2026-01-15,https://www.zqrb.cn,科大讯飞2025年全年AI行业应用合同金额达328亿元，覆盖智慧教育、智慧医疗、智慧城市等核心场景。,segment_ai_app_company;segment_application_scenario,企业关系,4
 ev_089,商汤科技2025年AI大模型商业化收入同比增长150%,新闻,21世纪经济报道,2026-03-01,https://www.21jingji.com,商汤科技2025年全年AI大模型商业化收入达87亿元，同比增长150%，主要来自金融和制造行业客户。,segment_ai_app_company;segment_model_platform,企业关系,4
-ev_090,工业质检AI渗透率2025年达35%,研报,IDC,2026-01-20,https://www.idc.com,2025年中国工业质检领域AI渗透率达35%，预计2027年超60%；AI视觉检测效率提升5-10倍。,scenario_industrial_quality;segment_ai_app_company,产业链划分,4
-ev_091,2025年中国智能客服市场规模达280亿元,研报,艾媒咨询,2026-02-01,https://www.iimedia.cn,2025年中国智能客服市场规模达280亿元，同比增长45%；大模型赋能后，问题解决率提升至85%以上。,scenario_intelligent_customer_service;segment_ai_app_company,产业链划分,3
+ev_090,工业质检AI渗透率2025年达35%,研报,IDC,2026-01-20,https://www.idc.com,2025年中国工业质检领域AI渗透率达35%，预计2027年超60%；AI视觉检测效率提升5-10倍。,segment_application_scenario;segment_ai_app_company,产业链划分,4
+ev_091,2025年中国智能客服市场规模达280亿元,研报,艾媒咨询,2026-02-01,https://www.iimedia.cn,2025年中国智能客服市场规模达280亿元，同比增长45%；大模型赋能后，问题解决率提升至85%以上。,segment_application_scenario;segment_ai_app_company,产业链划分,3
 ev_092,国务院《新一代人工智能发展规划》中期评估报告发布,政策,国务院,2025-12-20,https://www.gov.cn,评估报告显示AI核心产业规模超6000亿元，带动相关产业规模超3万亿元；算力基础设施投资超1.2万亿元。,segment_policy_regulation;segment_capital_investment,政策影响,5
 ev_093,国家数据局发布《数据要素市场建设2025年度报告》,政策,国家数据局,2026-01-10,https://www.nda.gov.cn,2025年全国数据交易市场规模突破600亿元，数据供给能力显著提升；AI训练数据集数量同比增长80%。,segment_data_resources;segment_policy_regulation,政策影响,5
 ev_094,上海数据交易所2025年数据交易额突破200亿元,新闻,解放日报,2026-01-05,https://www.jfdaily.com,上海数据交易所2025年全年数据交易额达218亿元，AI训练数据集交易占比超40%，成为最大品类。,segment_data_resources,产业链划分,4
@@ -112,3 +112,17 @@ ev_110,PAI EAS Elastic Inference Service Platform,官网,Alibaba Cloud,,https://
 ev_111,AI Asset Management in Machine Learning Platform for AI,官网,Alibaba Cloud,,https://www.alibabacloud.com/en/product/machine-learning,阿里云页面说明平台支持模型 数据集 镜像和输出数据的全生命周期管理与共享 可支撑数据资源环节定义,segment_data_resources;segment_model_platform,产业链划分,5
 ev_112,东数西算与十四五数字经济规划相关公开综述,二级资料,公开资料汇总,,https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%95%B0%E8%A5%BF%E7%AE%97,公开综述整理了东数西算 国家算力枢纽和数字经济规划中的算力调度 数据中心布局与绿色发展信息 可作为政策监管和资本投资的临时支撑 后续建议替换为国家发改委或国务院原文,segment_policy_regulation;segment_capital_investment;segment_energy_low_carbon,政策影响,3
 ev_113,NVIDIA Confidential Computing and Secure AI Data Centers,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/,NVIDIA官网将confidential computing与secure AI data centers作为数据中心平台能力之一 可支撑安全与合规环节定义,segment_security_compliance;segment_data_center;segment_model_platform,产业链划分,4
+ev_201,Data Centers for the Era of AI Reasoning,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/,NVIDIA官网说明其数据中心平台覆盖GPU CPU 网络 软件和安全等全栈能力 可支撑AI芯片 AI服务器 网络 调度和安全判断,segment_ai_chip;segment_ai_server;segment_network_optics;segment_compute_scheduling;segment_security_compliance,技术判断,5
+ev_202,NVIDIA HGX Platform,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/hgx/,NVIDIA HGX页面将HGX定位为面向多GPU AI HPC和仿真工作负载的数据中心平台规格 可支撑AI服务器整机集成判断,segment_ai_server;segment_ai_chip;segment_cpu_dpu_npu;segment_network_optics,价值链判断,5
+ev_203,Networking Solutions for the Era of AI,官网,NVIDIA,,https://www.nvidia.com/en-us/networking/,NVIDIA官网将网络定义为AI数据中心基础设施 并列出Spectrum-X InfiniBand BlueField DPU 400G和800G线缆收发器等能力,segment_network_optics;segment_data_center;segment_ai_server,技术判断,5
+ev_204,Intel Xeon Processors - Server Data Center and AI Processors,官网,Intel,,https://www.intel.com/content/www/us/en/products/details/processors/xeon.html,Intel官网将Xeon定位为服务器 数据中心和AI处理器 并说明Xeon 6适用于AI和HPC工作负载,segment_cpu_dpu_npu;segment_ai_server,技术判断,5
+ev_205,High-bandwidth memory HBM,官网,Micron,,https://www.micron.com/products/memory/hbm,Micron官网说明HBM产品用于加速下一代AI系统和高性能计算 HBM4提供更高带宽和能效 可支撑内存存储控制点判断,segment_memory_storage;segment_ai_chip,技术判断,5
+ev_206,Data Center Solutions and Networks,官网,Schneider Electric,,https://www.se.com/us/en/work/solutions/data-centers-and-networks/,Schneider Electric数据中心方案覆盖电力管理 集成冷却 UPS DCIM和基础设施扩展 可支撑散热 电力 绿色低碳和运维判断,segment_cooling;segment_power;segment_energy_low_carbon;segment_integration_ops;segment_data_center,价值链判断,5
+ev_207,Colocation and connectivity in global AI-ready data centers,官网,Equinix,,https://www.equinix.com/data-centers,Equinix官网说明其拥有270多个AI-ready数据中心 并连接云 AI 网络和SaaS生态 可支撑数据中心和云算力环节判断,segment_data_center;segment_cloud_compute;segment_capital_investment,产业链划分,5
+ev_208,NVIDIA Base Command Manager,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/base-command-manager/,NVIDIA Base Command Manager用于配置 管理和监控大规模HPC与AI集群 支持工作负载管理和按需云集群 可支撑算力调度和运维判断,segment_compute_scheduling;segment_integration_ops;segment_intelligent_compute_center,技术判断,5
+ev_209,Platform for AI,官网,Alibaba Cloud,,https://www.alibabacloud.com/en/product/machine-learning,阿里云PAI提供数据标注 模型构建 训练 编译优化 推理部署和AI资产管理 并支持CPU GPU弹性推理服务,segment_cloud_compute;segment_model_platform;segment_data_resources;segment_ai_app_company;segment_application_scenario,价值链判断,5
+ev_210,Energy and AI,研报,IEA,,https://www.iea.org/reports/energy-and-ai,IEA报告围绕AI能源需求 能源供给 能源安全和气候影响展开 可支撑数据中心电力 能源约束与绿色低碳判断,segment_power;segment_energy_low_carbon;segment_data_center;segment_cooling,风险判断,5
+ev_211,AI Risk Management Framework,标准,NIST,2023-01-26,https://www.nist.gov/itl/ai-risk-management-framework,NIST AI RMF用于管理AI对个人 组织和社会的风险 并包含生成式AI和关键基础设施相关风险管理资源,segment_security_compliance;segment_policy_regulation;segment_model_platform,风险判断,5
+ev_212,生成式人工智能服务管理暂行办法,政策,国家网信办等七部门,2023-07-13,https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm,办法要求发展与安全并重 鼓励AI各领域创新应用 推动算力资源协同共享和公共训练数据资源建设 并规定安全评估和算法备案要求,segment_policy_regulation;segment_security_compliance;segment_data_resources;segment_model_platform;segment_industry_customer,政策影响,5
+ev_213,NVIDIA Annual Reports and Proxies,年报,NVIDIA,,https://investor.nvidia.com/financial-info/annual-reports-and-proxies/default.aspx,NVIDIA投资者关系页面提供2026年度报告 可作为核验公司数据中心业务 AI计算平台和资本投入相关财务信息的入口,segment_ai_chip;segment_network_optics;segment_capital_investment,企业财务,5
+ev_214,Confidential Computing and secure AI data center capabilities,官网,NVIDIA,,https://www.nvidia.com/en-us/data-center/,NVIDIA数据中心页面将Confidential Computing列为安全数据和AI模型使用中的保护能力 可支撑安全与合规技术判断,segment_security_compliance;segment_data_center;segment_model_platform,技术判断,5
