@@ -26,6 +26,7 @@
             <button
               v-for="node in segment.nodes"
               :key="node.id"
+              :ref="(element) => setNodeRef(node.id, element)"
               class="node-list-item"
               :class="{ 'is-active': node.id === selectedNodeId }"
               type="button"
@@ -42,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import type { LayerGroup } from '@/types/graph';
 import { formatNodeType } from '@/utils/format';
@@ -57,6 +58,7 @@ defineEmits<{
 }>();
 
 const activeLayers = ref<string[]>([]);
+const nodeRefs = new Map<string, HTMLElement>();
 
 const totalNodes = computed(() =>
   props.layerGroups.reduce((total, group) => total + group.nodeCount, 0),
@@ -71,4 +73,42 @@ watch(
   },
   { immediate: true },
 );
+
+watch(
+  () => props.selectedNodeId,
+  (nodeId) => {
+    if (!nodeId) {
+      return;
+    }
+    expandLayerForNode(nodeId);
+    scrollSelectedNodeIntoView(nodeId);
+  },
+);
+
+function setNodeRef(nodeId: string, element: Element | null) {
+  if (element instanceof HTMLElement) {
+    nodeRefs.set(nodeId, element);
+    return;
+  }
+  nodeRefs.delete(nodeId);
+}
+
+function expandLayerForNode(nodeId: string) {
+  const layer = props.layerGroups.find((group) =>
+    group.segments.some((segment) => segment.nodes.some((node) => node.id === nodeId)),
+  )?.layer;
+
+  if (layer && !activeLayers.value.includes(layer)) {
+    activeLayers.value = [...activeLayers.value, layer];
+  }
+}
+
+async function scrollSelectedNodeIntoView(nodeId: string) {
+  await nextTick();
+  nodeRefs.get(nodeId)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center',
+    inline: 'nearest',
+  });
+}
 </script>

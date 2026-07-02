@@ -159,8 +159,24 @@ textarea {
 }
 
 .workspace-right {
-  max-height: calc(100vh - 156px);
-  overflow: auto;
+  height: calc(100vh - 156px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+}
+
+.workspace-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.workspace-right::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.workspace-right::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .layer-sidebar,
@@ -446,7 +462,8 @@ textarea {
 
 .detail-panel,
 .agent-panel {
-  overflow: hidden;
+  flex: 0 0 auto;
+  overflow: visible;
 }
 
 .detail-panel__section,
@@ -606,7 +623,9 @@ textarea {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    max-height: none;
+    height: auto;
+    overflow: visible;
+    padding-right: 0;
   }
 }
 

@@ -32,8 +32,9 @@
 
               <div class="segment-card__nodes" :class="{ 'is-compact': displayMode === '紧凑' }">
                 <button
-                  v-for="node in segment.nodes.slice(0, displayMode === '紧凑' ? 6 : 12)"
+                  v-for="node in visibleNodes(segment.nodes)"
                   :key="node.id"
+                  :ref="(element) => setNodeRef(node.id, element)"
                   class="entity-chip"
                   :class="{ 'is-active': node.id === selectedNodeId }"
                   type="button"
@@ -52,12 +53,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 
-import type { LayerGroup } from '@/types/graph';
+import type { GraphNode, LayerGroup } from '@/types/graph';
 import { formatNodeType } from '@/utils/format';
 
-defineProps<{
+const props = defineProps<{
   layerGroups: LayerGroup[];
   selectedNodeId: string;
 }>();
@@ -68,4 +69,50 @@ defineEmits<{
 
 const displayMode = ref('标准');
 const displayOptions = ['标准', '紧凑'];
+const nodeRefs = new Map<string, HTMLElement>();
+
+watch(
+  () => props.selectedNodeId,
+  (nodeId) => {
+    if (!nodeId) {
+      return;
+    }
+    scrollSelectedNodeIntoView(nodeId);
+  },
+);
+
+watch(displayMode, () => {
+  if (props.selectedNodeId) {
+    scrollSelectedNodeIntoView(props.selectedNodeId);
+  }
+});
+
+function visibleNodes(nodes: GraphNode[]) {
+  const limit = displayMode.value === '紧凑' ? 6 : 12;
+  const visible = nodes.slice(0, limit);
+
+  if (!props.selectedNodeId || visible.some((node) => node.id === props.selectedNodeId)) {
+    return visible;
+  }
+
+  const selected = nodes.find((node) => node.id === props.selectedNodeId);
+  return selected ? [...visible, selected] : visible;
+}
+
+function setNodeRef(nodeId: string, element: Element | null) {
+  if (element instanceof HTMLElement) {
+    nodeRefs.set(nodeId, element);
+    return;
+  }
+  nodeRefs.delete(nodeId);
+}
+
+async function scrollSelectedNodeIntoView(nodeId: string) {
+  await nextTick();
+  nodeRefs.get(nodeId)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center',
+    inline: 'center',
+  });
+}
 </script>
