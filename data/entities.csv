@@ -21,6 +21,9 @@ segment_energy,能源,IndustrySegment,AI基建,支撑生态层,能源,影响数�
 segment_security,安全,IndustrySegment,AI基建,支撑生态层,安全,覆盖数据安全、模型安全、网络安全和合规治理。,ev_056;ev_068;ev_069
 segment_ops,运维,IndustrySegment,AI基建,支撑生态层,运维,AI基础设施的部署、监控、自动化运维和优化服务。,ev_085;ev_136
 segment_data_resources,数据资源,IndustrySegment,AI基建,支撑生态层,数据资源,模型训练和推理所需的数据资产、治理和共享体系。,ev_063;ev_064;ev_065;ev_066;ev_067
+scenario_llm_training,大模型训练,ApplicationScenario,AI基建,下游服务层,终端应用场景,大模型预训练和微调场景，是AI基建下游算力需求的最大来源。,ev_040;ev_044
+scenario_industrial_quality,工业质检,ApplicationScenario,AI基建,下游服务层,终端应用场景,基于AI视觉检测的工业质量检测场景，在制造行业渗透率快速提升。,ev_051;ev_090
+scenario_intelligent_customer_service,智能客服,ApplicationScenario,AI基建,下游服务层,终端应用场景,基于大模型和NLP技术的智能客服与对话场景，已形成可复用落地范式。,ev_051;ev_091
 company_cambricon,寒武纪,Company,AI基建,上游基础层,GPU,专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,ev_073
 company_moorethreads,摩尔线程,Company,AI基建,上游基础层,GPU,国产GPU企业，2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,ev_074
 company_muxi,沐曦,Company,AI基建,上游基础层,GPU,中国首批实现全流程国产化的高端GPU企业，2025年排名第三，价值2500亿元。,ev_074
@@ -165,6 +168,25 @@ tech_distributed_training,分布式AI训练架构,Technology,AI基建,中游设�
 tech_gpu_pooling,GPU池化与切分技术,Technology,AI基建,中游设施层,算力调度平台,将物理GPU虚拟化为可动态切分的算力资源，提升利用率，青云AI智算平台已支持。,ev_096
 tech_sft,监督微调,Technology,AI基建,下游服务层,大模型平台,Supervised Fine-Tuning，在预训练模型基础上用标注数据微调，使模型适应特定任务。,ev_044
 tech_rlhf,基于人类反馈的强化学习,Technology,AI基建,下游服务层,大模型平台,Reinforcement Learning from Human Feedback，通过人类偏好对齐模型输出，提升大模型实用性和安全性。,ev_044
+tech_silicon_photonics,硅光集成技术,Technology,AI基建,上游基础层,光模块,利用硅基材料实现光电子集成，提高光模块性能和降低功耗。,ev_026
+tech_two_phase_liquid,两相浸没式液冷,Technology,AI基建,上游基础层,液冷,利用相变原理的浸没式液冷技术，散热效率远超单相液冷。,ev_084
+tech_distributed_storage_engine,分布式存储引擎,Technology,AI基建,上游基础层,存储,为大规模AI数据训练提供高吞吐、低延迟的分布式文件系统。,ev_089
+tech_aiops,智能运维AIOps,Technology,AI基建,支撑生态层,运维,利用AI技术实现基础设施智能监控、故障预测和自动化修复。,ev_136
+tech_model_quantization,模型量化压缩,Technology,AI基建,下游服务层,大模型平台,通过降低模型精度减少计算和存储需求，提升推理效率。,ev_049
+tech_rag,检索增强生成RAG,Technology,AI基建,下游服务层,大模型平台,结合外部知识库的检索和生成，提高大模型回答准确性。,ev_049
+tech_container_scheduling,容器化编排调度,Technology,AI基建,中游设施层,算力调度平台,基于Kubernetes等容器编排工具实现AI工作负载的自动化部署和管理。,ev_096
+tech_high_speed_interconnect,高速互联总线,Technology,AI基建,上游基础层,GPU,用于GPU间通信的高速互连技术，如NVLink、Infinity Fabric等。,ev_007
+tech_heterogeneous_memory_pool,异构内存池化,Technology,AI基建,上游基础层,存储,将不同类型内存（HBM、DRAM、NVM）池化，提升内存利用效率。,ev_091
+tech_advanced_packaging,先进封装技术,Technology,AI基建,上游基础层,AI芯片,如Chiplet、3D封装等，提升芯片集成度和性能。,ev_073
+tech_sdn,软件定义网络SDN,Technology,AI基建,上游基础层,交换机,通过软件集中控制网络，实现灵活流量调度和自动化运维。,ev_092
+tech_carbon_neutral,碳中和管理技术,Technology,AI基建,支撑生态层,能源,利用碳核算、绿电交易等手段助力数据中心实现碳中和。,ev_062
+tech_federated_learning,联邦学习,Technology,AI基建,下游服务层,大模型平台,在保护数据隐私前提下，实现多方协同建模。,ev_049
+tech_edge_framework,边缘计算框架,Technology,AI基建,下游服务层,AI应用企业,为边缘端AI推理提供轻量化部署和运行环境。,ev_048
+tech_auto_annotation,自动化数据标注,Technology,AI基建,支撑生态层,数据资源,利用AI辅助或自动生成训练数据标注，降低人工成本。,ev_067
+tech_model_alignment,模型安全对齐,Technology,AI基建,支撑生态层,安全,确保大模型输出符合人类价值观和法律法规的技术。,ev_068
+tech_parallel_filesystem,并行文件系统,Technology,AI基建,上游基础层,存储,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,ev_089
+tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,中游设施层,算力调度平台,根据工作负载自动调整计算资源，实现成本优化。,ev_096
+tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度平台,将物理GPU划分为多个虚拟GPU，支持多租户共享。,ev_096
 company_nvidia,NVIDIA,Company,AI基建,上游基础层,GPU,全球GPU与AI加速芯片龙头，提供H100、Blackwell等旗舰产品，数据中心GPU市占率超80%。,ev_001;ev_002;ev_003
 company_amd,AMD,Company,AI基建,上游基础层,GPU,全球领先的GPU和CPU供应商，Instinct MI系列加速器对标NVIDIA，在AI训练领域快速追赶。,ev_013;ev_014
 company_intel,Intel,Company,AI基建,上游基础层,CPU,全球CPU龙头，提供至强处理器和Gaudi AI加速器，在通用计算和AI推理领域具备强大实力。,ev_018;ev_019
@@ -221,22 +243,3 @@ product_yi_llm,零一万物Yi大模型,ProductService,AI基建,下游服务层,�
 product_minimax_llm,MiniMax大模型,ProductService,AI基建,下游服务层,大模型平台,MiniMax多模态大模型，支持文本、图像和语音交互。,ev_082
 product_step_llm,阶跃星辰Step大模型,ProductService,AI基建,下游服务层,大模型平台,阶跃星辰推出的Step系列大模型，面向多种场景。,ev_082
 product_yufu_cloud,有孚云平台,ProductService,AI基建,下游服务层,云算力,有孚网络提供的云计算基础设施及算力租用服务。,ev_043
-tech_silicon_photonics,硅光集成技术,Technology,AI基建,上游基础层,光模块,利用硅基材料实现光电子集成，提高光模块性能和降低功耗。,ev_026
-tech_two_phase_liquid,两相浸没式液冷,Technology,AI基建,上游基础层,液冷,利用相变原理的浸没式液冷技术，散热效率远超单相液冷。,ev_084
-tech_distributed_storage_engine,分布式存储引擎,Technology,AI基建,上游基础层,存储,为大规模AI数据训练提供高吞吐、低延迟的分布式文件系统。,ev_089
-tech_aiops,智能运维AIOps,Technology,AI基建,支撑生态层,运维,利用AI技术实现基础设施智能监控、故障预测和自动化修复。,ev_136
-tech_model_quantization,模型量化压缩,Technology,AI基建,下游服务层,大模型平台,通过降低模型精度减少计算和存储需求，提升推理效率。,ev_049
-tech_rag,检索增强生成RAG,Technology,AI基建,下游服务层,大模型平台,结合外部知识库的检索和生成，提高大模型回答准确性。,ev_049
-tech_container_scheduling,容器化编排调度,Technology,AI基建,中游设施层,算力调度平台,基于Kubernetes等容器编排工具实现AI工作负载的自动化部署和管理。,ev_096
-tech_high_speed_interconnect,高速互联总线,Technology,AI基建,上游基础层,GPU,用于GPU间通信的高速互连技术，如NVLink、Infinity Fabric等。,ev_007
-tech_heterogeneous_memory_pool,异构内存池化,Technology,AI基建,上游基础层,存储,将不同类型内存（HBM、DRAM、NVM）池化，提升内存利用效率。,ev_091
-tech_advanced_packaging,先进封装技术,Technology,AI基建,上游基础层,AI芯片,如Chiplet、3D封装等，提升芯片集成度和性能。,ev_073
-tech_sdn,软件定义网络SDN,Technology,AI基建,上游基础层,交换机,通过软件集中控制网络，实现灵活流量调度和自动化运维。,ev_092
-tech_carbon_neutral,碳中和管理技术,Technology,AI基建,支撑生态层,能源,利用碳核算、绿电交易等手段助力数据中心实现碳中和。,ev_062
-tech_federated_learning,联邦学习,Technology,AI基建,下游服务层,大模型平台,在保护数据隐私前提下，实现多方协同建模。,ev_049
-tech_edge_framework,边缘计算框架,Technology,AI基建,下游服务层,AI应用企业,为边缘端AI推理提供轻量化部署和运行环境。,ev_048
-tech_auto_annotation,自动化数据标注,Technology,AI基建,支撑生态层,数据资源,利用AI辅助或自动生成训练数据标注，降低人工成本。,ev_067
-tech_model_alignment,模型安全对齐,Technology,AI基建,支撑生态层,安全,确保大模型输出符合人类价值观和法律法规的技术。,ev_068
-tech_parallel_filesystem,并行文件系统,Technology,AI基建,上游基础层,存储,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,ev_089
-tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,中游设施层,算力调度平台,根据工作负载自动调整计算资源，实现成本优化。,ev_096
-tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度平台,将物理GPU划分为多个虚拟GPU，支持多租户共享。,ev_096
