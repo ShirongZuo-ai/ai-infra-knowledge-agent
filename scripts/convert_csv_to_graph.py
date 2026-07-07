@@ -6,8 +6,8 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
-DEFAULT_OUTPUT = PROJECT_ROOT / "backend" / "data" / "graph.generated.json"
 BACKEND_GRAPH = PROJECT_ROOT / "backend" / "data" / "graph.json"
+DEFAULT_OUTPUT = BACKEND_GRAPH
 
 LAYER_MAP = {
     "基础层": "上游基础层",
@@ -92,7 +92,7 @@ def split_ids(value):
 def to_int_or_original(value):
     text = (value or "").strip()
     if not text:
-        return ""
+        return None
     try:
         return int(text)
     except ValueError:
@@ -141,38 +141,44 @@ def warn_empty_evidence_ids(rows, id_field, label, warnings):
         )
 
 
-def validate_relation_refs(relations, entity_ids):
-    errors = []
+def validate_relation_refs(relations, entity_ids, warnings):
+    missing_refs = []
     for row_number, row in enumerate(relations, start=2):
         relation_id = (row.get("relation_id") or "").strip()
         source = (row.get("source_entity_id") or "").strip()
         target = (row.get("target_entity_id") or "").strip()
 
         if source not in entity_ids:
-            errors.append(
+            missing_refs.append(
                 f"关系 {relation_id} 第 {row_number} 行：source_entity_id {source} 不存在于 entities.csv"
             )
         if target not in entity_ids:
-            errors.append(
+            missing_refs.append(
                 f"关系 {relation_id} 第 {row_number} 行：target_entity_id {target} 不存在于 entities.csv"
             )
 
-    if errors:
-        raise ConversionError("关系表引用了不存在的实体：\n" + "\n".join(errors[:30]))
+    if missing_refs:
+        warnings.append(
+            "关系表存在 source/target 未匹配实体的情况，已保留原始关系。示例："
+            + "；".join(missing_refs[:10])
+        )
 
 
-def validate_evidence_refs(rows, id_field, label, evidence_ids):
-    errors = []
+def validate_evidence_refs(rows, id_field, label, evidence_ids, warnings):
+    missing_refs = []
     for row_number, row in enumerate(rows, start=2):
         item_id = (row.get(id_field) or "").strip()
         for evidence_id in split_ids(row.get("evidence_ids", "")):
             if evidence_id not in evidence_ids:
-                errors.append(
+                missing_refs.append(
                     f"{label} {item_id} 第 {row_number} 行：evidence_id {evidence_id} 不存在于 evidence.csv"
                 )
 
-    if errors:
-        raise ConversionError("引用了不存在的证据 ID：\n" + "\n".join(errors[:30]))
+    if missing_refs:
+        warnings.append(
+            f"{label} 存在 evidence_ids 未匹配证据的情况，已保留原始引用。示例："
+            + "；".join(missing_refs[:10])
+        )
 
 
 def validate_evidence_related_refs(evidence_rows, entity_ids, warnings):
@@ -192,19 +198,22 @@ def validate_evidence_related_refs(evidence_rows, entity_ids, warnings):
         )
 
 
-def validate_assessment_refs(assessments, entity_ids):
-    errors = []
+def validate_assessment_refs(assessments, entity_ids, warnings):
+    missing_refs = []
     for row_number, row in enumerate(assessments, start=2):
         assessment_id = (row.get("assessment_id") or "").strip()
         target = (row.get("target_entity_id") or "").strip()
 
         if target not in entity_ids:
-            errors.append(
+            missing_refs.append(
                 f"分析判断 {assessment_id} 第 {row_number} 行：target_entity_id {target} 不存在于 entities.csv"
             )
 
-    if errors:
-        raise ConversionError("分析判断表引用了不存在的实体：\n" + "\n".join(errors[:30]))
+    if missing_refs:
+        warnings.append(
+            "分析判断表存在 target_entity_id 未匹配实体的情况，已保留原始判断。示例："
+            + "；".join(missing_refs[:10])
+        )
 
 
 def convert_entities(rows, normalize_layer, normalize_entity_type):
@@ -223,8 +232,10 @@ def convert_entities(rows, normalize_layer, normalize_entity_type):
         nodes.append(
             {
                 "id": (row.get("entity_id") or "").strip(),
+                "entity_id": (row.get("entity_id") or "").strip(),
                 "name": (row.get("name") or "").strip(),
                 "type": entity_type,
+                "entity_type": entity_type,
                 "industry": (row.get("industry") or "").strip(),
                 "layer": layer,
                 "segment": (row.get("segment") or "").strip(),
@@ -244,10 +255,15 @@ def convert_relations(rows):
         edges.append(
             {
                 "id": (row.get("relation_id") or "").strip(),
+                "relation_id": (row.get("relation_id") or "").strip(),
                 "source": (row.get("source_entity_id") or "").strip(),
                 "target": (row.get("target_entity_id") or "").strip(),
+                "source_entity_id": (row.get("source_entity_id") or "").strip(),
+                "target_entity_id": (row.get("target_entity_id") or "").strip(),
                 "type": (row.get("relation_type") or "").strip(),
+                "relation_type": (row.get("relation_type") or "").strip(),
                 "name": (row.get("relation_name_cn") or "").strip(),
+                "relation_name_cn": (row.get("relation_name_cn") or "").strip(),
                 "summary": summary,
                 "description": summary,
                 "confidence": to_int_or_original(row.get("confidence", "")),
@@ -265,6 +281,7 @@ def convert_evidence(rows):
         evidence.append(
             {
                 "id": (row.get("evidence_id") or "").strip(),
+                "evidence_id": (row.get("evidence_id") or "").strip(),
                 "title": (row.get("title") or "").strip(),
                 "source_type": (row.get("source_type") or "").strip(),
                 "source_org": (row.get("source_org") or "").strip(),
@@ -273,6 +290,7 @@ def convert_evidence(rows):
                 "summary": summary,
                 "description": summary,
                 "related_node_ids": split_ids(row.get("related_entity_ids", "")),
+                "related_entity_ids": split_ids(row.get("related_entity_ids", "")),
                 "evidence_target": (row.get("evidence_target") or "").strip(),
                 "credibility_score": to_int_or_original(row.get("credibility_score", "")),
             }
@@ -286,8 +304,10 @@ def convert_assessments(rows):
         assessments.append(
             {
                 "id": (row.get("assessment_id") or "").strip(),
+                "assessment_id": (row.get("assessment_id") or "").strip(),
                 "target_entity_id": (row.get("target_entity_id") or "").strip(),
                 "type": (row.get("assessment_type") or "").strip(),
+                "assessment_type": (row.get("assessment_type") or "").strip(),
                 "value_level": (row.get("value_level") or "").strip(),
                 "score": to_int_or_original(row.get("score", "")),
                 "summary": (row.get("summary") or "").strip(),
@@ -319,37 +339,31 @@ def convert(args):
     entity_ids = {(row.get("entity_id") or "").strip() for row in entities}
     evidence_ids = {(row.get("evidence_id") or "").strip() for row in evidence_rows}
 
-    validate_relation_refs(relations, entity_ids)
+    validate_relation_refs(relations, entity_ids, warnings)
     validate_evidence_related_refs(evidence_rows, entity_ids, warnings)
-    validate_evidence_refs(entities, "entity_id", "entities.csv", evidence_ids)
-    validate_evidence_refs(relations, "relation_id", "relations.csv", evidence_ids)
+    validate_evidence_refs(entities, "entity_id", "entities.csv", evidence_ids, warnings)
+    validate_evidence_refs(relations, "relation_id", "relations.csv", evidence_ids, warnings)
 
     warn_empty_evidence_ids(entities, "entity_id", "entities.csv", warnings)
     warn_empty_evidence_ids(relations, "relation_id", "relations.csv", warnings)
+
+    assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
+    validate_fields(assessment_fields, "assessments.csv")
+    require_unique(assessments, "assessment_id", "assessments.csv")
+    if not assessments:
+        warnings.append("assessments.csv 只有表头，没有数据行。")
+    validate_assessment_refs(assessments, entity_ids, warnings)
+    validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids, warnings)
+    warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
 
     graph = {
         "nodes": convert_entities(entities, args.normalize_layer, args.normalize_entity_type),
         "edges": convert_relations(relations),
         "evidence": convert_evidence(evidence_rows),
+        "assessments": convert_assessments(assessments),
     }
 
-    if args.include_assessments:
-        assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
-        validate_fields(assessment_fields, "assessments.csv")
-        require_unique(assessments, "assessment_id", "assessments.csv")
-        if not assessments:
-            warnings.append("assessments.csv 只有表头，没有数据行。")
-        validate_assessment_refs(assessments, entity_ids)
-        validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids)
-        warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
-        graph["assessments"] = convert_assessments(assessments)
-
     output_path = args.output.resolve()
-    if output_path == BACKEND_GRAPH and not args.overwrite_graph:
-        raise ConversionError(
-            "拒绝覆盖 backend/data/graph.json：如果确认要覆盖，请添加 --overwrite-graph"
-        )
-
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as file:
         json.dump(graph, file, ensure_ascii=False, indent=2)
@@ -359,11 +373,7 @@ def convert(args):
     print(f"节点数：{len(graph['nodes'])}")
     print(f"关系数：{len(graph['edges'])}")
     print(f"证据数：{len(graph['evidence'])}")
-    if "assessments" in graph:
-        print(f"分析判断数：{len(graph['assessments'])}")
-    else:
-        print()
-        # print("分析判断：未写入 graph.json（assessments.csv 单独保留）")
+    print(f"分析判断数：{len(graph['assessments'])}")
     print(f"警告数：{len(warnings)}")
     for warning in warnings:
         print(f"警告：{warning}")
@@ -377,17 +387,7 @@ def parse_args():
         "--output",
         type=Path,
         default=DEFAULT_OUTPUT,
-        help="输出 JSON 路径。默认：backend/data/graph.generated.json",
-    )
-    parser.add_argument(
-        "--overwrite-graph",
-        action="store_true",
-        help="当 --output 指向 backend/data/graph.json 时，允许覆盖该文件。",
-    )
-    parser.add_argument(
-        "--include-assessments",
-        action="store_true",
-        help="可选：将 assessments.csv 也写入 graph.json。默认不写入，保持当前 API 说明格式。",
+        help="输出 JSON 路径。默认：backend/data/graph.json",
     )
     parser.add_argument(
         "--normalize-layer",

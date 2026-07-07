@@ -154,7 +154,7 @@ curl http://127.0.0.1:8000/api/graph
 
 这是点击节点后的详情接口。前端在用户点击某个节点时，使用该节点的 `id` 请求详情数据。
 
-注意：`node_id` 要使用 `node.id`，不要使用 `node.name`。例如使用 `product_ai_server`，不要使用 `AI服务器`。
+注意：`node_id` 要使用 `node.id`，不要使用 `node.name`。例如使用 `segment_ai_server`，不要使用 `AI服务器`。
 
 ### 请求方式
 
@@ -165,7 +165,7 @@ GET /api/node/{node_id}
 ### 示例请求
 
 ```bash
-curl http://127.0.0.1:8000/api/node/product_ai_server
+curl http://127.0.0.1:8000/api/node/segment_ai_server
 ```
 
 ### 示例返回结构
@@ -334,7 +334,7 @@ curl http://127.0.0.1:8000/api/graph
 ```
 
 ```bash
-curl http://127.0.0.1:8000/api/node/product_ai_server
+curl http://127.0.0.1:8000/api/node/segment_ai_server
 ```
 
 ```bash
