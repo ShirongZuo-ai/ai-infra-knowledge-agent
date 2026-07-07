@@ -6,6 +6,7 @@ from backend.services.search_service import search_graph
 
 
 ANSWER_TYPES = {
+    "industry_structure": "industry_structure",
     "position": "entity_positioning",
     "relation": "relation_query",
     "evidence": "evidence_query",
@@ -61,6 +62,19 @@ RISK_TERMS = {"风险", "不确定性", "约束"}
 EVIDENCE_TERMS = {"证据", "依据", "来源", "支撑"}
 RELATION_TERMS = {"上下游", "上游", "下游", "关系", "依赖", "供应"}
 POSITION_TERMS = {"位置", "定位", "属于", "处于", "哪个环节"}
+INDUSTRY_STRUCTURE_TERMS = {
+    "层级",
+    "分层",
+    "产业链结构",
+    "产业结构",
+    "上游",
+    "中游",
+    "下游",
+    "支撑生态",
+    "上游基础层",
+    "中游设施层",
+    "下游服务层",
+}
 
 PROFIT_ASSESSMENT_TYPES = {"利润池", "价值作用", "市场空间"}
 CONTROL_ASSESSMENT_TYPES = {"控制点强度", "进入壁垒", "国产替代机会", "合作价值"}
@@ -69,6 +83,9 @@ RISK_ASSESSMENT_TYPES = {"风险水平"}
 
 def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
     answer_type = _classify_question(question)
+    if answer_type == ANSWER_TYPES["industry_structure"]:
+        return _industry_structure_answer(graph, question)
+
     keywords = _extract_keywords(question)
     nodes: List[Dict[str, Any]] = []
     relations: List[Dict[str, Any]] = []
@@ -144,6 +161,8 @@ def _classify_question(question: str) -> str:
         return ANSWER_TYPES["risk"]
     if _has_any(question, EVIDENCE_TERMS):
         return ANSWER_TYPES["evidence"]
+    if _has_any(question, INDUSTRY_STRUCTURE_TERMS) and not _has_any(question, RELATION_TERMS):
+        return ANSWER_TYPES["industry_structure"]
     if _has_any(question, RELATION_TERMS):
         return ANSWER_TYPES["relation"]
     if _has_any(question, POSITION_TERMS):
@@ -235,6 +254,73 @@ def _select_assessments(
         return candidates
     scoped = [item for item in candidates if item.get("target_entity_id") in node_ids]
     return scoped or candidates
+
+
+def _industry_structure_answer(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+) -> Dict[str, Any]:
+    segments = [
+        node for node in graph.get("nodes", [])
+        if node.get("type") == "IndustrySegment"
+    ]
+    layer_order = ["上游基础层", "中游设施层", "下游服务层", "支撑生态层"]
+    segments.sort(
+        key=lambda node: (
+            layer_order.index(node.get("layer")) if node.get("layer") in layer_order else len(layer_order),
+            node.get("segment") or "",
+            node.get("name") or "",
+        )
+    )
+    segment_ids = {node["id"] for node in segments}
+    relations = [
+        edge for edge in graph.get("edges", [])
+        if edge.get("source") in segment_ids or edge.get("target") in segment_ids
+    ][:30]
+    assessments = [
+        item for item in graph.get("assessments", [])
+        if item.get("target_entity_id") in segment_ids
+    ]
+    evidence = _dedupe_by_id(
+        _evidence_for_nodes(graph, segments)
+        + _evidence_for_relations(graph, relations)
+        + _evidence_for_assessments(graph, assessments)
+    )
+
+    return {
+        "question": question,
+        "answer_type": ANSWER_TYPES["industry_structure"],
+        "answer": _build_industry_structure_answer(segments),
+        "industry_boundary": _build_industry_boundary(segments),
+        "entities": segments,
+        "relations": relations,
+        "evidence": evidence,
+        "assessments": assessments,
+        "profit_pool": [],
+        "control_points": [],
+        "risks": [],
+        "limitations": "当前 /api/agent 是规则版 Agent；产业链层级划分基于现有 CSV 图谱中的 layer、segment 和 entity_type 字段。",
+    }
+
+
+def _build_industry_structure_answer(segments: List[Dict[str, Any]]) -> str:
+    grouped: Dict[str, List[str]] = {}
+    for segment in segments:
+        grouped.setdefault(segment.get("layer") or "未标注层级", []).append(
+            segment.get("name") or segment.get("segment") or segment.get("id", "")
+        )
+    layer_order = ["上游基础层", "中游设施层", "下游服务层", "支撑生态层"]
+    layer_parts = []
+    for layer in layer_order:
+        names = grouped.get(layer, [])
+        if names:
+            layer_parts.append(f"{layer}包括：{'、'.join(names)}")
+    return (
+        "AI 基建产业链当前按 layer / segment / entity_type 组织，"
+        "其中 layer 表示产业层级，segment 表示产业环节，entity_type 表示实体类型。"
+        "当前图谱采用四层结构：上游基础层、中游设施层、下游服务层、支撑生态层。"
+        + (" " + "；".join(layer_parts) + "。" if layer_parts else "")
+    )
 
 
 def _evidence_for_nodes(
