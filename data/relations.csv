@@ -88,17 +88,17 @@ rel_086,company_huawei,company_inspur,COMPETES_WITH,竞争,华为与浪潮在AI�
 rel_087,company_alibaba,company_zhipuai,COMPETES_WITH,竞争,阿里云PAI与智谱AI在大模型平台市场存在竞争。,3,ev_044;ev_081
 rel_088,company_volcanoengine,company_deepseek,COMPETES_WITH,竞争,豆包与DeepSeek在大模型市场存在竞争。,3,ev_079;ev_082
 rel_089,company_zhipuai,company_deepseek,COMPETES_WITH,竞争,智谱GLM与DeepSeek在大模型市场存在竞争。,3,ev_081;ev_082
-rel_090,tech_cuda,product_h100,SUPPORTS,支撑,CUDA支撑H100 GPU的软件生态和开发体验。,5,ev_002
+rel_090,tech_cuda,product_h100,USES_TECHNOLOGY,采用技术,产品H100采用CUDA软件生态。,5,ev_002
 rel_091,company_amd,company_huawei,COMPETES_WITH,竞争,AMD ROCm与华为昇腾生态在AI计算平台市场存在竞争。,3,ev_013;ev_072
-rel_092,tech_hbm,product_h100,SUPPORTS,支撑,HBM高带宽内存支撑H100 GPU的训练与推理性能。,5,ev_021;ev_022
-rel_093,tech_infiniband,segment_data_center,SUPPORTS,支撑,InfiniBand技术支撑数据中心高速互联。,5,ev_004
+rel_092,tech_hbm,product_h100,USES_TECHNOLOGY,采用技术,产品H100采用HBM高带宽内存支撑训练与推理性能。,5,ev_021;ev_022
+rel_093,tech_infiniband,segment_data_center,USES_TECHNOLOGY,采用技术,数据中心采用InfiniBand技术实现高速互联。,5,ev_004
 rel_094,company_envicool,tech_yehuan_vacuum_cdu,PRODUCES,生产/提供,英维克生产/提供液环式真空CDU技术产品。,5,ev_083
-rel_095,tech_moe,product_doubao,SUPPORTS,支撑,MoE架构支撑豆包大模型的高效推理和低成本运营。,4,ev_049;ev_079
+rel_095,tech_moe,product_doubao,USES_TECHNOLOGY,采用技术,豆包大模型采用MoE架构实现高效推理和低成本运营。,4,ev_049;ev_079
 rel_096,company_inspur,company_huawei,COMPETES_WITH,竞争,浪潮AI服务器与华为Atlas 900在AI计算整机市场竞争。,3,ev_037;ev_075;ev_072
 rel_097,company_alibaba,product_tongyi_qianwen,PRODUCES,生产/提供,阿里巴巴生产/提供通义千问大模型产品。,5,ev_044;ev_100
 rel_098,company_baidu,product_wenxin,PRODUCES,生产/提供,百度生产/提供文心一言大模型产品。,5,ev_098
 rel_099,company_tencent,product_hunyuan,PRODUCES,生产/提供,腾讯生产/提供混元大模型产品。,5,ev_099
-rel_100,tech_ascend_cann,product_ascend,SUPPORTS,支撑,昇腾CANN支撑昇腾AI处理器的软件生态。,5,ev_072
+rel_100,tech_ascend_cann,product_ascend,USES_TECHNOLOGY,采用技术,华为昇腾AI处理器采用CANN软件生态。,5,ev_072
 rel_101,segment_ai_chip,segment_ai_server,SUPPLIES_TO,供应给,AI芯片为AI服务器提供核心计算加速能力。,5,ev_072;ev_035
 rel_102,segment_cpu,segment_ai_server,SUPPLIES_TO,供应给,CPU为AI服务器提供通用计算和基础控制能力。,5,ev_018;ev_035
 rel_103,segment_storage,segment_ai_server,SUPPLIES_TO,供应给,高带宽内存和存储能力直接支撑AI服务器训练与推理效率。,5,ev_021;ev_022;ev_035
@@ -156,9 +156,9 @@ rel_154,company_yufu,segment_cloud_compute,BELONGS_TO,属于,有孚网络属于�
 rel_155,company_hlhg,segment_cloud_compute,BELONGS_TO,属于,互联港湾属于云算力环节,4,ev_043
 rel_156,company_hongjunwei,segment_cpu,BELONGS_TO,属于,鸿钧微属于CPU环节,4,ev_143
 rel_157,company_siliconmotion,segment_cpu,BELONGS_TO,属于,芯动科技属于CPU环节,4,ev_144
-rel_158,tech_silicon_photonics,segment_optical_module,BELONGS_TO,属于,硅光集成技术属于光模块环节,4,ev_026
-rel_159,tech_two_phase_liquid,segment_liquid_cooling,BELONGS_TO,属于,两相浸没式液冷属于液冷环节,4,ev_084
-rel_160,tech_distributed_storage_engine,segment_storage,BELONGS_TO,属于,分布式存储引擎属于存储环节,4,ev_089
+rel_158,tech_silicon_photonics,segment_optical_module,CORRESPONDS_TO_PRODUCT,对应产品,硅光集成技术对应光模块产品，是光模块的核心技术之一。,4,ev_026
+rel_159,tech_two_phase_liquid,segment_liquid_cooling,CORRESPONDS_TO_PRODUCT,对应产品,两相浸没式液冷技术对应液冷散热产品。,4,ev_084
+rel_160,tech_distributed_storage_engine,segment_storage,CORRESPONDS_TO_PRODUCT,对应产品,分布式存储引擎对应存储产品，为AI训练提供数据存储支撑。,4,ev_089
 rel_161,tech_aiops,segment_ops,BELONGS_TO,属于,智能运维AIOps属于运维环节,5,ev_136
 rel_162,tech_model_quantization,segment_model_platform,BELONGS_TO,属于,模型量化压缩属于大模型平台环节,4,ev_049
 rel_163,tech_rag,segment_model_platform,BELONGS_TO,属于,检索增强生成RAG属于大模型平台环节,4,ev_049
