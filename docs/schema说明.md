@@ -28,7 +28,7 @@ entity_id,name,entity_type,industry,layer,segment,summary,evidence_ids
 
 | 字段 | 是否必填 | 含义 | 填写示例 |
 |---|---|---|---|
-| `entity_id` | 必填 | 实体唯一 ID，全表不可重复 | `company_nvidia` |
+| `entity_id` | 必填 | 实体唯一 ID，全表不可重复 | `company_inspur` |
 | `name` | 必填 | 实体名称 | `NVIDIA` |
 | `entity_type` | 必填 | 实体类型，只能从实体类型枚举中选择 | `Company` |
 | `industry` | 必填 | 所属产业，用于未来多产业复用 | `AI基建` |
@@ -65,7 +65,7 @@ relation_id,source_entity_id,target_entity_id,relation_type,relation_name_cn,sum
 | 字段 | 是否必填 | 含义 | 填写示例 |
 |---|---|---|---|
 | `relation_id` | 必填 | 关系唯一 ID，全表不可重复 | `rel_001` |
-| `source_entity_id` | 必填 | 起点实体 ID，必须存在于 `entities.csv` | `company_nvidia` |
+| `source_entity_id` | 必填 | 起点实体 ID，必须存在于 `entities.csv` | `company_inspur` |
 | `target_entity_id` | 必填 | 终点实体 ID，必须存在于 `entities.csv` | `product_gpu` |
 | `relation_type` | 必填 | 关系类型，只能从关系类型枚举中选择 | `PRODUCES` |
 | `relation_name_cn` | 必填 | 中文关系名 | `生产/提供` |
@@ -111,7 +111,7 @@ evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summa
 | `publish_date` | 可选 | 发布时间，建议用 `YYYY-MM-DD` | `2025-02-26` |
 | `url_or_page` | 必填 | 链接、页码或文件位置 | `https://...`、`第15页` |
 | `quote_or_summary` | 必填 | 关键摘录或摘要，用于说明证据支持什么 | `年报披露其数据中心业务与GPU产品相关。` |
-| `related_entity_ids` | 必填 | 关联实体 ID，多个值用英文分号分隔 | `company_nvidia;product_gpu` |
+| `related_entity_ids` | 必填 | 关联实体 ID，多个值用英文分号分隔 | `company_inspur;segment_ai_server` |
 | `evidence_target` | 必填 | 证据支撑对象类型，只能从证据目标枚举中选择 | `企业关系` |
 | `credibility_score` | 必填 | 证据可信度评分，1-5 分 | `5` |
 
@@ -184,8 +184,8 @@ assessment_id,target_entity_id,assessment_type,value_level,score,summary,basis,e
 |---|---|---|
 | 产业 | `industry_英文或拼音简称` | `industry_ai_infra` |
 | 产业环节 | `segment_英文或拼音简称` | `segment_ai_chip` |
-| 企业 | `company_英文或拼音简称` | `company_nvidia`、`company_inspur` |
-| 产品/服务 | `product_英文或拼音简称` | `product_gpu`、`product_ai_server` |
+| 企业 | `company_英文或拼音简称` | `company_inspur`、`company_huawei` |
+| 产品/服务 | `product_英文或拼音简称` | `product_blackwell`、`product_ascend` |
 | 技术 | `tech_英文或拼音简称` | `tech_hbm`、`tech_liquid_cooling` |
 | 应用场景 | `scenario_英文或拼音简称` | `scenario_llm_training` |
 | 政策/标准 | `policy_编号或简称` | `policy_compute_001` |
@@ -254,21 +254,21 @@ GPU，CUDA，AI芯片
 
 ```csv
 entity_id,name,entity_type,industry,layer,segment,summary,evidence_ids
-company_nvidia,NVIDIA,Company,AI基建,上游基础层,AI芯片/GPU,全球主要GPU和AI加速芯片企业,ev_001
+company_inspur,浪潮信息,Company,AI基建,中游设施层,AI服务器,AI服务器和算力基础设施供应商,ev_036
 ```
 
 ### relations.csv 示例
 
 ```csv
 relation_id,source_entity_id,target_entity_id,relation_type,relation_name_cn,summary,confidence,evidence_ids
-rel_001,company_nvidia,product_gpu,PRODUCES,生产/提供,NVIDIA 提供 GPU 等 AI 加速芯片产品。,5,ev_001
+rel_004,company_inspur,segment_ai_server,BELONGS_TO,属于,浪潮信息属于AI服务器环节,5,ev_036
 ```
 
 ### evidence.csv 示例
 
 ```csv
 evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summary,related_entity_ids,evidence_target,credibility_score
-ev_001,NVIDIA FY2025 Annual Report,年报,NVIDIA,2025-02-26,https://www.nvidia.com/en-us/investor-relations/,年报披露其数据中心业务与 GPU 产品相关。,company_nvidia;product_gpu,企业关系,5
+ev_036,AI服务器市场资料,研报,公开资料,2025-01-01,https://example.com,资料支持 AI服务器 环节的市场和产业链判断。,company_inspur;segment_ai_server,企业关系,4
 ```
 
 ### assessments.csv 示例

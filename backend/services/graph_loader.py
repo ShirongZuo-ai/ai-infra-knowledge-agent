@@ -80,7 +80,7 @@ def _normalize_assessment(item: Dict[str, Any]) -> Dict[str, Any]:
 
 def load_graph() -> Dict[str, List[Dict[str, Any]]]:
     if not GRAPH_PATH.exists() or GRAPH_PATH.stat().st_size == 0:
-        return {"nodes": [], "edges": [], "evidence": []}
+        return {"nodes": [], "edges": [], "evidence": [], "assessments": []}
 
     with GRAPH_PATH.open("r", encoding="utf-8") as file:
         raw_graph = json.load(file)
@@ -93,11 +93,10 @@ def load_graph() -> Dict[str, List[Dict[str, Any]]]:
         "nodes": [_normalize_node(node) for node in nodes],
         "edges": [_normalize_edge(edge) for edge in edges],
         "evidence": [_normalize_evidence(item) for item in evidence],
-    }
-    if "assessments" in raw_graph:
-        graph["assessments"] = [
+        "assessments": [
             _normalize_assessment(item) for item in raw_graph.get("assessments", [])
-        ]
+        ],
+    }
     return graph
 
 

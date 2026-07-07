@@ -57,6 +57,14 @@ DOMAIN_TERMS = [
     "合作价值",
 ]
 
+PROFIT_TERMS = {"利润池", "高利润", "赚钱", "毛利", "价值"}
+CONTROL_TERMS = {"控制点", "卡点", "壁垒", "进入壁垒", "关键资源"}
+RISK_TERMS = {"风险"}
+
+PROFIT_ASSESSMENT_TYPES = {"利润池", "价值作用", "市场空间"}
+CONTROL_ASSESSMENT_TYPES = {"控制点强度", "进入壁垒", "国产替代机会", "合作价值"}
+RISK_ASSESSMENT_TYPES = {"风险水平"}
+
 
 def _extract_keywords(question: str) -> List[str]:
     tokens = re.findall(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]{2,}", question)
@@ -67,8 +75,13 @@ def _extract_keywords(question: str) -> List[str]:
             keywords.append(token)
 
     normalized_question = question.lower()
+    compact_question = re.sub(r"\s+", "", normalized_question)
     for term in DOMAIN_TERMS:
-        if term.lower() in normalized_question and term not in keywords:
+        normalized_term = term.lower()
+        if (
+            normalized_term in normalized_question
+            or normalized_term in compact_question
+        ) and term not in keywords:
             keywords.append(term)
 
     return keywords or [question]
@@ -83,6 +96,70 @@ def _dedupe_by_id(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             seen.add(item_id)
             result.append(item)
     return result
+
+
+def _has_any_term(question: str, terms: set[str]) -> bool:
+    return any(term in question for term in terms)
+
+
+def _filter_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessment_types: set[str],
+    target_node_ids: set[str],
+) -> List[Dict[str, Any]]:
+    candidates = [
+        item
+        for item in graph.get("assessments", [])
+        if item.get("type") in assessment_types
+    ]
+    if not target_node_ids:
+        return candidates
+
+    scoped = [
+        item for item in candidates if item.get("target_entity_id") in target_node_ids
+    ]
+    return scoped or candidates
+
+
+def _collect_evidence_for_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    evidence_by_id = {item["id"]: item for item in graph.get("evidence", [])}
+    evidence = []
+    for assessment in assessments:
+        for evidence_id in assessment.get("evidence_ids", []):
+            item = evidence_by_id.get(evidence_id)
+            if item:
+                evidence.append(item)
+    return _dedupe_by_id(evidence)
+
+
+def _build_industry_boundary(nodes: List[Dict[str, Any]]) -> Dict[str, Any]:
+    layers = sorted({node.get("layer") for node in nodes if node.get("layer")})
+    segments = sorted({node.get("segment") for node in nodes if node.get("segment")})
+    entity_types = sorted({node.get("type") for node in nodes if node.get("type")})
+    return {
+        "industry": "AI基建",
+        "layers": layers,
+        "segments": segments,
+        "entity_types": entity_types,
+    }
+
+
+def _format_assessment_items(
+    items: List[Dict[str, Any]],
+    nodes_by_id: Dict[str, Dict[str, Any]],
+) -> str:
+    summaries = []
+    for item in items[:3]:
+        target = nodes_by_id.get(item.get("target_entity_id"), {})
+        target_name = target.get("name") or item.get("target_entity_id") or "相关环节"
+        summaries.append(
+            f"{target_name} - {item.get('type', '分析判断')}（{item.get('value_level', '待确认')}）："
+            f"{item.get('summary', '').rstrip('。')}"
+        )
+    return "；".join(summaries)
 
 
 def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
@@ -103,6 +180,22 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
     edges = _dedupe_by_id(edges)
     evidence = _dedupe_by_id(evidence)
     assessments = _dedupe_by_id(assessments)
+    nodes_by_id = {node["id"]: node for node in graph.get("nodes", [])}
+    matched_node_ids = {node["id"] for node in nodes}
+
+    profit_pool: List[Dict[str, Any]] = []
+    control_points: List[Dict[str, Any]] = []
+    risks: List[Dict[str, Any]] = []
+
+    if _has_any_term(question, PROFIT_TERMS):
+        profit_pool = _filter_assessments(graph, PROFIT_ASSESSMENT_TYPES, matched_node_ids)
+    if _has_any_term(question, CONTROL_TERMS):
+        control_points = _filter_assessments(graph, CONTROL_ASSESSMENT_TYPES, matched_node_ids)
+    if _has_any_term(question, RISK_TERMS):
+        risks = _filter_assessments(graph, RISK_ASSESSMENT_TYPES, matched_node_ids)
+
+    assessments = _dedupe_by_id(assessments + profit_pool + control_points + risks)
+    evidence = _dedupe_by_id(evidence + _collect_evidence_for_assessments(graph, assessments))
 
     if not nodes and not edges and not evidence and not assessments:
         answer = (
@@ -124,6 +217,9 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
             f"{item.get('type', '分析判断')}：{item.get('summary', '').rstrip('。')}"
             for item in assessments[:3]
         )
+        profit_summaries = _format_assessment_items(profit_pool, nodes_by_id)
+        control_summaries = _format_assessment_items(control_points, nodes_by_id)
+        risk_summaries = _format_assessment_items(risks, nodes_by_id)
         evidence_titles = "；".join(item.get("title", "") for item in evidence[:3])
 
         parts = ["基于当前 AI 基建产业链知识图谱，可以形成以下初步判断："]
@@ -133,6 +229,12 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
             parts.append(f"图谱中的关系线索显示：{edge_summaries}。")
         if assessment_summaries:
             parts.append(f"分析判断：{assessment_summaries}。")
+        if profit_summaries:
+            parts.append(f"利润池线索：{profit_summaries}。")
+        if control_summaries:
+            parts.append(f"控制点与壁垒线索：{control_summaries}。")
+        if risk_summaries:
+            parts.append(f"风险线索：{risk_summaries}。")
         if evidence_titles:
             parts.append(f"可参考的证据来源包括：{evidence_titles}。")
         parts.append(
@@ -147,6 +249,12 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
         "matched_nodes": nodes,
         "matched_edges": edges,
         "evidence": evidence,
+        "industry_boundary": _build_industry_boundary(nodes),
+        "assessments": assessments,
+        "profit_pool": profit_pool,
+        "control_points": control_points,
+        "risks": risks,
+        "limitations": "当前 /api/ask 是规则版问答，未接入真实大模型；回答来自关键词匹配、图谱关系和 assessments 分析判断。",
     }
     if assessments:
         result["matched_assessments"] = assessments

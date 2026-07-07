@@ -32,6 +32,7 @@ def health() -> Dict[str, Any]:
         "node_count": len(graph["nodes"]),
         "edge_count": len(graph["edges"]),
         "evidence_count": len(graph["evidence"]),
+        "assessment_count": len(graph.get("assessments", [])),
     }
 
 
