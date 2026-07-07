@@ -1,28 +1,29 @@
 entity_id,name,entity_type,industry,layer,segment,summary,evidence_ids
-segment_ai_chip,AI芯片/GPU,IndustrySegment,AI基建,上游基础层,AI芯片/GPU,AI训练和推理的核心加速芯片环节,ev_001;ev_002;ev_006;ev_007;ev_008
-segment_cpu_dpu_npu,CPU/DPU/NPU,IndustrySegment,AI基建,上游基础层,CPU/DPU/NPU,通用计算和专用加速芯片环节,ev_009;ev_010;ev_011;ev_013;ev_014
-segment_memory_storage,存储与内存,IndustrySegment,AI基建,上游基础层,存储与内存,HBM和数据存储构成的关键性能支撑环节,ev_016;ev_017;ev_018;ev_019;ev_020
-segment_network_optics,网络与光模块,IndustrySegment,AI基建,上游基础层,网络与光模块,支撑AI数据中心高速互联和数据传输的环节,ev_021;ev_022;ev_025;ev_026;ev_027
-segment_cooling,散热与液冷,IndustrySegment,AI基建,上游基础层,散热与液冷,为高密度算力设备提供热管理和液冷能力的环节,ev_028;ev_029;ev_030;ev_031;ev_032
-segment_power,电力设备,IndustrySegment,AI基建,上游基础层,电力设备,为数据中心和AI基础设施提供供配电和UPS能力的环节,ev_033;ev_034;ev_035
-segment_ai_server,AI服务器,IndustrySegment,AI基建,中游设施层,AI服务器,集成CPU GPU网络和存储的AI计算整机环节,ev_036;ev_037;ev_038
-segment_data_center,数据中心,IndustrySegment,AI基建,中游设施层,数据中心,承载服务器和网络并提供电力制冷与连接设施的环节,ev_039;ev_040;ev_041;ev_042;ev_074;ev_082
-segment_intelligent_compute_center,智算中心,IndustrySegment,AI基建,中游设施层,智算中心,面向AI训练和推理优化建设的专用算力基础设施环节,ev_043;ev_044;ev_045;ev_046;ev_047;ev_049;ev_081
-segment_compute_scheduling,算力调度平台,IndustrySegment,AI基建,中游设施层,算力调度平台,管理和调度AI集群资源并提升利用率的平台环节,ev_050;ev_051;ev_052
-segment_integration_ops,集成与运维,IndustrySegment,AI基建,中游设施层,集成与运维,为AI基础设施提供部署监控运维和优化服务的环节,ev_053;ev_054;ev_084;ev_085;ev_086
-segment_cloud_compute,云算力服务,IndustrySegment,AI基建,下游服务层,云算力服务,通过云平台向外提供弹性算力资源的服务环节,ev_055;ev_056;ev_057;ev_058;ev_059
-segment_model_platform,大模型平台,IndustrySegment,AI基建,下游服务层,大模型平台,提供模型训练推理部署与API能力的平台环节,ev_060;ev_061;ev_062;ev_063
-segment_ai_app_company,AI应用企业,IndustrySegment,AI基建,下游服务层,AI应用企业,基于模型和算力开发解决方案与产品的企业群体,ev_064;ev_065;ev_066;ev_087
-segment_industry_customer,行业客户,IndustrySegment,AI基建,下游服务层,行业客户,采购和使用AI能力完成业务升级的客户群体,ev_067;ev_087
-segment_application_scenario,终端应用场景,IndustrySegment,AI基建,下游服务层,终端应用场景,AI能力最终落地的具体业务场景,ev_065;ev_088;ev_090;ev_091
-segment_policy_regulation,政策监管,IndustrySegment,AI基建,支撑生态层,政策监管,影响算力基础设施建设布局能耗和数据治理的政策约束,ev_068;ev_069;ev_070;ev_071;ev_072;ev_092
-segment_capital_investment,资本投资,IndustrySegment,AI基建,支撑生态层,资本投资,支撑企业扩张和基础设施建设的融资投资活动,ev_073;ev_092
-segment_energy_low_carbon,能源与绿色低碳,IndustrySegment,AI基建,支撑生态层,能源与绿色低碳,影响数据中心建设和运营成本的能源与节能减碳要素,ev_034;ev_035;ev_074;ev_075;ev_076;ev_099;ev_100
-segment_data_resources,数据资源,IndustrySegment,AI基建,支撑生态层,数据资源,模型训练推理依赖的数据资产和治理体系环节,ev_077;ev_078;ev_079;ev_093;ev_094;ev_095
-segment_security_compliance,安全与合规,IndustrySegment,AI基建,支撑生态层,安全与合规,覆盖数据安全模型安全和基础设施安全的保障环节,ev_080;ev_096;ev_097;ev_098
-company_cambricon,寒武纪,Company,AI基建,上游基础层,AI芯片/GPU,专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,ev_006;ev_008
-company_moorethreads,摩尔线程,Company,AI基建,上游基础层,AI芯片/GPU,国产GPU企业，2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,ev_006;ev_008
-company_muxi,沐曦,Company,AI基建,上游基础层,AI芯片/GPU,中国首批实现全流程国产化的高端GPU企业，2025年排名第三，价值2500亿元。,ev_006;ev_008
+segment_ai_chip,AI芯片,IndustrySegment,AI基建,上游基础层,AI芯片,AI训练和推理的核心加速芯片环节，涵盖ASIC、FPGA等专用芯片设计。,
+segment_gpu,GPU,IndustrySegment,AI基建,上游基础层,GPU,图形处理器及通用GPU加速芯片环节，是AI训练和推理的主流算力载体。,
+segment_cpu,CPU,IndustrySegment,AI基建,上游基础层,CPU,中央处理器及x86/ARM等通用计算芯片环节，提供基础算力和控制功能。,
+segment_storage,存储,IndustrySegment,AI基建,上游基础层,存储,HBM、DRAM、NAND Flash等存储介质及存储解决方案环节。,
+segment_optical_module,光模块,IndustrySegment,AI基建,上游基础层,光模块,光收发模块、光器件及光通信传输环节，支撑数据中心高速互联。,
+segment_switch,交换机,IndustrySegment,AI基建,上游基础层,交换机,数据中心交换设备、SDN及网络互联环节，保障数据包高效转发。,
+segment_liquid_cooling,液冷,IndustrySegment,AI基建,上游基础层,液冷,液冷散热技术及解决方案环节，为高功耗芯片提供高效温控。,
+segment_power,电力设备,IndustrySegment,AI基建,上游基础层,电力设备,UPS、配电、储能及电力管理系统环节，保障数据中心电力供应。,
+segment_ai_server,AI服务器,IndustrySegment,AI基建,中游设施层,AI服务器,集成CPU、GPU、存储和网络的计算整机环节，承载AI训练推理任务。,
+segment_data_center,数据中心,IndustrySegment,AI基建,中游设施层,数据中心,提供机房、供电、制冷和网络连接的基础设施环节。,
+segment_intelligent_compute_center,智算中心,IndustrySegment,AI基建,中游设施层,智算中心,面向AI训练推理优化的专用算力集群设施环节。,
+segment_compute_scheduling,算力调度平台,IndustrySegment,AI基建,中游设施层,算力调度平台,对异构算力资源进行统一管理、调度和优化的平台环节。,
+segment_cloud_compute,云算力,IndustrySegment,AI基建,下游服务层,云算力,通过云化方式提供弹性算力租用和服务的环节。,
+segment_model_platform,大模型平台,IndustrySegment,AI基建,下游服务层,大模型平台,提供大模型训练、推理、部署和API服务的平台环节。,
+segment_ai_app_company,AI应用企业,IndustrySegment,AI基建,下游服务层,AI应用企业,基于大模型和算力开发行业解决方案的AI应用企业群体。,
+segment_industry_customer,行业客户,IndustrySegment,AI基建,下游服务层,行业客户,采购AI能力进行业务升级的金融、制造、医疗等行业客户。,
+segment_policy,政策,IndustrySegment,AI基建,支撑生态层,政策,影响算力、能耗、数据中心建设和数据治理的政策与监管。,
+segment_capital,资本,IndustrySegment,AI基建,支撑生态层,资本,支持AI基建产业扩张的融资、投资和并购活动。,
+segment_energy,能源,IndustrySegment,AI基建,支撑生态层,能源,影响数据中心运营的电力供应、绿电、PUE及节能减碳。,
+segment_security,安全,IndustrySegment,AI基建,支撑生态层,安全,覆盖数据安全、模型安全、网络安全和合规治理。,
+segment_ops,运维,IndustrySegment,AI基建,支撑生态层,运维,AI基础设施的部署、监控、自动化运维和优化服务。,
+segment_data_resources,数据资源,IndustrySegment,AI基建,支撑生态层,数据资源,模型训练和推理所需的数据资产、治理和共享体系。,
+company_cambricon,寒武纪,Company,AI基建,上游基础层,GPU,专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,ev_006;ev_008
+company_moorethreads,摩尔线程,Company,AI基建,上游基础层,GPU,国产GPU企业，2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,ev_006;ev_008
+company_muxi,沐曦,Company,AI基建,上游基础层,GPU,中国首批实现全流程国产化的高端GPU企业，2025年排名第三，价值2500亿元。,ev_006;ev_008
 company_inspur,浪潮信息,Company,AI基建,中游设施层,AI服务器,中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,ev_036;ev_038
 company_h3c,新华三,Company,AI基建,中游设施层,AI服务器,中国AI服务器市场前三厂商，与浪潮、联想占据近50%市场份额。,ev_036;ev_038
 company_ningchang,宁畅,Company,AI基建,中游设施层,AI服务器,中国AI服务器市场出货量前三厂商，占有约43%市场份额。,ev_036;ev_038
@@ -30,42 +31,42 @@ company_lenovo,联想,Company,AI基建,中游设施层,AI服务器,中国AI服�
 company_gds,万国数据,Company,AI基建,中游设施层,数据中心,国内领先的高性能数据中心运营商，覆盖全国逾70座数据中心，机柜超19万。,ev_039;ev_040;ev_042
 company_21vianet,世纪互联,Company,AI基建,中游设施层,数据中心,中国头部数据中心运营商，与万国数据稳居头部阵营。,ev_039;ev_040
 company_chindata,秦淮数据,Company,AI基建,中游设施层,数据中心,超大规模算力基础设施创新领导者，中国区投运及在建规模近900MW，PUE达1.128。,ev_039;ev_042;ev_083
-company_huaweicloud,华为云,Company,AI基建,下游服务层,云算力服务,中国第二大云服务商，2025年AI云市场份额13.1%。,ev_055;ev_058
-company_tencentcloud,腾讯云,Company,AI基建,下游服务层,云算力服务,国内首个支持跨卡型GPU调度的Serverless平台，2025年AI云市场份额7%。,ev_055;ev_058
-company_baiducloud,百度智能云,Company,AI基建,下游服务层,云算力服务,中国AI云市场重要厂商，2025年AI云市场份额排名前列。,ev_055;ev_058
-company_volcanoengine,火山引擎,Company,AI基建,下游服务层,云算力服务,字节跳动旗下云平台，2025年AI云市场份额14.8%，位居第二。,ev_055;ev_058
+company_huaweicloud,华为云,Company,AI基建,下游服务层,云算力,中国第二大云服务商，2025年AI云市场份额13.1%。,ev_055;ev_058
+company_tencentcloud,腾讯云,Company,AI基建,下游服务层,云算力,国内首个支持跨卡型GPU调度的Serverless平台，2025年AI云市场份额7%。,ev_055;ev_058
+company_baiducloud,百度智能云,Company,AI基建,下游服务层,云算力,中国AI云市场重要厂商，2025年AI云市场份额排名前列。,ev_055;ev_058
+company_volcanoengine,火山引擎,Company,AI基建,下游服务层,云算力,字节跳动旗下云平台，2025年AI云市场份额14.8%，位居第二。,ev_055;ev_058
 company_zhipuai,智谱AI,Company,AI基建,下游服务层,大模型平台,中国大模型头部厂商，按2024年收入位列中国大模型厂商第二。,ev_060;ev_062
 company_deepseek,深度求索,Company,AI基建,下游服务层,大模型平台,中国大模型20强企业，以DeepSeek系列模型著称。,ev_060;ev_061
 company_iflytek,科大讯飞,Company,AI基建,下游服务层,AI应用企业,AI行业应用龙头企业，2025年AI落地合同金额达328亿元。,ev_064;ev_088
 company_sensetime,商汤科技,Company,AI基建,下游服务层,AI应用企业,AI大模型商业化收入2025年达87亿元，同比增长150%。,ev_064;ev_089
-company_envicool,英维克,Company,AI基建,上游基础层,散热与液冷,液冷领域代表性企业，提供从冷板快速接头到冷却液的全链条液冷解决方案，腾讯/字节跳动核心供应商。,ev_028;ev_029;ev_030;ev_032
-company_gaolan,高澜股份,Company,AI基建,上游基础层,散热与液冷,国内唯一覆盖冷板式/浸没式/集装箱式三大液冷方案，字节跳动浸没式模组独家供应商。,ev_028;ev_030;ev_032
-company_eoptolink,新易盛,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第二，反超美国Coherent。,ev_021;ev_025
-company_accelink,光迅科技,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第四，国家队背景，全产业链布局。,ev_021;ev_025
-company_hgg,华工科技,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第七，电信市场骨干。,ev_021;ev_025
-company_huawei,华为,Company,AI基建,上游基础层,AI芯片/GPU,全栈自研昇腾芯片，CloudMatrix 384系统集成910C芯片达384颗，超高速互联性能超英伟达GB200 NVL72。,ev_006;ev_008
-company_hygon,海光信息,Company,AI基建,上游基础层,AI芯片/GPU,国产x86架构CPU/DCU双龙头，K100系列算力达A100的60%，兼容主流服务器生态，金融/政务信创替代核心供应商。,ev_006;ev_008
-company_biren,壁仞科技,Company,AI基建,上游基础层,AI芯片/GPU,国产GPU第一梯队，BR100芯片FP32算力128TFLOPS逼近A100，海玄服务器全栈方案覆盖训练推理。,ev_006;ev_008
-company_enflame,燧原科技,Company,AI基建,上游基础层,AI芯片/GPU,国产GPU四小龙之一，软硬一体方案降低AI落地门槛，云燧S60推理卡支持千万级视频实时分析，腾讯生态赋能。,ev_006;ev_008
-company_iluvatar,天数智芯,Company,AI基建,上游基础层,AI芯片/GPU,国内首家实现训练与推理通用GPU量产的企业，天垓系列聚焦训练场景，覆盖AI计算全场景。,ev_006;ev_008
-company_kunlunxin,昆仑芯,Company,AI基建,上游基础层,AI芯片/GPU,百度旗下AI芯片企业，已完成股改并开启IPO征程。,ev_006;ev_008
-company_jingjia,景嘉微,Company,AI基建,上游基础层,AI芯片/GPU,国产GPU领军者，JM9系列支持4K图形渲染与AI计算，军工安防领域国产化率超90%。,ev_006;ev_008
-company_loongson,龙芯中科,Company,AI基建,上游基础层,CPU/DPU/NPU,国产CPU龙头企业，龙芯系列处理器广泛应用于信创领域。,ev_009;ev_013
-company_phytium,天津飞腾,Company,AI基建,上游基础层,CPU/DPU/NPU,国产CPU核心企业，飞腾系列处理器在政务和信创领域占据重要份额。,ev_009;ev_013
-company_zhaoxin,上海兆芯,Company,AI基建,上游基础层,CPU/DPU/NPU,国产x86架构CPU厂商，兆芯系列处理器广泛应用于PC和服务器领域。,ev_009;ev_013
-company_ymtc,长江存储,Company,AI基建,上游基础层,存储与内存,国产NAND Flash龙头，自主研发Xtacking架构实现高存储密度，全球估值最高的半导体独角兽之一。,ev_016;ev_019
-company_cxmt,长鑫存储,Company,AI基建,上游基础层,存储与内存,国产DRAM龙头，产品良率行业领先，先进制程研发顺利，已通过多项国际认证。,ev_016;ev_020
-company_gigadevice,兆易创新,Company,AI基建,上游基础层,存储与内存,NOR Flash全球前三，在多个存储产品领域保持领先地位，市场渗透率持续提高。,ev_016;ev_019
-company_montage,澜起科技,Company,AI基建,上游基础层,存储与内存,DDR5内存接口芯片全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_016;ev_020
-company_longsys,江波龙,Company,AI基建,上游基础层,存储与内存,具备全产业链整合能力，在企业级存储市场表现突出，技术创新成果显著。,ev_016
-company_unis,紫光股份,Company,AI基建,上游基础层,网络与光模块,新华三母公司，SDN软件市占率第一，AI算力调度系统覆盖200+城市。,ev_021;ev_025
-company_zte,中兴通讯,Company,AI基建,上游基础层,网络与光模块,OSC全光交换机商用，中标三大运营商集采项目，研发投入占比18%。,ev_021;ev_025
-company_nazhen,纳真科技,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第六（原海信宽带）。,ev_021;ev_025
-company_sourcephotonics,索尔思光电,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第八。,ev_021;ev_025
-company_cig,剑桥科技,Company,AI基建,上游基础层,网络与光模块,2025年全球光模块厂商排名第十。,ev_021;ev_025
-company_tfc,天孚通信,Company,AI基建,上游基础层,网络与光模块,光器件及光引擎领域头部企业，深度绑定光模块供应链。,ev_021;ev_025
-company_shenling,申菱环境,Company,AI基建,上游基础层,散热与液冷,液冷领域核心企业，与英维克、高澜股份等40多家行业领先企业建立合作关系。,ev_028;ev_030;ev_032
-company_feilong,飞龙股份,Company,AI基建,上游基础层,散热与液冷,2025年上半年液冷领域业务收入突破4000万元，为服务器液冷领域供应电子泵和温控阀系列产品。,ev_028;ev_030
+company_envicool,英维克,Company,AI基建,上游基础层,液冷,液冷领域代表性企业，提供从冷板快速接头到冷却液的全链条液冷解决方案，腾讯/字节跳动核心供应商。,ev_028;ev_029;ev_030;ev_032
+company_gaolan,高澜股份,Company,AI基建,上游基础层,液冷,国内唯一覆盖冷板式/浸没式/集装箱式三大液冷方案，字节跳动浸没式模组独家供应商。,ev_028;ev_030;ev_032
+company_eoptolink,新易盛,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第二，反超美国Coherent。,ev_021;ev_025
+company_accelink,光迅科技,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第四，国家队背景，全产业链布局。,ev_021;ev_025
+company_hgg,华工科技,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第七，电信市场骨干。,ev_021;ev_025
+company_huawei,华为,Company,AI基建,上游基础层,AI芯片,全栈自研昇腾芯片，CloudMatrix 384系统集成910C芯片达384颗，超高速互联性能超英伟达GB200 NVL72。,ev_006;ev_008
+company_hygon,海光信息,Company,AI基建,上游基础层,GPU,国产x86架构CPU/DCU双龙头，K100系列算力达A100的60%，兼容主流服务器生态，金融/政务信创替代核心供应商。,ev_006;ev_008
+company_biren,壁仞科技,Company,AI基建,上游基础层,GPU,国产GPU第一梯队，BR100芯片FP32算力128TFLOPS逼近A100，海玄服务器全栈方案覆盖训练推理。,ev_006;ev_008
+company_enflame,燧原科技,Company,AI基建,上游基础层,AI芯片,国产GPU四小龙之一，软硬一体方案降低AI落地门槛，云燧S60推理卡支持千万级视频实时分析，腾讯生态赋能。,ev_006;ev_008
+company_iluvatar,天数智芯,Company,AI基建,上游基础层,GPU,国内首家实现训练与推理通用GPU量产的企业，天垓系列聚焦训练场景，覆盖AI计算全场景。,ev_006;ev_008
+company_kunlunxin,昆仑芯,Company,AI基建,上游基础层,AI芯片,百度旗下AI芯片企业，已完成股改并开启IPO征程。,ev_006;ev_008
+company_jingjia,景嘉微,Company,AI基建,上游基础层,GPU,国产GPU领军者，JM9系列支持4K图形渲染与AI计算，军工安防领域国产化率超90%。,ev_006;ev_008
+company_loongson,龙芯中科,Company,AI基建,上游基础层,CPU,国产CPU龙头企业，龙芯系列处理器广泛应用于信创领域。,ev_009;ev_013
+company_phytium,天津飞腾,Company,AI基建,上游基础层,CPU,国产CPU核心企业，飞腾系列处理器在政务和信创领域占据重要份额。,ev_009;ev_013
+company_zhaoxin,上海兆芯,Company,AI基建,上游基础层,CPU,国产x86架构CPU厂商，兆芯系列处理器广泛应用于PC和服务器领域。,ev_009;ev_013
+company_ymtc,长江存储,Company,AI基建,上游基础层,存储,国产NAND Flash龙头，自主研发Xtacking架构实现高存储密度，全球估值最高的半导体独角兽之一。,ev_016;ev_019
+company_cxmt,长鑫存储,Company,AI基建,上游基础层,存储,国产DRAM龙头，产品良率行业领先，先进制程研发顺利，已通过多项国际认证。,ev_016;ev_020
+company_gigadevice,兆易创新,Company,AI基建,上游基础层,存储,NOR Flash全球前三，在多个存储产品领域保持领先地位，市场渗透率持续提高。,ev_016;ev_019
+company_montage,澜起科技,Company,AI基建,上游基础层,存储,DDR5内存接口芯片全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_016;ev_020
+company_longsys,江波龙,Company,AI基建,上游基础层,存储,具备全产业链整合能力，在企业级存储市场表现突出，技术创新成果显著。,ev_016
+company_unis,紫光股份,Company,AI基建,上游基础层,交换机,新华三母公司，SDN软件市占率第一，AI算力调度系统覆盖200+城市。,ev_021;ev_025
+company_zte,中兴通讯,Company,AI基建,上游基础层,交换机,OSC全光交换机商用，中标三大运营商集采项目，研发投入占比18%。,ev_021;ev_025
+company_nazhen,纳真科技,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第六（原海信宽带）。,ev_021;ev_025
+company_sourcephotonics,索尔思光电,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第八。,ev_021;ev_025
+company_cig,剑桥科技,Company,AI基建,上游基础层,光模块,2025年全球光模块厂商排名第十。,ev_021;ev_025
+company_tfc,天孚通信,Company,AI基建,上游基础层,光模块,光器件及光引擎领域头部企业，深度绑定光模块供应链。,ev_021;ev_025
+company_shenling,申菱环境,Company,AI基建,上游基础层,液冷,液冷领域核心企业，与英维克、高澜股份等40多家行业领先企业建立合作关系。,ev_028;ev_030;ev_032
+company_feilong,飞龙股份,Company,AI基建,上游基础层,液冷,2025年上半年液冷领域业务收入突破4000万元，为服务器液冷领域供应电子泵和温控阀系列产品。,ev_028;ev_030
 company_kehua,科华数据,Company,AI基建,上游基础层,电力设备,国内UPS电源龙头，数据中心关键基础设施整体解决方案提供商，近三年扣非净利润复合增长7.39%。,ev_033;ev_034
 company_kstar,科士达,Company,AI基建,上游基础层,电力设备,国内领先的UPS电源、数据中心关键基础设施整体解决方案提供商，年产能130万台UPS。,ev_033;ev_034
 company_east,易事特,Company,AI基建,上游基础层,电力设备,在UPS电源领域有深厚技术积累和较高市场份额，产品广泛应用于数据中心。,ev_033;ev_034
@@ -86,14 +87,14 @@ company_hengrun,恒润股份,Company,AI基建,中游设施层,算力调度平台
 company_zhizhen,直真科技,Company,AI基建,中游设施层,算力调度平台,算力调度龙头，2025年第三季度营收同比增长38.1%。,ev_050
 company_hengwei,恒为科技,Company,AI基建,中游设施层,算力调度平台,算力调度龙头，2025年第三季度净利润同比增长224.01%。,ev_050
 company_sitech,思特奇,Company,AI基建,中游设施层,算力调度平台,算力调度企业，2025年第三季度营收6046万元。,ev_050
-company_alicloud,阿里云,Company,AI基建,下游服务层,云算力服务,中国AI云市场第一，2025年AI云市场份额38.1%，自研神龙交换机支撑双11流量峰值。,ev_055;ev_058
-company_ecloud,天翼云,Company,AI基建,下游服务层,云算力服务,中国电信旗下云平台，2025信创云厂商排名第二。,ev_055
-company_mobilecloud,移动云,Company,AI基建,下游服务层,云算力服务,中国移动旗下云平台，2025信创云厂商排名第三。,ev_055
-company_unioncloud,联通云,Company,AI基建,下游服务层,云算力服务,中国联通旗下云平台，2025信创云厂商排名第六。,ev_055
-company_inspurcloud,浪潮云,Company,AI基建,下游服务层,云算力服务,浪潮旗下云平台，2025信创云厂商排名第八。,ev_055
-company_kingsoftcloud,金山云,Company,AI基建,下游服务层,云算力服务,2025信创云厂商排名第十二。,ev_055
-company_jdcloud,京东云,Company,AI基建,下游服务层,云算力服务,2025信创云厂商排名第十五。,ev_055
-company_ucloud,UCloud,Company,AI基建,下游服务层,云算力服务,2025信创云厂商排名第二十三。,ev_055
+company_alicloud,阿里云,Company,AI基建,下游服务层,云算力,中国AI云市场第一，2025年AI云市场份额38.1%，自研神龙交换机支撑双11流量峰值。,ev_055;ev_058
+company_ecloud,天翼云,Company,AI基建,下游服务层,云算力,中国电信旗下云平台，2025信创云厂商排名第二。,ev_055
+company_mobilecloud,移动云,Company,AI基建,下游服务层,云算力,中国移动旗下云平台，2025信创云厂商排名第三。,ev_055
+company_unioncloud,联通云,Company,AI基建,下游服务层,云算力,中国联通旗下云平台，2025信创云厂商排名第六。,ev_055
+company_inspurcloud,浪潮云,Company,AI基建,下游服务层,云算力,浪潮旗下云平台，2025信创云厂商排名第八。,ev_055
+company_kingsoftcloud,金山云,Company,AI基建,下游服务层,云算力,2025信创云厂商排名第十二。,ev_055
+company_jdcloud,京东云,Company,AI基建,下游服务层,云算力,2025信创云厂商排名第十五。,ev_055
+company_ucloud,UCloud,Company,AI基建,下游服务层,云算力,2025信创云厂商排名第二十三。,ev_055
 company_baidu,百度,Company,AI基建,下游服务层,大模型平台,文心大模型（ERNIE）知识增强，中文处理能力强，昆仑芯+文心大模型巩固算力与生态优势。,ev_060;ev_062
 company_tencent,腾讯,Company,AI基建,下游服务层,大模型平台,混元大模型（Hunyuan）驱动广告业务持续快速增长，Angel机器学习平台是混元的技术底座。,ev_060;ev_062
 company_alibaba,阿里巴巴,Company,AI基建,下游服务层,大模型平台,通义千问（Qwen）多模态生成，PAI平台提供模型训练、部署和推理能力，三年投入3800亿元建设云和AI硬件基础设施。,ev_060;ev_062
@@ -102,30 +103,30 @@ company_megvii,旷视科技,Company,AI基建,下游服务层,AI应用企业,计�
 company_cloudwalk,云从科技,Company,AI基建,下游服务层,AI应用企业,计算机视觉头部企业，人机协同系统驱动行业升级。,ev_064
 company_yitu,依图科技,Company,AI基建,下游服务层,AI应用企业,计算机视觉头部企业，强化底层算力与芯片。,ev_064
 company_hikvision,海康威视,Company,AI基建,下游服务层,AI应用企业,智能物联生态龙头，深耕AI视觉与安防领域。,ev_064
-product_ascend,华为昇腾AI处理器,ProductService,AI基建,上游基础层,AI芯片/GPU,华为自研AI加速芯片，支撑Atlas 900集群，峰值性能达256万亿次/秒。,ev_006;ev_008
-product_blackwell,NVIDIA Blackwell GPU,ProductService,AI基建,上游基础层,AI芯片/GPU,NVIDIA下一代AI训练GPU架构，Blackwell+Rubin至2026年底合计出货2000万颗。,ev_001;ev_002;ev_003;ev_004
-product_h100,NVIDIA H100 GPU,ProductService,AI基建,上游基础层,AI芯片/GPU,NVIDIA Hopper架构旗舰AI训练GPU，广泛用于大模型训练。,ev_001;ev_002
+product_ascend,华为昇腾AI处理器,ProductService,AI基建,上游基础层,AI芯片,华为自研AI加速芯片，支撑Atlas 900集群，峰值性能达256万亿次/秒。,ev_006;ev_008
+product_blackwell,NVIDIA Blackwell GPU,ProductService,AI基建,上游基础层,GPU,NVIDIA下一代AI训练GPU架构，Blackwell+Rubin至2026年底合计出货2000万颗。,ev_001;ev_002;ev_003;ev_004
+product_h100,NVIDIA H100 GPU,ProductService,AI基建,上游基础层,GPU,NVIDIA Hopper架构旗舰AI训练GPU，广泛用于大模型训练。,ev_001;ev_002
 product_atlas_900,华为Atlas 900 AI集群,ProductService,AI基建,中游设施层,AI服务器,华为AI计算集群，峰值性能达256万亿次/秒，支持多模态AI技术。,ev_036
 product_pai,阿里云PAI,ProductService,AI基建,下游服务层,大模型平台,阿里云机器学习平台，提供模型训练、部署、在线推理和弹性扩缩容能力。,ev_060;ev_062
 product_doubao,豆包大模型,ProductService,AI基建,下游服务层,大模型平台,字节跳动旗下大模型，企业级Agent平台覆盖广，日均调用量巨大。,ev_060;ev_061
 product_deepseek,DeepSeek大模型,ProductService,AI基建,下游服务层,大模型平台,深度求索旗下大模型，中国大模型20强。,ev_060;ev_061
 product_glm,智谱GLM大模型,ProductService,AI基建,下游服务层,大模型平台,智谱AI旗下大模型，中国大模型头部产品。,ev_060;ev_062
-product_ascend_910c,华为昇腾910C芯片,ProductService,AI基建,上游基础层,AI芯片/GPU,华为自研AI训练芯片，CloudMatrix 384系统集成384颗，超高速互联性能超英伟达GB200 NVL72。,ev_006;ev_008
-product_siyuan_370,寒武纪思元370芯片,ProductService,AI基建,上游基础层,AI芯片/GPU,全球首款Chiplet技术AI芯片，实测性能达主流GPU 2倍，能效比行业标杆。,ev_006;ev_008
-product_hygon_k100,海光K100系列DCU,ProductService,AI基建,上游基础层,AI芯片/GPU,国产x86架构DCU，算力达A100的60%，兼容主流服务器生态。,ev_006;ev_008
-product_br100,壁仞BR100芯片,ProductService,AI基建,上游基础层,AI芯片/GPU,FP32算力128TFLOPS逼近A100，覆盖训练推理场景。,ev_006;ev_008
-product_yunsui_s60,燧原云燧S60推理卡,ProductService,AI基建,上游基础层,AI芯片/GPU,支持千万级视频实时分析，泛互联网领域商业化规模居首。,ev_006;ev_008
-product_xiyun_c600,沐曦曦云C600 GPU,ProductService,AI基建,上游基础层,AI芯片/GPU,实现设计-制造-封测全国产化，MXMACA软件栈兼容PyTorch/TensorFlow。,ev_006;ev_008
-product_tiangui,天数智芯天垓系列,ProductService,AI基建,上游基础层,AI芯片/GPU,聚焦训练场景，覆盖AI计算全场景。,ev_006;ev_008
-product_kunpeng,华为鲲鹏处理器,ProductService,AI基建,上游基础层,CPU/DPU/NPU,华为自研ARM架构服务器CPU，广泛应用于信创服务器。,ev_009;ev_013
-product_loongson,龙芯处理器,ProductService,AI基建,上游基础层,CPU/DPU/NPU,龙芯中科自主研发的CPU产品，采用自主指令集架构。,ev_009;ev_013
-product_phytium,飞腾处理器,ProductService,AI基建,上游基础层,CPU/DPU/NPU,天津飞腾自主研发的CPU产品，基于ARM架构。,ev_009;ev_013
-product_xtacking,长江存储Xtacking架构,ProductService,AI基建,上游基础层,存储与内存,长江存储自主研发的3D NAND架构，实现高存储密度，技术实力获国际认可。,ev_016;ev_019
-product_ddr5,澜起科技DDR5内存接口芯片,ProductService,AI基建,上游基础层,存储与内存,全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_016;ev_020
-product_800g_optical,中际旭创800G光模块,ProductService,AI基建,上游基础层,网络与光模块,全球800G市占率超40%，驱动净利润预增300%。,ev_021;ev_022;ev_025
-product_1.6t_optical,中际旭创1.6T光模块,ProductService,AI基建,上游基础层,网络与光模块,硅光模块已量产，英伟达核心供应商，2026年Q1收入同比增长207%。,ev_021;ev_024
-product_h3c_switch,新华三800G CPO硅光交换机,ProductService,AI基建,上游基础层,网络与光模块,全球市占率超25%，深度绑定阿里云、腾讯数据中心。,ev_027
-product_ruijie_switch,锐捷网络25.6Tbps CPO交换机,ProductService,AI基建,上游基础层,网络与光模块,字节跳动订单占比超30%，教育行业市占率第一。,ev_027
+product_ascend_910c,华为昇腾910C芯片,ProductService,AI基建,上游基础层,AI芯片,华为自研AI训练芯片，CloudMatrix 384系统集成384颗，超高速互联性能超英伟达GB200 NVL72。,ev_006;ev_008
+product_siyuan_370,寒武纪思元370芯片,ProductService,AI基建,上游基础层,GPU,全球首款Chiplet技术AI芯片，实测性能达主流GPU 2倍，能效比行业标杆。,ev_006;ev_008
+product_hygon_k100,海光K100系列DCU,ProductService,AI基建,上游基础层,GPU,国产x86架构DCU，算力达A100的60%，兼容主流服务器生态。,ev_006;ev_008
+product_br100,壁仞BR100芯片,ProductService,AI基建,上游基础层,GPU,FP32算力128TFLOPS逼近A100，覆盖训练推理场景。,ev_006;ev_008
+product_yunsui_s60,燧原云燧S60推理卡,ProductService,AI基建,上游基础层,AI芯片,支持千万级视频实时分析，泛互联网领域商业化规模居首。,ev_006;ev_008
+product_xiyun_c600,沐曦曦云C600 GPU,ProductService,AI基建,上游基础层,GPU,实现设计-制造-封测全国产化，MXMACA软件栈兼容PyTorch/TensorFlow。,ev_006;ev_008
+product_tiangui,天数智芯天垓系列,ProductService,AI基建,上游基础层,GPU,聚焦训练场景，覆盖AI计算全场景。,ev_006;ev_008
+product_kunpeng,华为鲲鹏处理器,ProductService,AI基建,上游基础层,CPU,华为自研ARM架构服务器CPU，广泛应用于信创服务器。,ev_009;ev_013
+product_loongson,龙芯处理器,ProductService,AI基建,上游基础层,CPU,龙芯中科自主研发的CPU产品，采用自主指令集架构。,ev_009;ev_013
+product_phytium,飞腾处理器,ProductService,AI基建,上游基础层,CPU,天津飞腾自主研发的CPU产品，基于ARM架构。,ev_009;ev_013
+product_xtacking,长江存储Xtacking架构,ProductService,AI基建,上游基础层,存储,长江存储自主研发的3D NAND架构，实现高存储密度，技术实力获国际认可。,ev_016;ev_019
+product_ddr5,澜起科技DDR5内存接口芯片,ProductService,AI基建,上游基础层,存储,全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_016;ev_020
+product_800g_optical,中际旭创800G光模块,ProductService,AI基建,上游基础层,光模块,全球800G市占率超40%，驱动净利润预增300%。,ev_021;ev_022;ev_025
+product_1.6t_optical,中际旭创1.6T光模块,ProductService,AI基建,上游基础层,光模块,硅光模块已量产，英伟达核心供应商，2026年Q1收入同比增长207%。,ev_021;ev_024
+product_h3c_switch,新华三800G CPO硅光交换机,ProductService,AI基建,上游基础层,交换机,全球市占率超25%，深度绑定阿里云、腾讯数据中心。,ev_027
+product_ruijie_switch,锐捷网络25.6Tbps CPO交换机,ProductService,AI基建,上游基础层,交换机,字节跳动订单占比超30%，教育行业市占率第一。,ev_027
 product_inspur_server,浪潮AI服务器,ProductService,AI基建,中游设施层,AI服务器,国内AI服务器市占率60%+，液冷方案降低PUE至1.1以下，BAT等巨头核心合作伙伴。,ev_036;ev_038
 product_chaofusion_server,超聚变AI服务器,ProductService,AI基建,中游设施层,AI服务器,中国AI服务器市场前三厂商。,ev_036;ev_038
 product_sugon_server,中科曙光AI服务器,ProductService,AI基建,中游设施层,AI服务器,超算领域领导者，参建国家东数西算工程，液冷技术降耗40%。,ev_036
@@ -143,24 +144,99 @@ product_wenxin,文心一言大模型,ProductService,AI基建,下游服务层,大
 product_hunyuan,腾讯混元大模型,ProductService,AI基建,下游服务层,大模型平台,腾讯旗下多模态大模型，驱动广告业务持续快速增长。,ev_060;ev_062
 product_angel,腾讯Angel机器学习平台,ProductService,AI基建,下游服务层,大模型平台,腾讯机器学习平台，支撑混元大模型训练和部署。,ev_060;ev_062
 product_paddlepaddle,百度飞桨,ProductService,AI基建,下游服务层,大模型平台,百度深度学习平台，支撑文心大模型开发与部署。,ev_060;ev_062
-tech_cuda,NVIDIA CUDA,Technology,AI基建,上游基础层,AI芯片/GPU,NVIDIA并行计算平台与编程模型，GPU生态核心软件壁垒。,ev_001
-tech_rocm,AMD ROCm,Technology,AI基建,上游基础层,AI芯片/GPU,AMD开源GPU计算平台，对标CUDA。,ev_010
-tech_oneapi,Intel oneAPI,Technology,AI基建,上游基础层,CPU/DPU/NPU,Intel统一编程模型，支持跨架构图形计算。,ev_013
-tech_hbm,HBM高带宽内存,Technology,AI基建,上游基础层,存储与内存,高带宽内存技术，AI训练和推理关键性能支撑。,ev_016;ev_017;ev_018
-tech_infiniband,InfiniBand,Technology,AI基建,上游基础层,网络与光模块,高性能数据中心互联技术，广泛应用于AI集群。,ev_027
-tech_yehuan_vacuum_cdu,液环式真空CDU技术,Technology,AI基建,上游基础层,散热与液冷,英维克全球首创，漏液检测精度达0.1mL/min，适配英伟达GB300高压循环系统。,ev_028;ev_032
+tech_cuda,NVIDIA CUDA,Technology,AI基建,上游基础层,GPU,NVIDIA并行计算平台与编程模型，GPU生态核心软件壁垒。,ev_001
+tech_rocm,AMD ROCm,Technology,AI基建,上游基础层,GPU,AMD开源GPU计算平台，对标CUDA。,ev_010
+tech_oneapi,Intel oneAPI,Technology,AI基建,上游基础层,CPU,Intel统一编程模型，支持跨架构图形计算。,ev_013
+tech_hbm,HBM高带宽内存,Technology,AI基建,上游基础层,存储,高带宽内存技术，AI训练和推理关键性能支撑。,ev_016;ev_017;ev_018
+tech_infiniband,InfiniBand,Technology,AI基建,上游基础层,交换机,高性能数据中心互联技术，广泛应用于AI集群。,ev_027
+tech_yehuan_vacuum_cdu,液环式真空CDU技术,Technology,AI基建,上游基础层,液冷,英维克全球首创，漏液检测精度达0.1mL/min，适配英伟达GB300高压循环系统。,ev_028;ev_032
 tech_moe,MoE混合专家架构,Technology,AI基建,下游服务层,大模型平台,大模型高效推理架构，显著降低推理成本。,ev_061
-tech_ascend_cann,华为昇腾CANN,Technology,AI基建,上游基础层,AI芯片/GPU,华为昇腾AI异构计算架构，对标CUDA，支撑昇腾芯片全栈软件生态。,ev_006
-tech_musa,摩尔线程MUSA,Technology,AI基建,上游基础层,AI芯片/GPU,摩尔线程自研GPU计算平台，对标CUDA，构建国产GPU软件生态。,ev_006
-tech_mxmaca,沐曦MXMACA,Technology,AI基建,上游基础层,AI芯片/GPU,沐曦自研软件栈，兼容PyTorch/TensorFlow，阶跃星辰大模型软硬协同效率提升3倍。,ev_006
-tech_chiplet,Chiplet芯粒技术,Technology,AI基建,上游基础层,AI芯片/GPU,通过多颗小芯片封装实现高性能计算，寒武纪思元370全球首款Chiplet技术AI芯片。,ev_008
-tech_xtacking,Xtacking 3D NAND架构,Technology,AI基建,上游基础层,存储与内存,长江存储自主研发的3D NAND闪存架构，实现高存储密度和性能。,ev_016;ev_019
-tech_cxl,CXL高速互联协议,Technology,AI基建,上游基础层,存储与内存,Compute Express Link高速缓存一致性互联协议，澜起科技CXL控制器技术领先。,ev_020
-tech_cpo,CPO共封装光学,Technology,AI基建,上游基础层,网络与光模块,将光引擎与交换芯片共封装，降低功耗和延迟，新华三800G CPO硅光交换机已量产。,ev_027
-tech_lpo,线性驱动可插拔光学LPO,Technology,AI基建,上游基础层,网络与光模块,低功耗光模块技术，新易盛已推出1.6T LPO/CPO方案。,ev_021;ev_025
-tech_cold_plate_liquid,冷板式液冷,Technology,AI基建,上游基础层,散热与液冷,通过冷板与芯片直接接触带走热量，是当前数据中心液冷主流方案。,ev_028;ev_030
-tech_immersion_liquid,浸没式液冷,Technology,AI基建,上游基础层,散热与液冷,将服务器直接浸入冷却液中，散热效率更高，字节跳动浸没式模组独家供应商为高澜股份。,ev_028;ev_032
+tech_ascend_cann,华为昇腾CANN,Technology,AI基建,上游基础层,AI芯片,华为昇腾AI异构计算架构，对标CUDA，支撑昇腾芯片全栈软件生态。,ev_006
+tech_musa,摩尔线程MUSA,Technology,AI基建,上游基础层,GPU,摩尔线程自研GPU计算平台，对标CUDA，构建国产GPU软件生态。,ev_006
+tech_mxmaca,沐曦MXMACA,Technology,AI基建,上游基础层,GPU,沐曦自研软件栈，兼容PyTorch/TensorFlow，阶跃星辰大模型软硬协同效率提升3倍。,ev_006
+tech_chiplet,Chiplet芯粒技术,Technology,AI基建,上游基础层,AI芯片,通过多颗小芯片封装实现高性能计算，寒武纪思元370全球首款Chiplet技术AI芯片。,ev_008
+tech_xtacking,Xtacking 3D NAND架构,Technology,AI基建,上游基础层,存储,长江存储自主研发的3D NAND闪存架构，实现高存储密度和性能。,ev_016;ev_019
+tech_cxl,CXL高速互联协议,Technology,AI基建,上游基础层,存储,Compute Express Link高速缓存一致性互联协议，澜起科技CXL控制器技术领先。,ev_020
+tech_cpo,CPO共封装光学,Technology,AI基建,上游基础层,交换机,将光引擎与交换芯片共封装，降低功耗和延迟，新华三800G CPO硅光交换机已量产。,ev_027
+tech_lpo,线性驱动可插拔光学LPO,Technology,AI基建,上游基础层,光模块,低功耗光模块技术，新易盛已推出1.6T LPO/CPO方案。,ev_021;ev_025
+tech_cold_plate_liquid,冷板式液冷,Technology,AI基建,上游基础层,液冷,通过冷板与芯片直接接触带走热量，是当前数据中心液冷主流方案。,ev_028;ev_030
+tech_immersion_liquid,浸没式液冷,Technology,AI基建,上游基础层,液冷,将服务器直接浸入冷却液中，散热效率更高，字节跳动浸没式模组独家供应商为高澜股份。,ev_028;ev_032
 tech_distributed_training,分布式AI训练架构,Technology,AI基建,中游设施层,AI服务器,将大模型训练任务分布到数千乃至数万张GPU上并行计算，是万卡/十万卡集群的核心技术。,ev_036;ev_037
 tech_gpu_pooling,GPU池化与切分技术,Technology,AI基建,中游设施层,算力调度平台,将物理GPU虚拟化为可动态切分的算力资源，提升利用率，青云AI智算平台已支持。,ev_050;ev_051
 tech_sft,监督微调,Technology,AI基建,下游服务层,大模型平台,Supervised Fine-Tuning，在预训练模型基础上用标注数据微调，使模型适应特定任务。,ev_060
 tech_rlhf,基于人类反馈的强化学习,Technology,AI基建,下游服务层,大模型平台,Reinforcement Learning from Human Feedback，通过人类偏好对齐模型输出，提升大模型实用性和安全性。,ev_060
+company_nvidia,NVIDIA,Company,AI基建,上游基础层,GPU,全球GPU与AI加速芯片龙头，提供H100、Blackwell等旗舰产品，数据中心GPU市占率超80%。,
+company_amd,AMD,Company,AI基建,上游基础层,GPU,全球领先的GPU和CPU供应商，Instinct MI系列加速器对标NVIDIA，在AI训练领域快速追赶。,
+company_intel,Intel,Company,AI基建,上游基础层,CPU,全球CPU龙头，提供至强处理器和Gaudi AI加速器，在通用计算和AI推理领域具备强大实力。,
+company_horizon,地平线,Company,AI基建,上游基础层,AI芯片,国内领先的自动驾驶AI芯片企业，征程系列芯片广泛应用于智能汽车。,
+company_blacksesame,黑芝麻,Company,AI基建,上游基础层,AI芯片,国产智能驾驶计算平台提供商，华山系列芯片对标国际主流。,
+company_rockchip,瑞芯微,Company,AI基建,上游基础层,AI芯片,国内领先的SoC芯片设计企业，在AIoT和边缘计算领域有深厚积累。,
+company_samsung,三星,Company,AI基建,上游基础层,存储,全球领先的半导体企业，在HBM、DRAM和NAND领域占据重要份额。,
+company_skhynix,SK海力士,Company,AI基建,上游基础层,存储,全球第二大DRAM厂商，HBM产品在AI服务器中广泛应用。,
+company_micron,美光,Company,AI基建,上游基础层,存储,全球存储芯片巨头，提供DRAM和NAND解决方案，在数据中心领域有深度布局。,
+company_broadcom,Broadcom,Company,AI基建,上游基础层,交换机,全球领先的半导体和基础设施软件提供商，以太网交换芯片市占率领先。,
+company_marvell,Marvell,Company,AI基建,上游基础层,光模块,全球领先的半导体公司，在光通信和存储领域有核心技术。,
+company_yuanjie,源杰科技,Company,AI基建,上游基础层,光模块,国内光芯片和光模块厂商，在高速光通信领域具备竞争力。,
+company_shijia,仕佳光子,Company,AI基建,上游基础层,光模块,国内光芯片及器件企业，PLC分路器全球领先。,
+company_vertiv,维谛技术,Company,AI基建,上游基础层,液冷,全球关键基础设施解决方案提供商，提供数据中心液冷和热管理产品。,
+company_jialitu,佳力图,Company,AI基建,上游基础层,液冷,国内数据中心制冷设备制造商，提供精密空调和液冷解决方案。,
+company_ymk,依米康,Company,AI基建,上游基础层,液冷,数据中心基础设施整体解决方案提供商，涵盖制冷和液冷系统。,
+company_eaton,伊顿,Company,AI基建,上游基础层,电力设备,全球电力管理专家，提供UPS、配电和储能解决方案。,
+company_zhongheng,中恒电气,Company,AI基建,上游基础层,电力设备,国内电力电子企业，在数据中心供配电领域有较强实力。,
+company_dell,戴尔,Company,AI基建,中游设施层,AI服务器,全球领先的IT解决方案提供商，PowerEdge系列AI服务器市场知名。,
+company_hpe,HPE,Company,AI基建,中游设施层,AI服务器,全球企业级IT巨头，提供Cray系列AI超级计算机和服务器。,
+company_supermicro,超微电脑,Company,AI基建,中游设施层,AI服务器,全球高性能服务器和存储系统领导者，GPU服务器市场重要玩家。,
+company_fii,工业富联,Company,AI基建,中游设施层,AI服务器,富士康旗下工业互联网企业，为全球AI服务器提供制造服务。,
+company_equinix,Equinix,Company,AI基建,中游设施层,数据中心,全球最大的数据中心互联和托管服务商，覆盖全球主要市场。,
+company_pls,普洛斯数据,Company,AI基建,中游设施层,数据中心,普洛斯旗下数据中心资产平台，提供批发型和零售型数据中心服务。,
+company_zlidata,中联云港,Company,AI基建,中游设施层,数据中心,国内数据中心服务商，布局一线城市及周边。,
+company_pingao,品高云,Company,AI基建,中游设施层,算力调度平台,国内云计算和算力调度平台服务商，提供多云管理解决方案。,
+company_parallel,并行科技,Company,AI基建,中游设施层,算力调度平台,国内高性能计算和算力调度服务商，面向科研和工业计算。,
+company_moonshot,月之暗面,Company,AI基建,下游服务层,大模型平台,国内大模型创业公司，Kimi智能助手广受关注。,
+company_baichuan,百川智能,Company,AI基建,下游服务层,大模型平台,国内头部大模型企业，拥有百川系列模型。,
+company_01ai,零一万物,Company,AI基建,下游服务层,大模型平台,李开复创立的大模型公司，Yi系列模型性能优异。,
+company_minimax,MiniMax,Company,AI基建,下游服务层,大模型平台,国内大模型独角兽，提供文本、语音和视觉多模态AI。,
+company_stepfun,阶跃星辰,Company,AI基建,下游服务层,大模型平台,国内大模型企业，专注于Scaling Law和Step系列模型。,
+company_orbbec,奥比中光,Company,AI基建,下游服务层,AI应用企业,国内3D视觉感知技术领军企业，提供AI+3D传感解决方案。,
+company_arcsoft,虹软科技,Company,AI基建,下游服务层,AI应用企业,全球领先的计算机视觉技术提供商，在智能手机和智能驾驶领域布局。,
+company_yufu,有孚网络,Company,AI基建,下游服务层,云算力,国内云计算服务商，提供企业级云算力和数据中心服务。,
+company_hlhg,互联港湾,Company,AI基建,下游服务层,云算力,国内混合云和多云管理服务商，提供算力调度和云连接。,
+company_hongjunwei,鸿钧微,Company,AI基建,上游基础层,CPU,国产ARM服务器CPU开发商，致力于高性能计算芯片。,
+company_siliconmotion,芯动科技,Company,AI基建,上游基础层,CPU,国产半导体IP和芯片设计企业，在GPU和CPU领域有自主技术。,
+product_h200,NVIDIA H200 GPU,ProductService,AI基建,上游基础层,GPU,NVIDIA Hopper架构升级版，配备更大容量HBM3e内存，推理性能较H100提升近2倍。,
+product_mi300x,AMD Instinct MI300X,ProductService,AI基建,上游基础层,GPU,AMD CDNA3架构旗舰AI加速器，单卡192GB HBM3内存，面向大模型训练。,
+product_gaudi3,Intel Gaudi 3加速器,ProductService,AI基建,上游基础层,AI芯片,Intel新一代AI训练芯片，性价比突出，用于大规模分布式训练。,
+product_zhengcheng6,地平线征程6芯片,ProductService,AI基建,上游基础层,AI芯片,地平线第六代智能驾驶芯片，算力达到数百TOPS，支持高阶自动驾驶。,
+product_huashan_a1000,黑芝麻华山A1000,ProductService,AI基建,上游基础层,AI芯片,黑芝麻智能驾驶芯片，支持L2+到L4级自动驾驶场景。,
+product_samsung_hbm3,三星HBM3内存,ProductService,AI基建,上游基础层,存储,三星新一代高带宽内存，用于高端AI加速器。,
+product_sk_hbm3e,SK海力士HBM3e内存,ProductService,AI基建,上游基础层,存储,SK海力士更高带宽HBM3e内存，广泛应用于NVIDIA和AMD产品。,
+product_broadcom_thor,Broadcom Thor交换机,ProductService,AI基建,上游基础层,交换机,Broadcom基于Tomahawk 5系列的大规模数据中心交换芯片，支持800G/1.6T。,
+product_vertiv_cdu,维谛液冷CDU解决方案,ProductService,AI基建,上游基础层,液冷,维谛技术提供的液冷分配单元和热管理解决方案。,
+product_poweredge_xe9680,戴尔PowerEdge XE9680,ProductService,AI基建,中游设施层,AI服务器,戴尔面向AI工作负载的机架式服务器，支持多达8块GPU。,
+product_hpe_cray_xd,HPE Cray XD服务器,ProductService,AI基建,中游设施层,AI服务器,惠普企业级AI超级计算机系列，支持大规模集群部署。,
+product_supermicro_gpu,超微GPU整机服务器,ProductService,AI基建,中游设施层,AI服务器,超微基于NVIDIA和AMD GPU的高密度AI服务器。,
+product_kimi,Kimi大模型,ProductService,AI基建,下游服务层,大模型平台,月之暗面推出的长上下文大模型，支持200万字上下文。,
+product_baichuan_llm,百川大模型,ProductService,AI基建,下游服务层,大模型平台,百川智能推出的可商用大模型系列，涵盖开源和闭源版本。,
+product_yi_llm,零一万物Yi大模型,ProductService,AI基建,下游服务层,大模型平台,零一万物推出的Yi系列模型，在基准测试中表现优异。,
+product_minimax_llm,MiniMax大模型,ProductService,AI基建,下游服务层,大模型平台,MiniMax多模态大模型，支持文本、图像和语音交互。,
+product_step_llm,阶跃星辰Step大模型,ProductService,AI基建,下游服务层,大模型平台,阶跃星辰推出的Step系列大模型，面向多种场景。,
+product_yufu_cloud,有孚云平台,ProductService,AI基建,下游服务层,云算力,有孚网络提供的云计算基础设施及算力租用服务。,
+tech_silicon_photonics,硅光集成技术,Technology,AI基建,上游基础层,光模块,利用硅基材料实现光电子集成，提高光模块性能和降低功耗。,
+tech_two_phase_liquid,两相浸没式液冷,Technology,AI基建,上游基础层,液冷,利用相变原理的浸没式液冷技术，散热效率远超单相液冷。,
+tech_distributed_storage_engine,分布式存储引擎,Technology,AI基建,上游基础层,存储,为大规模AI数据训练提供高吞吐、低延迟的分布式文件系统。,
+tech_aiops,智能运维AIOps,Technology,AI基建,支撑生态层,运维,利用AI技术实现基础设施智能监控、故障预测和自动化修复。,
+tech_model_quantization,模型量化压缩,Technology,AI基建,下游服务层,大模型平台,通过降低模型精度减少计算和存储需求，提升推理效率。,
+tech_rag,检索增强生成RAG,Technology,AI基建,下游服务层,大模型平台,结合外部知识库的检索和生成，提高大模型回答准确性。,
+tech_container_scheduling,容器化编排调度,Technology,AI基建,中游设施层,算力调度平台,基于Kubernetes等容器编排工具实现AI工作负载的自动化部署和管理。,
+tech_high_speed_interconnect,高速互联总线,Technology,AI基建,上游基础层,GPU,用于GPU间通信的高速互连技术，如NVLink、Infinity Fabric等。,
+tech_heterogeneous_memory_pool,异构内存池化,Technology,AI基建,上游基础层,存储,将不同类型内存（HBM、DRAM、NVM）池化，提升内存利用效率。,
+tech_advanced_packaging,先进封装技术,Technology,AI基建,上游基础层,AI芯片,如Chiplet、3D封装等，提升芯片集成度和性能。,
+tech_sdn,软件定义网络SDN,Technology,AI基建,上游基础层,交换机,通过软件集中控制网络，实现灵活流量调度和自动化运维。,
+tech_carbon_neutral,碳中和管理技术,Technology,AI基建,支撑生态层,能源,利用碳核算、绿电交易等手段助力数据中心实现碳中和。,
+tech_federated_learning,联邦学习,Technology,AI基建,下游服务层,大模型平台,在保护数据隐私前提下，实现多方协同建模。,
+tech_edge_framework,边缘计算框架,Technology,AI基建,下游服务层,AI应用企业,为边缘端AI推理提供轻量化部署和运行环境。,
+tech_auto_annotation,自动化数据标注,Technology,AI基建,支撑生态层,数据资源,利用AI辅助或自动生成训练数据标注，降低人工成本。,
+tech_model_alignment,模型安全对齐,Technology,AI基建,支撑生态层,安全,确保大模型输出符合人类价值观和法律法规的技术。,
+tech_parallel_filesystem,并行文件系统,Technology,AI基建,上游基础层,存储,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,
+tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,中游设施层,算力调度平台,根据工作负载自动调整计算资源，实现成本优化。,
+tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度平台,将物理GPU划分为多个虚拟GPU，支持多租户共享。,

@@ -1,16 +1,1 @@
 assessment_id,target_entity_id,assessment_type,value_level,score,summary,basis,evidence_ids
-assess_001,segment_ai_chip,利润池,高,5,AI芯片是产业链价值最集中的环节，利润率极高,高端GPU由英伟达主导，供不应求，且占据AI训练推理的核心生态位。,ev_001;ev_002;ev_006
-assess_002,segment_ai_chip,控制点强度,高,5,英伟达等头部企业掌握GPU架构与CUDA生态双重控制点,CUDA生态是难以替代的软件壁垒，且英伟达占中国加速芯片市场62%份额。,ev_001;ev_007;ev_090
-assess_003,segment_ai_chip,进入壁垒,高,5,芯片设计+制造+软件生态全链条门槛极高，新玩家难以突围,先进制程依赖台积电，且需要应对英伟达CUDA的生态锁定。,ev_006;ev_008;ev_090
-assess_004,segment_cpu_dpu_npu,国产替代机会,高,4,AMD营收首超英特尔，国产CPU（龙芯/飞腾）在信创市场空间巨大,AMD市场营收份额达46.2%创历史新高，Intel Xeon仍是头节点，但国产化替代趋势明确。,ev_010;ev_011;ev_013
-assess_005,segment_memory_storage,控制点强度,高,5,HBM由韩国企业（SK海力士+三星）寡头垄断，构成产业卡脖子环节,全球每10颗HBM中有8颗由韩国企业供应，SK海力士市占率高达62%。,ev_016;ev_017;ev_019
-assess_006,segment_network_optics,市场空间,高,4,400G/800G高速光模块需求爆发，行业处于高速成长期,2025年400G+出货量达4200万只，中际旭创800G市占率超40%登顶全球。,ev_022;ev_025;ev_026
-assess_007,segment_cooling,市场空间,高,4,液冷伴随高算力密度GPU成为标配，市场进入高速渗透期,液冷采用率从14%提升至26%，2027年中国液冷市场将突破千亿元。,ev_028;ev_029;ev_032
-assess_008,segment_ai_server,利润池,中,3,市场规模巨大但竞争激烈，头部厂商通过规模效应保持利润,2025年Q1全球服务器市场达952亿美元，浪潮/新华三/宁畅占约43%份额。,ev_036;ev_037;ev_038
-assess_009,segment_intelligent_compute_center,风险水平,中,3,大规模基建面临能耗指标和投资回报周期的双重风险,智算中心投资达数十亿至百亿级别，且受PUE（电能利用效率）1.3以下政策强约束。,ev_046;ev_074;ev_081
-assess_010,segment_cloud_compute,市场空间,高,5,AI IaaS市场呈爆发式增长，未来三年将维持超高增速,2025年AI IaaS规模达486.7亿元，IDC预测2029年接近1500亿元。,ev_055;ev_057;ev_058
-assess_011,segment_model_platform,进入壁垒,高,4,大模型平台需要巨量算力投入和高质量数据，中小厂商生存困难,2025年MaaS调用量激增至1944万亿Tokens，训练和推理成本极高。,ev_060;ev_061;ev_063
-assess_012,segment_model_platform,利润池,中,3,头部云厂商（阿里/火山）通过规模效应摊薄成本，后发者利润微薄,阿里云在训推公有云市场占42.2%份额，MaaS调用量预计2026年达40000万亿Tokens。,ev_058;ev_062;ev_063
-assess_013,segment_energy_low_carbon,控制点强度,高,4,能耗指标（PUE/绿电）成为数据中心选址和运营的硬性约束,大型数据中心PUE必须降至1.48以下，且政策强制要求新建算力设施布局在西部绿电枢纽。,ev_074;ev_075;ev_076
-assess_014,segment_data_resources,合作价值,高,4,高质量训练数据成为大模型厂商争夺的核心资产,数据交易市场突破600亿元，AI训练数据集交易占比超40%，且数据治理政策密集出台。,ev_077;ev_093;ev_094
-assess_015,segment_security_compliance,风险水平,高,4,AI安全法规趋严，不合规风险成为企业必须重视的经营要素,国家网信办发布生成式AI管理办法修订稿，强约束数据隐私和算法备案。,ev_080;ev_096;ev_098
