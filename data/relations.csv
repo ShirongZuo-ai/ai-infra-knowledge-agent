@@ -61,10 +61,10 @@ rel_059,company_runze,segment_data_center,BELONGS_TO,属于,润泽科技属于�
 rel_060,company_baoxin,segment_data_center,BELONGS_TO,属于,宝信软件属于数据中心环节,4,ev_076;ev_135
 rel_061,company_qingcloud,segment_compute_scheduling,BELONGS_TO,属于,青云科技属于算力调度平台环节,5,ev_096
 rel_062,company_capitalonline,segment_compute_scheduling,BELONGS_TO,属于,首都在线属于算力调度平台环节,5,ev_097
-rel_063,company_hengrun,segment_compute_scheduling,BELONGS_TO,属于,恒润股份属于算力调度平台环节,3,ev_096
-rel_064,company_zhizhen,segment_compute_scheduling,BELONGS_TO,属于,直真科技属于算力调度平台环节,3,ev_096
-rel_065,company_hengwei,segment_compute_scheduling,BELONGS_TO,属于,恒为科技属于算力调度平台环节,3,ev_096
-rel_066,company_sitech,segment_compute_scheduling,BELONGS_TO,属于,思特奇属于算力调度平台环节,3,ev_096
+rel_063,company_hengrun,segment_compute_scheduling,BELONGS_TO,属于,恒润股份属于算力调度平台环节,4,ev_137
+rel_064,company_zhizhen,segment_compute_scheduling,BELONGS_TO,属于,直真科技属于算力调度平台环节,4,ev_138
+rel_065,company_hengwei,segment_compute_scheduling,BELONGS_TO,属于,恒为科技属于算力调度平台环节,4,ev_139
+rel_066,company_sitech,segment_compute_scheduling,BELONGS_TO,属于,思特奇属于算力调度平台环节,4,ev_140
 rel_067,company_alicloud,segment_cloud_compute,BELONGS_TO,属于,阿里云属于云算力环节,5,ev_043
 rel_068,company_ecloud,segment_cloud_compute,BELONGS_TO,属于,天翼云属于云算力环节,4,ev_043
 rel_069,company_mobilecloud,segment_cloud_compute,BELONGS_TO,属于,移动云属于云算力环节,4,ev_043
@@ -108,7 +108,7 @@ rel_106,segment_power,segment_data_center,SUPPORTS,支撑,电力设备和UPS系�
 rel_107,segment_ai_server,segment_data_center,SUPPORTS,支撑,AI服务器是数据中心内部承载算力的核心设备。,5,ev_035;ev_038
 rel_108,segment_data_center,segment_intelligent_compute_center,SUPPORTS,支撑,智算中心建立在数据中心级别的供电网络和机房承载能力之上。,5,ev_038;ev_059
 rel_109,segment_compute_scheduling,segment_intelligent_compute_center,SUPPORTS,支撑,算力调度平台支撑智算中心对异构算力资源进行统一管理和调度。,5,ev_096;ev_059
-rel_110,segment_ops,segment_intelligent_compute_center,SUPPORTS,支撑,运维环节保障智算中心部署效率和持续可用性。,4,ev_059
+rel_110,segment_ops,segment_intelligent_compute_center,SUPPORTS,支撑,运维环节保障智算中心部署效率和持续可用性。,4,ev_059;ev_136
 rel_111,segment_intelligent_compute_center,segment_cloud_compute,SERVES,服务于,智算中心为云算力服务提供底层算力基础设施。,5,ev_059;ev_040
 rel_112,segment_cloud_compute,segment_model_platform,SERVES,服务于,云算力为大模型平台提供训练和推理资源。,5,ev_040;ev_044
 rel_113,segment_model_platform,segment_ai_app_company,SERVES,服务于,大模型平台向AI应用企业提供训练推理部署和开发能力。,5,ev_044;ev_048
@@ -121,8 +121,8 @@ rel_119,segment_security,segment_data_center,SUPPORTS,支撑,基础设施安全�
 rel_120,company_nvidia,segment_gpu,BELONGS_TO,属于,NVIDIA属于GPU环节,5,ev_001;ev_002
 rel_121,company_amd,segment_gpu,BELONGS_TO,属于,AMD属于GPU环节,5,ev_013
 rel_122,company_intel,segment_cpu,BELONGS_TO,属于,Intel属于CPU环节,5,ev_018;ev_019
-rel_123,company_horizon,segment_ai_chip,BELONGS_TO,属于,地平线属于AI芯片环节,4,ev_087
-rel_124,company_blacksesame,segment_ai_chip,BELONGS_TO,属于,黑芝麻属于AI芯片环节,4,ev_087
+rel_123,company_horizon,segment_ai_chip,BELONGS_TO,属于,地平线属于AI芯片环节,4,ev_087;ev_141
+rel_124,company_blacksesame,segment_ai_chip,BELONGS_TO,属于,黑芝麻属于AI芯片环节,4,ev_087;ev_142
 rel_125,company_rockchip,segment_ai_chip,BELONGS_TO,属于,瑞芯微属于AI芯片环节,4,ev_087
 rel_126,company_samsung,segment_storage,BELONGS_TO,属于,三星属于存储环节,5,ev_024
 rel_127,company_skhynix,segment_storage,BELONGS_TO,属于,SK海力士属于存储环节,5,ev_021;ev_022
@@ -154,12 +154,12 @@ rel_152,company_orbbec,segment_ai_app_company,BELONGS_TO,属于,奥比中光属�
 rel_153,company_arcsoft,segment_ai_app_company,BELONGS_TO,属于,虹软科技属于AI应用企业环节,4,ev_048
 rel_154,company_yufu,segment_cloud_compute,BELONGS_TO,属于,有孚网络属于云算力环节,4,ev_043
 rel_155,company_hlhg,segment_cloud_compute,BELONGS_TO,属于,互联港湾属于云算力环节,4,ev_043
-rel_156,company_hongjunwei,segment_cpu,BELONGS_TO,属于,鸿钧微属于CPU环节,4,ev_018
-rel_157,company_siliconmotion,segment_cpu,BELONGS_TO,属于,芯动科技属于CPU环节,4,ev_018
+rel_156,company_hongjunwei,segment_cpu,BELONGS_TO,属于,鸿钧微属于CPU环节,4,ev_143
+rel_157,company_siliconmotion,segment_cpu,BELONGS_TO,属于,芯动科技属于CPU环节,4,ev_144
 rel_158,tech_silicon_photonics,segment_optical_module,BELONGS_TO,属于,硅光集成技术属于光模块环节,4,ev_026
 rel_159,tech_two_phase_liquid,segment_liquid_cooling,BELONGS_TO,属于,两相浸没式液冷属于液冷环节,4,ev_084
 rel_160,tech_distributed_storage_engine,segment_storage,BELONGS_TO,属于,分布式存储引擎属于存储环节,4,ev_089
-rel_161,tech_aiops,segment_ops,BELONGS_TO,属于,智能运维AIOps属于运维环节,3,
+rel_161,tech_aiops,segment_ops,BELONGS_TO,属于,智能运维AIOps属于运维环节,5,ev_136
 rel_162,tech_model_quantization,segment_model_platform,BELONGS_TO,属于,模型量化压缩属于大模型平台环节,4,ev_049
 rel_163,tech_rag,segment_model_platform,BELONGS_TO,属于,检索增强生成RAG属于大模型平台环节,4,ev_049
 rel_164,tech_container_scheduling,segment_compute_scheduling,BELONGS_TO,属于,容器化编排调度属于算力调度平台环节,4,ev_096
@@ -178,8 +178,8 @@ rel_176,tech_gpu_virtualization,segment_compute_scheduling,BELONGS_TO,属于,GPU
 rel_177,product_h200,segment_gpu,BELONGS_TO,属于,NVIDIA H200 GPU属于GPU环节,5,ev_010;ev_011
 rel_178,product_mi300x,segment_gpu,BELONGS_TO,属于,AMD Instinct MI300X属于GPU环节,5,ev_015;ev_016
 rel_179,product_gaudi3,segment_ai_chip,BELONGS_TO,属于,Intel Gaudi 3加速器属于AI芯片环节,4,ev_019
-rel_180,product_zhengcheng6,segment_ai_chip,BELONGS_TO,属于,地平线征程6芯片属于AI芯片环节,4,ev_087
-rel_181,product_huashan_a1000,segment_ai_chip,BELONGS_TO,属于,黑芝麻华山A1000属于AI芯片环节,4,ev_087
+rel_180,product_zhengcheng6,segment_ai_chip,BELONGS_TO,属于,地平线征程6芯片属于AI芯片环节,4,ev_141
+rel_181,product_huashan_a1000,segment_ai_chip,BELONGS_TO,属于,黑芝麻华山A1000属于AI芯片环节,4,ev_142
 rel_182,product_samsung_hbm3,segment_storage,BELONGS_TO,属于,三星HBM3内存属于存储环节,5,ev_024
 rel_183,product_sk_hbm3e,segment_storage,BELONGS_TO,属于,SK海力士HBM3e内存属于存储环节,5,ev_021;ev_022
 rel_184,product_broadcom_thor,segment_switch,BELONGS_TO,属于,Broadcom Thor交换机属于交换机环节,5,ev_020
@@ -198,8 +198,8 @@ rel_196,company_nvidia,product_h100,PRODUCES,生产/提供,NVIDIA提供H100 GPU�
 rel_197,company_nvidia,product_h200,PRODUCES,生产/提供,NVIDIA提供H200 GPU产品。,5,ev_010;ev_011
 rel_198,company_amd,product_mi300x,PRODUCES,生产/提供,AMD提供Instinct MI300X加速器。,5,ev_015;ev_016
 rel_199,company_intel,product_gaudi3,PRODUCES,生产/提供,Intel提供Gaudi 3加速器。,5,ev_019
-rel_200,company_horizon,product_zhengcheng6,PRODUCES,生产/提供,地平线提供征程6芯片。,4,ev_087
-rel_201,company_blacksesame,product_huashan_a1000,PRODUCES,生产/提供,黑芝麻提供华山A1000芯片。,4,ev_087
+rel_200,company_horizon,product_zhengcheng6,PRODUCES,生产/提供,地平线提供征程6芯片。,4,ev_141
+rel_201,company_blacksesame,product_huashan_a1000,PRODUCES,生产/提供,黑芝麻提供华山A1000芯片。,4,ev_142
 rel_202,company_samsung,product_samsung_hbm3,PRODUCES,生产/提供,三星提供HBM3内存。,5,ev_024
 rel_203,company_skhynix,product_sk_hbm3e,PRODUCES,生产/提供,SK海力士提供HBM3e内存。,5,ev_021;ev_022
 rel_204,company_broadcom,product_broadcom_thor,PRODUCES,生产/提供,Broadcom提供Thor交换机芯片。,5,ev_020
@@ -235,12 +235,12 @@ rel_233,segment_ai_server,segment_intelligent_compute_center,SUPPORTS,支撑,AI�
 rel_234,segment_cloud_compute,segment_industry_customer,SERVES,服务于,云算力直接服务行业客户，提供弹性算力。,4,ev_040;ev_043;ev_047
 rel_235,segment_policy,segment_intelligent_compute_center,AFFECTED_BY,受影响,智算中心建设受政策规划和审批影响。,5,ev_054;ev_055;ev_059
 rel_236,segment_energy,segment_intelligent_compute_center,CONSTRAINS,约束,能源供应和PUE要求约束智算中心运营。,4,ev_061;ev_062;ev_059
-rel_237,segment_ops,segment_data_center,SUPPORTS,支撑,运维保障数据中心设备稳定运行。,4,ev_038
+rel_237,segment_ops,segment_data_center,SUPPORTS,支撑,运维保障数据中心设备稳定运行。,4,ev_038;ev_136
 rel_238,segment_security,segment_intelligent_compute_center,SUPPORTS,支撑,安全措施保障智算中心数据及物理安全。,4,ev_068;ev_059
 rel_239,segment_data_resources,segment_ai_app_company,SUPPORTS,支撑,数据资源为AI应用企业提供训练数据基础。,4,ev_063;ev_064;ev_048
 rel_240,tech_gpu_pooling,segment_compute_scheduling,SUPPORTS,支撑,GPU池化技术支撑算力调度平台的资源切分。,5,ev_096
 rel_241,tech_elastic_scaling,segment_cloud_compute,SUPPORTS,支撑,弹性伸缩技术支撑云算力按需分配。,4,ev_040;ev_096
-rel_242,tech_aiops,segment_intelligent_compute_center,SUPPORTS,支撑,AIOps支撑智算中心智能运维。,4,ev_059
+rel_242,tech_aiops,segment_intelligent_compute_center,SUPPORTS,支撑,AIOps支撑智算中心智能运维。,4,ev_059;ev_136
 rel_243,tech_rag,product_kimi,SUPPORTS,支撑,RAG技术支撑Kimi大模型长上下文理解。,4,ev_049;ev_081
 rel_244,tech_model_quantization,product_baichuan_llm,SUPPORTS,支撑,模型量化压缩支撑百川大模型高效推理。,4,ev_049;ev_082
 rel_245,tech_federated_learning,segment_industry_customer,SUPPORTS,支撑,联邦学习支撑行业客户隐私保护建模。,4,ev_049
@@ -252,7 +252,7 @@ rel_250,product_blackwell,product_mi300x,COMPETES_WITH,竞争,Blackwell与MI300X
 rel_251,product_h200,product_mi300x,COMPETES_WITH,竞争,H200与MI300X在AI推理和训练市场存在竞争。,4,ev_010;ev_015
 rel_252,product_ascend_910c,product_gaudi3,COMPETES_WITH,竞争,昇腾910C与Gaudi 3在AI训练芯片市场存在竞争。,3,ev_072;ev_019
 rel_253,product_siyuan_370,product_br100,COMPETES_WITH,竞争,思元370与BR100在AI芯片市场存在竞争。,3,ev_073;ev_086
-rel_254,product_zhengcheng6,product_huashan_a1000,COMPETES_WITH,竞争,征程6与华山A1000在智能驾驶芯片市场存在竞争。,3,ev_087
+rel_254,product_zhengcheng6,product_huashan_a1000,COMPETES_WITH,竞争,征程6与华山A1000在智能驾驶芯片市场存在竞争。,3,ev_141;ev_142
 rel_255,product_tongyi_qianwen,product_kimi,COMPETES_WITH,竞争,通义千问与Kimi在大模型市场存在竞争。,3,ev_044;ev_100;ev_081
 rel_256,product_wenxin,product_baichuan_llm,COMPETES_WITH,竞争,文心一言与百川大模型在中文大模型市场存在竞争。,3,ev_098;ev_082
 rel_257,product_hunyuan,product_yi_llm,COMPETES_WITH,竞争,混元与Yi在大模型市场存在竞争。,3,ev_099;ev_082
