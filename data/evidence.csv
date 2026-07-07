@@ -99,3 +99,38 @@ ev_097,首都在线云算力方案可广泛应用于AIGC文字图像音频游戏
 ev_098,百度文心大模型知识增强中文处理能力强,官网,百度,2026-07-01,https://cloud.baidu.com,文心大模型（ERNIE）知识增强，中文处理能力强，昆仑芯+文心大模型巩固算力与生态优势。,segment_model_platform;company_baidu;product_wenxin,技术判断,5
 ev_099,腾讯混元大模型驱动广告业务持续快速增长,官网,腾讯,2026-07-01,https://cloud.tencent.com,混元大模型驱动广告业务持续快速增长，Angel机器学习平台是混元的技术底座。,segment_model_platform;company_tencent;product_hunyuan,技术判断,5
 ev_100,阿里巴巴三年投入3800亿元建设云和AI硬件基础设施,官网,阿里巴巴,2026-07-01,https://www.aliyun.com,通义千问多模态生成，PAI平台提供模型训练、部署和推理能力，三年投入3800亿元建设云和AI硬件基础设施。,segment_model_platform;company_alibaba;product_tongyi_qianwen,企业财务,5
+ev_101,海光信息2025年营收143.77亿元同比增长56.92%,年报,海光信息,2026-04-07,https://finance.eastmoney.com,2025年全年实现营业收入143.77亿元同比增长56.92%，归母净利润25.45亿元同比增长31.79%；2026年Q1营收40.34亿元同比增长68.06%。,company_hygon;segment_gpu,企业财务,5
+ev_102,壁仞科技BR100系列单芯片峰值算力达479.04TFLOPS,新闻,壁仞科技,2025-09-23,https://mp.weixin.qq.com,BR100系列GPU单芯片峰值算力达479.04TFLOPS，性能直逼英伟达H100；2025年半年报显示营收同比增长超200%，AI训练芯片市占率突破15%。,company_biren;segment_gpu;product_br100,技术判断,3
+ev_103,壁仞科技BR100芯片支持16位浮点算力超1000TFLOPS,新闻,壁仞科技,2025-10-30,https://mp.weixin.qq.com,BR100系列芯片采用PCIe 5.0接口与CXL互连协议，支持16位浮点算力超1000TFLOPS、8位定点算力超2000TFLOPS，性能对标英伟达H100。[reference:0],company_biren;segment_gpu;product_br100,技术判断,3
+ev_104,壁仞科技BR100系列已量产落地采用7nm制程,新闻,今日头条,2025-12-16,https://www.toutiao.com,BR100及其衍生产品已量产落地，采用7nm制程及Chiplet封装技术，支持PCIe 5.0与CXL通信协议，单卡互连带宽达448GB/s。[reference:1][reference:2],company_biren;segment_gpu;product_br100,技术判断,3
+ev_105,天数智芯天垓100是国内首款7nm通用GPU已量产,新闻,红板报,2025-12-22,https://www.redplanx.com,天数智芯2021年发布国内首款7nm通用GPU天垓100并实现量产商用，成为国内首家实现训练通用GPU芯片量产商用的企业。[reference:3],company_iluvatar;segment_gpu;product_tiangui,技术判断,3
+ev_106,天数智芯2025年通用GPU收入9.23亿元同比增长149.6%,招股书,天数智芯,2025-12-22,https://www.icsmart.cn,2025年通用GPU产品收入达9.23亿元同比增长149.6%，占总收入89.3%。天垓系列专为AI模型训练设计。[reference:4],company_iluvatar;segment_gpu;product_tiangui,企业财务,4
+ev_107,天数智芯天垓Gen3预计2026年Q1量产,招股书,天数智芯,2025-12-22,https://www.icsmart.cn,天垓Gen1和Gen2已量产，天垓Gen3于2024年Q3发布、预计2026年Q1量产。[reference:5],company_iluvatar;segment_gpu;product_tiangui,技术判断,4
+ev_108,燧原科技S60推理卡已实现七万卡规模部署,新闻,智东西,2025-07-28,https://zhidx.com,截至2025年上半年，燧原S60已在互联网客户及各地智算中心实现七万卡规模部署，支持大语言模型、多模态大模型等超300个应用场景。[reference:6][reference:7],company_enflame;segment_ai_chip;product_yunsui_s60,企业关系,3
+ev_109,燧原S60推理卡显存48GB适配DeepSeek全量模型,官网,燧原科技,2025-04-08,https://www.enflame-tech.com,燧原S60显存48GB，适配DeepSeek全量模型，支持FP16、BF16、INT8多种精度，已在大模型和搜广推场景规模化部署。[reference:8][reference:9],company_enflame;segment_ai_chip;product_yunsui_s60,技术判断,5
+ev_110,昆仑芯完成D轮融资2.83亿美元投后估值210亿元,新闻,36氪,2025-12-05,https://m.36kr.com,昆仑芯已完成2.83亿美元D轮融资，投后估值达210亿元（约30亿美元），投资方包括国新基金、中移和创等。[reference:10],company_kunlunxin;segment_ai_chip,企业财务,4
+ev_111,高盛预测昆仑芯2025年销售额35亿元2026年65亿元,研报,高盛,2026-01-01,https://finance.eastmoney.com,高盛研报称昆仑芯2025年销售额预计为35亿元，2026年有望跃升至65亿元。[reference:11],company_kunlunxin;segment_ai_chip,产业链划分,4
+ev_112,景嘉微JM9系列是信创批量招标的主打芯片,新闻,东方财富,2025-10-25,https://caifuhao.eastmoney.com,JM9系列是信创批量招标的主打芯片，JM11采用7nm工艺即将量产可用于AI推理；景宏系列面向AI训练与推理。[reference:12],company_jingjia;segment_gpu,技术判断,3
+ev_113,龙芯中科2025年营收6.35亿元同比增长26%,年报,龙芯中科,2026-04-29,https://finance.eastmoney.com,2025年营业收入6.35亿元同比增长26%，归母净利润-4.55亿元同比减亏27.2%；研发投入5.07亿元占营收79.75%。[reference:13][reference:14],company_loongson;segment_cpu,企业财务,5
+ev_114,长江存储Xtacking 4.0获FMS 2025最具创新存储技术奖,官网,长江存储,2025-08-06,https://www.ymtc.com,晶栈Xtacking 4.0创新架构具有高密度、高I/O传输速率、高能效优势，第五代3D NAND产品X4-9070（TLC）和X4-6080（QLC）分别拥有1Tb和2Tb存储容量。[reference:15],company_ymtc;segment_storage;product_xtacking,技术判断,5
+ev_115,长鑫存储2025年营收617.99亿元同比增长127%,招股书,长鑫存储,2026-05-17,https://finance.eastmoney.com,2025年营收617.99亿元同比增长127%，归母净利润18.75亿元实现扭亏为盈；全球DRAM份额7.67%居第四。[reference:16][reference:17],company_cxmt;segment_storage,企业财务,5
+ev_116,兆易创新2025年营收92.03亿元同比增长25.12%,年报,兆易创新,2026-03-30,https://finance.eastmoney.com,2025年营收92.03亿元同比增长25.12%；归母净利润16.48亿元同比增长49.47%；毛利率40.22%。[reference:18],company_gigadevice;segment_storage,企业财务,5
+ev_117,澜起科技2025年内存接口芯片营收51.39亿元全球市占36.8%,研报,九方智投,2026-05-11,https://data.eastmoney.com,2025年内存接口芯片营收51.39亿元同比增长53.43%，以36.8%市占率位居全球第一。[reference:19][reference:20],company_montage;segment_storage;product_ddr5,产业链划分,4
+ev_118,紫光股份2025年营收967.48亿元同比增长22.43%,年报,紫光股份,2026-04-15,https://finance.eastmoney.com,2025年营收967.48亿元同比增长22.43%；ICT基础设施与服务收入768.47亿元；控股子公司新华三营收759.81亿元。[reference:21][reference:22],company_unis;segment_switch,企业财务,5
+ev_119,中兴通讯2025年营收1339亿元算力营收同比增150%,年报,中兴通讯,2026-03-06,https://finance.eastmoney.com,2025年营收1339亿元同比增长10.4%；算力营收同比增长150%。[reference:23][reference:24],company_zte;segment_switch,企业财务,5
+ev_120,天孚通信以11.7%市场份额位居全球光器件行业第一,研报,弗若斯特沙利文,2026-04-13,https://www.stcn.com,以2025年对外销售收入计，天孚通信以11.7%市场份额位居全球光器件行业第一。[reference:25],company_tfc;segment_optical_module,产业链划分,4
+ev_121,天孚通信1.6T光引擎全球市占率突破65%,新闻,ITBear,2026-04-09,https://finance.itbear.com.cn,1.6T光引擎全球市占率突破65%，800G光引擎全球份额超40%，是英伟达CPO生态核心供应商。[reference:26][reference:27],company_tfc;segment_optical_module,产业链划分,3
+ev_122,申菱环境2025年营收42.09亿元同比增长39.55%,年报,申菱环境,2026-04-26,https://finance.sina.cn,2025年营收42.09亿元同比增长39.55%；归母净利润2.17亿元同比增长87.59%。[reference:28],company_shenling;segment_liquid_cooling,企业财务,5
+ev_123,申菱环境在液冷数据中心CDU厂商排名第一,年报,申菱环境,2026-04-28,https://www.p5w.net,数据服务板块营收同比增长51.42%，新增订单同比增长72%；在液冷数据中心市场CDU厂商排名第一。[reference:29],company_shenling;segment_liquid_cooling,产业链划分,4
+ev_124,飞龙股份2025年营收45.45亿元液冷业务收入4115万元,年报,飞龙股份,2026-03-20,https://finance.eastmoney.com,2025年营收45.45亿元；液冷领域热管理部件收入4115万元；新能源汽车及民用液冷收入6.7亿元同比增长28%。[reference:30][reference:31][reference:32],company_feilong;segment_liquid_cooling,企业财务,5
+ev_125,科华数据2025年营收81.6亿元智算中心业务占43.2%,年报,科华数据,2026-04-26,https://finance.eastmoney.com,2025年营收81.6亿元同比增长5.2%；智算中心业务营收35.2亿元占总营收43.2%；数据中心产品收入22.4亿元。[reference:33][reference:34],company_kehua;segment_power,企业财务,5
+ev_126,科士达2025年营收52.7亿元数据中心业务29.55亿元,年报,科士达,2026-04-26,https://finance.sina.cn,2025年营收52.7亿元同比增长26.72%；归母净利润6.11亿元同比增长54.97%；数据中心业务营收29.55亿元。[reference:35][reference:36],company_kstar;segment_power,企业财务,5
+ev_127,易事特2025年营收36.71亿元高端电源装备15.27亿元,年报,易事特,2026-04-29,https://finance.eastmoney.com,2025年营收36.71亿元同比增长20.59%；高端电源装备行业营收15.27亿元。[reference:37][reference:38],company_east;segment_power,企业财务,5
+ev_128,盛弘股份2025年营收34.63亿元同比增长14.05%,年报,盛弘股份,2026-04-09,https://finance.eastmoney.com,2025年营收34.63亿元同比增长14.05%；归母净利润4.76亿元同比增长10.99%。[reference:39],company_sinexcel;segment_power,企业财务,5
+ev_129,超聚变2025年中国服务器市场份额14.2%排名第二,研报,IDC,2026-05-23,https://www.36kr.com,2022至2025年超聚变中国服务器市占率从11.7%提升到14.2%，出货量排名第二；标准液冷服务器市占率稳居第一。[reference:40][reference:41],company_chaofusion;segment_ai_server,产业链划分,4
+ev_130,华鲲振宇2025年中国非IA芯片服务器出货量份额13.7%第一,研报,IDC,2026-06-16,https://stock.stockstar.com,2025年中国非IA芯片服务器市场出货量142.3万台同比增长24.3%；华鲲振宇出货量占比13.7%排名第一。[reference:42],company_huakun;segment_ai_server,产业链划分,4
+ev_131,中科曙光2025年营收149.64亿元同比增长13.81%,年报,中科曙光,2026-04-15,https://finance.eastmoney.com,2025年营收149.64亿元同比增长13.81%；归母净利润21.76亿元同比增长13.87%。[reference:43],company_sugon;segment_ai_server,企业财务,5
+ev_132,数据港2025年营收17.21亿元IDC业务稳步发展,年报,数据港,2026-04-18,https://finance.sina.cn,2025年营收17.21亿元；归母净利润1.39亿元同比增长4.95%。[reference:44],company_datacenter;segment_data_center,企业财务,5
+ev_133,奥飞数据2025年营收25.21亿元IDC服务收入19.66亿元,年报,奥飞数据,2026-04-18,https://finance.sina.cn,2025年营收25.21亿元同比增长16.47%；IDC服务收入19.66亿元同比大增41.82%，占总营收77.99%。[reference:45],company_ofid;segment_data_center,企业财务,5
+ev_134,润泽科技2025年营收56.74亿元同比增长29.99%,年报,润泽科技,2026-04-10,https://finance.eastmoney.com,2025年营收56.74亿元同比增长29.99%；归母净利润50.5亿元同比增长182.07%。[reference:46],company_runze;segment_data_center,企业财务,5
+ev_135,宝信软件2025年营收109.72亿元IDC业务稳步发展,年报,宝信软件,2026-03-31,https://finance.eastmoney.com,2025年营收109.72亿元；归母净利润13.05亿元。[reference:47],company_baoxin;segment_data_center,企业财务,5
