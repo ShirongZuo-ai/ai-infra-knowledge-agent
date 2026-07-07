@@ -239,4 +239,4 @@ tech_auto_annotation,自动化数据标注,Technology,AI基建,支撑生态层,�
 tech_model_alignment,模型安全对齐,Technology,AI基建,支撑生态层,安全,确保大模型输出符合人类价值观和法律法规的技术。,
 tech_parallel_filesystem,并行文件系统,Technology,AI基建,上游基础层,存储,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,
 tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,中游设施层,算力调度平台,根据工作负载自动调整计算资源，实现成本优化。,
-tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度平台,将物理GPU划分为多个虚拟GPU，支持多租户共享。
+tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度平台,将物理GPU划分为多个虚拟GPU，支持多租户共享。,
