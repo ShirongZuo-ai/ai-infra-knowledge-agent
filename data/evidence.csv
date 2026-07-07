@@ -1,101 +1,101 @@
 evidence_id,title,source_type,source_org,publish_date,url_or_page,quote_or_summary,related_entity_ids,evidence_target,credibility_score
-ev_001,英伟达2026财年全年营收2159亿美元同比增长65%,新闻,bianews,2026-02-26,https://www.bianews.com,2026财年全年总营收达2159亿美元同比增长65%；净利润1200亿美元同比增长67%。,segment_ai_chip;segment_ai_chip,企业财务,4
-ev_002,英伟达2026财年Q2数据中心业务收入411亿美元,研报,mystockhk,2026-08-15,https://www.mystockhk.com,2026财年Q2数据中心业务收入411亿美元同比增长56%；计算GPU收入338.4亿美元Blackwell贡献超270亿美元。,segment_ai_chip;segment_ai_chip,企业财务,3
-ev_003,英伟达2026财年Q1数据中心收入391亿美元Blackwell贡献70%,新闻,每日经济新闻,2026-05-28,https://www.nbd.com.cn,2026财年Q1数据中心收入391亿美元；Blackwell芯片贡献数据中心收入70%。,segment_ai_chip;segment_ai_chip,企业财务,4
-ev_004,英伟达GTC大会公布Blackwell+Rubin至2026年底合计出货2000万颗,新闻,finet.hk,2025-10-29,https://www.finet.hk,Blackwell+Rubin至2026年底将合计出货2000万颗带来5000亿美元收入；截至目前Blackwell已出货600万颗。,segment_ai_chip;segment_ai_chip,企业财务,3
-ev_005,英伟达2026财年Q4数据中心营收750亿美元同比增长92%,研报,华南永昌证券,2026-05-21,https://ovs.entrust.com.tw,截至4月26日一季数据中心营收750亿美元年增92%；GB300和VL72需求强劲。,segment_ai_chip;segment_ai_chip,企业财务,4
-ev_006,2025年中国AI芯片市场规模达2600亿元同比增长82%,研报,Bernstein,2026-05-29,https://www.semi.org.cn,2025年中国AI芯片市场规模达2600亿元同比增长82%；Bernstein预计2026年突破3800亿元。,segment_ai_chip,产业链划分,4
-ev_007,2025年上半年中国加速服务器AI芯片出货超190万张,研报,IDC,2025-10-15,https://www.idc.com,2025上半年中国加速（AI芯片）服务器市场规模达160亿美元出货超190万张；英伟达约占62%国产AI芯片约占35%。,segment_ai_chip,产业链划分,4
-ev_008,2025年中国AI计算加速芯片市场规模预计达2398亿元,研报,中商产业研究院,2025-11-03,https://www.askci.com,2025年中国AI计算加速芯片市场规模将达到2398亿元；加速芯片主要类型包括GPU、ASIC、FPGA及NPU。,segment_ai_chip,产业链划分,3
-ev_009,AMD 2026年Q1数据中心收入57.75亿美元同比增长57%,新闻,36氪,2026-05-18,https://www.36kr.com,2026年一季度营收约103亿美元同比增长38%；数据中心业务收入57.75亿美元同比增长57%。,segment_cpu_dpu_npu,企业财务,4
-ev_010,AMD服务器CPU营收份额达46.2%创历史新高,研报,Mercury Research,2026-05-14,https://www.icsmart.cn,2026年一季度AMD在全球服务器CPU市场营收份额达46.2%创历史新高。,segment_cpu_dpu_npu,产业链划分,4
-ev_011,AMD数据中心业务营收首次超越英特尔,新闻,芯智讯,2026-05-14,https://www.icsmart.cn,2026年Q1 AMD数据中心业务营收约58亿美元首次超越英特尔（51亿美元）。,segment_cpu_dpu_npu,企业关系,4
-ev_012,AMD将2030年全球服务器CPU市场规模预期上调至1200亿美元以上,研报,AMD,2026-05-22,https://www.eeo.com.cn,AMD在2026年Q1业绩交流会上将2030年全球服务器CPU市场规模预期上调至1200亿美元以上。,segment_cpu_dpu_npu,产业链划分,4
-ev_013,Intel Xeon 6是AI系统理想头节点处理器,官网,Intel,2025-01-27,https://newsroom.intel.com,Intel Xeon 6 P-core处理器是AI系统的理想头节点，同时为CPU上的AI、传统企业应用和HPC提供加速性能。,segment_cpu_dpu_npu,技术判断,5
-ev_014,Intel Xeon 6在MLPerf推理测试中性能提升1.9倍,官网,Intel,2025-04-02,https://newsroom.intel.cn,MLPerf Inference v5.0中Intel Xeon 6 P-core在ResNet50等基准测试中较第5代Xeon平均性能提升1.9倍。,segment_cpu_dpu_npu,技术判断,5
-ev_015,Intel Xeon 6为AWS EC2 R8i实例提供算力,官网,Intel,2025-08-20,https://newsroom.intel.com,Xeon 6 P-core处理器为AWS全新EC2 R8i和R8i-flex实例提供算力，展现最高效能与最快内存带宽。,segment_cpu_dpu_npu,企业关系,5
-ev_016,2025年Q2 SK海力士HBM市场份额62%稳居全球第一,研报,Counterpoint Research,2025-09-25,https://www.chinastarmarket.cn,2025年Q2 SK海力士凭借HBM领先地位拿下全球HBM市场62%的超高市占率稳居第一。,segment_memory_storage,产业链划分,4
-ev_017,2025年Q2美光HBM市占率21%首超三星升至第二,研报,Counterpoint Research,2025-09-25,https://www.chinastarmarket.cn,2025年Q2美光以21%市占率首度超车三星抢下全球HBM二哥宝座；三星仅17%落居第三。,segment_memory_storage,产业链划分,4
-ev_018,2025年Q3 SK海力士HBM市场份额57%三星升至22%,研报,Counterpoint Research,2025-12-23,https://www.chinaaet.com,2025年Q3 SK海力士HBM市场份额较上季下降7个百分点至57%；三星借HBM3E强劲表现增长7个百分点至22%。,segment_memory_storage,产业链划分,4
-ev_019,SK海力士与三星合计占全球HBM市场79%,研报,Counterpoint Research,2025-09-25,https://www.statementdog.com,SK海力士与三星合计市占达79%，全球每10颗HBM中就有8颗由韩国企业供应。,segment_memory_storage,产业链划分,4
-ev_020,2026年Q1三星DRAM市场份额38%领跑SK海力士29%,研报,Counterpoint Research,2026-06-09,https://counterpointresearch.com,2026年Q1三星以38%份额领跑DRAM市场，SK海力士占29%，长鑫存储占8%。,segment_memory_storage,产业链划分,4
-ev_021,2025年中际旭创光模块收入53.33亿美元全球排名第一,研报,LightCounting,2026-05-28,https://m.c114.com.cn,2025年中际旭创光模块收入53.33亿美元增长61%全球排名第一；2024年收入33.12亿美元增长114%。[reference:17],segment_network_optics,企业财务,4
-ev_022,2025年中际旭创800G光模块市占率超40%全球第一,新闻,egsea,2026-05-19,https://www.egsea.com,2025年中际旭创800G光模块市占率超过40%稳居全球第一，1.6T产品率先放量。[reference:18],segment_network_optics,产业链划分,3
-ev_023,2025年中际旭创营收382.4亿元2026年Q1净利润57.35亿元,新闻,egsea,2026-05-19,https://www.egsea.com,2022年营收不足百亿元，2025年营收达382.4亿元，2026年Q1归母净利润57.35亿元。[reference:19],segment_network_optics,企业财务,3
-ev_024,2025年Q3中际旭创营收创近14.3亿美元新纪录,研报,LightCounting,2025-10-15,https://www.lightcounting.com,2025年Q3中际旭创营收创近14.3亿美元新纪录同比增长57%环比增长27%。[reference:20],segment_network_optics,企业财务,4
-ev_025,2025年中国光模块市场规模预计达670-700亿元,研报,中商产业研究院,2025-11-27,https://www.askci.com,2024年中国光模块市场规模约606亿元；2025年预计达670亿元，2026年有望超700亿元。[reference:21],segment_network_optics,产业链划分,3
-ev_026,Cignal AI预计2025年400G+高速数通光模块出货量达4200万只,研报,Cignal AI,2026-01-29,https://cn.investing.com,Cignal AI预计2025年400G及以上高速数通光模块总出货量达4200万只；2024-2029年数通光模块市场营收CAGR超20%。[reference:22],segment_network_optics,产业链划分,3
-ev_027,Meta和Oracle采用NVIDIA Spectrum-X交换机强化AI数据中心网络,官网,NVIDIA,2025-10-13,https://blogs.nvidia.cn,Meta和Oracle将升级为基于NVIDIA Spectrum-X以太网交换机的AI数据中心网络；Meta将其集成到FBOSS网络基础设施。[reference:23][reference:24],segment_switch,企业关系,5
-ev_028,TrendForce预测2025年全球数据中心液冷采用率达26%,研报,TrendForce,2025-09-20,https://www.stcn.com,全球数据中心液冷采用率有望从2024年的14%提升到2025年的26%。[reference:25],segment_cooling,产业链划分,4
-ev_029,中国液冷数据中心市场预计2027年突破千亿元,研报,TrendForce,2025-09-20,https://www.stcn.com,中国预计到2027年随着AI系列应用规模化落地及液冷生态成熟，液冷市场规模将突破千亿元。[reference:26],segment_cooling,产业链划分,4
-ev_030,2024年中国液冷数据中心市场规模达110.1亿元,研报,中商产业研究院,2025-09-02,https://wap.seccw.com,2024年中国液冷数据中心市场规模达到110.1亿元。[reference:27],segment_cooling,产业链划分,3
-ev_031,TrendForce预测2030年全球数据中心液冷采用率超50%,研报,TrendForce,2025-09-02,https://wap.seccw.com,2025年全球数据中心液冷采用率将增长至26%，到2030年采用率有望超过50%。[reference:28],segment_cooling,产业链划分,4
-ev_032,NVIDIA与云服务商协同推动液冷技术液冷比例大幅增长,研报,TrendForce,2025-08-07,https://www.trendforce.com.tw,NVIDIA与云服务商协同推动液冷技术，液冷比例大幅增长；液冷系统已成为标配。[reference:29],segment_cooling,技术判断,4
+ev_001,英伟达2027财年Q1营收816.2亿美元同比增长85%,新闻,新华财经,2026-05-21,https://finance.eastmoney.com/a/202605213744688118.html,英伟达2027财年第一财季营收816.2亿美元同比增长85%；数据中心业务营收752.4亿美元同比增长92.4%。,segment_gpu;company_nvidia,企业财务,4
+ev_002,英伟达2026财年全年营收2159亿美元净利润1200亿美元,新闻,证券时报,2026-02-26,https://finance.eastmoney.com/a/202602263655707966.html,2026财年全年营收2159亿美元同比增长65%；GAAP净利润1200.67亿美元同比增长65%；数据中心全年收入1937亿美元贡献近九成收入。,segment_gpu;company_nvidia,企业财务,4
+ev_003,英伟达数据中心业务从单一芯片向全栈集成系统转型,新闻,证券时报,2026-02-26,https://finance.eastmoney.com/a/202602263655707966.html,英伟达将客户从购买单张B200 GPU引导至部署GB200 NVL72机架级系统，产品平均售价从约4万美元提升至200万至300万美元。,segment_gpu;company_nvidia,技术判断,4
+ev_004,英伟达2026财年网络业务收入突破310亿美元,新闻,证券时报,2026-02-26,https://finance.eastmoney.com/a/202602263655707966.html,受NVLink、Spectrum-X以太网与InfiniBand强劲采用驱动，英伟达2026财年网络业务收入突破310亿美元，较2021财年增长超10倍。,segment_switch;company_nvidia,企业财务,4
+ev_005,英伟达对Blackwell和Rubin芯片2025-2027年实现1万亿美元收入充满信心,新闻,新华财经,2026-05-21,https://finance.eastmoney.com/a/202605213744688118.html,英伟达预计将在2026年下半年开始生产和发货下一代机架级AI系统Vera Rubin，对Blackwell和Rubin芯片在2025年至2027年期间实现1万亿美元收入的预测充满信心。,segment_gpu;product_blackwell,企业财务,4
+ev_006,英伟达Blackwell架构GPU包含2080亿个晶体管,官网,NVIDIA,2025-08-22,https://www.nvidia.com/zh-tw/data-center/technologies/blackwell-architecture/,NVIDIA Blackwell架构GPU包含2080亿个晶体管，采用定制TSMC 4NP工艺制造，所有Blackwell产品在单一GPU内配备两个光罩尺寸极限晶粒，由每秒10 TB的芯片对芯片互连。,segment_gpu;product_blackwell,技术判断,5
+ev_007,Blackwell第五代NVLink互连可扩展最多576颗GPU,官网,NVIDIA,2025-08-22,https://www.nvidia.com/zh-tw/data-center/technologies/blackwell-architecture/,第五代NVIDIA NVLink互连可扩展最多576颗GPU，为兆级和多兆级参数AI模型释放加速性能。NVLink交换芯片在单72 GPU NVLink域实现每秒130 TB的GPU带宽。,segment_gpu;tech_high_speed_interconnect,技术判断,5
+ev_008,2026年Blackwell将占英伟达高端GPU出货量71%,研报,TrendForce,2026-04-08,https://www.trendforce.com.tw/presscenter/news/20260408-13002.html,2026年NVIDIA高端AI芯片出货结构变化，Blackwell系列占比从61%大幅成长至71%。受Rubin系列出货时程递延风险影响，预估Rubin占比从29%降至22%。,segment_gpu;product_blackwell,产业链划分,4
+ev_009,TrendForce预计2026年英伟达高端GPU出货年增近26%,研报,TrendForce,2026-04-08,https://www.trendforce.com.tw/presscenter/news/20260408-13002.html,由于AI需求强劲且NVIDIA积极推动芯片用量高的整合型GB/VR机柜方案，预估2026年NVIDIA高端GPU出货量将明显成长，年增率约26%。,segment_gpu,产业链划分,4
+ev_010,NVIDIA H200 GPU配备140GB HBM3e内存,官网,NVIDIA,2024-12-20,https://developer.nvidia.com/blog/taking-computational-fluid-dynamics-to-next-level-with-nvidia-h200-tensor-core-gpu/,NVIDIA H200 Tensor Core GPU配备140GB HBM3e内存和4.8 TB/s内存带宽，可支持更大、更高保真度的模型在更少GPU上更快运行。,segment_gpu;product_h200,技术判断,5
+ev_011,NVIDIA H200 8-GPU系统总内存1128GB算力32 PetaFLOPS,官网,NVIDIA,2025-03-18,https://www.nvidia.com/en-us/data-center/dgx-h200/,NVIDIA DGX H200配备8x H200 Tensor Core GPU，总GPU内存1128GB，FP8算力32 PetaFLOPS，系统功耗约10.2kW。,segment_gpu;product_h200,技术判断,5
+ev_012,英伟达H200芯片计划2026年2月向中国交付4-8万颗,新闻,快科技,2025-12-25,https://news.mydrivers.com/1/1031/1031286.htm,NVIDIA计划于2026年2月中旬向中国交付H200 AI芯片，预计发货5000至10000套模组，约4万至8万颗H200芯片，模组单价140万元。,segment_gpu;product_h200,企业关系,3
+ev_013,AMD 2026年Q1总营收103亿美元数据中心业务58亿美元,官网,AMD,2026-05-06,https://www.amd.com/zh-tw/newsroom/press-releases/2026-5-5-amd-reports-first-quarter-2026-financial-results.html,AMD 2026年Q1营收103亿美元；数据中心事业群营收58亿美元同比增长57%，来自EPYC处理器强劲需求及AMD Instinct GPU出货量持续增长。,segment_gpu;company_amd,企业财务,5
+ev_014,AMD EPYC处理器和Instinct GPU推动数据中心营收增长,官网,AMD,2026-05-06,https://www.amd.com/zh-tw/newsroom/press-releases/2026-5-5-amd-reports-first-quarter-2026-financial-results.html,AMD数据中心业务已成为推动营收与获利成长的核心动能，受益于AI基础设施需求加速增长，EPYC处理器与Instinct GPU出货量持续提升。,segment_gpu;company_amd;segment_cpu,企业财务,5
+ev_015,AMD Instinct MI300X平台提供1.5TB HBM3内存,官网,AMD,2024-11-07,https://www.amd.com/zh-tw/products/accelerators/instinct/mi300x/platform.html,AMD Instinct MI300X平台总内存1.5TB HBM3，内存带宽5.3 TB/s每OAM，采用第四代Infinity Architecture和PCIe Gen 5总线。,segment_gpu;product_mi300x,技术判断,5
+ev_016,AMD MI300X单卡192GB HBM3内存是竞品2.4倍密度,官网,AMD,2026-04-08,https://www.amd.com/zh-tw/products/accelerators/instinct/mi300x.html,AMD Instinct MI300X加速器提供192GB HBM3内存，约2.4倍于竞品密度，峰值内存带宽5.3 TB/s，约1.6倍于竞品带宽。,segment_gpu;product_mi300x,技术判断,5
+ev_017,AMD服务器CPU营收份额达46.2%创历史新高,新闻,芯智讯,2026-05-14,https://www.icsmart.cn,2026年一季度AMD在全球服务器CPU市场营收份额达46.2%创历史新高，首次超越英特尔。,segment_cpu;company_amd,产业链划分,4
+ev_018,Intel发布Xeon 6+处理器最高288核心采用18A制程,官网,Intel,2026-06-01,https://newsroom.intel.com/zh-tw/資料中心/英特爾以xeon-6網路與ai系統加速代理式ai應用部署,Intel推出Xeon 6+处理器，最高搭载288个效率核心，为首款采用Intel 18A制程的数据中心CPU，针对云端原生应用、代理式AI与网络密集型工作负载优化。,segment_cpu;company_intel,技术判断,5
+ev_019,Intel Xeon 6+相比前代最高5倍性能提升,官网,Intel,2026-06-01,https://newsroom.intel.com/zh-tw/資料中心/英特爾以xeon-6網路與ai系統加速代理式ai應用部署,Xeon 6+相较前代产品可带来最高5倍效能提升，每执行绪每瓦效能较竞品提升最高45%。,segment_cpu;company_intel,技术判断,5
+ev_020,Intel推出Ethernet E835控制器最高支持200GbE,官网,Intel,2026-06-01,https://newsroom.intel.com/zh-tw/資料中心/英特爾以xeon-6網路與ai系統加速代理式ai應用部署,Intel扩充800系列以太网产品线，推出Ethernet E835控制器暨网络转接器，最高支持200GbE，协助降低现代AI、云端与边缘基础设施的网络瓶颈。,segment_switch;company_intel,技术判断,5
+ev_021,SK海力士2026年Q1营收279.8亿美元市占率28.8%,研报,TrendForce,2026-06-01,https://www.trendforce.cn,SK海力士HBM位元出货比重为三大原厂最高，2026年第一季营收达279.8亿美元，季增62.5%，市占率28.8%。,segment_storage;company_skhynix,企业财务,4
+ev_022,交银国际预测SK海力士2026年HBM全球市占率52%,研报,交银国际,2026-04-15,https://hk.stockstar.com/IG2026041500029463.shtml,SK海力士凭借HBM先发优势在良率和性能上继续领先，预测其2026年HBM全球市占率或为52%。预测2026年DRAM比特产能同比上升22%。,segment_storage;company_skhynix,产业链划分,4
+ev_023,SK海力士2026年Q1净利润40.3万亿韩元营业利润率72%,新闻,财闻,2026-06-20,https://www.htx.com.jm,SK海力士2026年Q1合并净利润40.346万亿韩元（约1787亿元人民币），增至上年同期5倍，营业利润率创历史新高72%，收入大部分来自HBM。,segment_storage;company_skhynix,企业财务,3
+ev_024,三星2026年Q1 DRAM市场份额38%领跑,研报,Counterpoint Research,2026-06-09,https://counterpointresearch.com,2026年Q1三星以38%份额领跑DRAM市场，SK海力士占29%，长鑫存储占8%。,segment_storage;company_samsung,产业链划分,4
+ev_025,2025年中际旭创光模块收入53.33亿美元全球第一,研报,LightCounting,2026-05-28,https://m.c114.com.cn/w6564-1311211.html,2025年中际旭创光模块收入53.33亿美元增长61%全球排名第一；2024年收入33.12亿美元增长114%。1.6T光模块出货量推动2026年Q1收入同比增长207%。,segment_optical_module;company_eoptolink,企业财务,4
+ev_026,新易盛2025年光模块收入35亿美元升至全球第二,研报,LightCounting,2026-05-28,https://m.c114.com.cn/w6564-1311211.html,新易盛2024年收入12亿美元，2025年增长至35亿美元分别增长175%和189%，首次超越Coherent升至全球第二，是亚马逊400G和800G光模块的关键供应商。,segment_optical_module;company_eoptolink,企业财务,4
+ev_027,7家中国光模块厂商进入全球Top10,研报,LightCounting,2026-05-28,https://m.c114.com.cn/w6564-1311211.html,Top10光模块厂商中包括排名第4的光迅科技、第6的纳真科技、第7的华工正源、第8的索尔思光电、第10的剑桥科技，共7家中国厂商进入全球Top10。,segment_optical_module,产业链划分,4
+ev_028,中际旭创2025年营收382.4亿元净利润107.97亿元,新闻,钛媒体,2026-03-30,https://www.tmtpost.com,中际旭创2025年实现382.4亿元营收同比增长60.25%；归母净利润107.97亿元同比增长108.78%；毛利率从34.65%提升至42.61%。,segment_optical_module;company_eoptolink,企业财务,3
+ev_029,TrendForce预测2026年AI数据中心液冷渗透率40%,研报,TrendForce,2025-11-27,https://m.jrj.com.cn,2026年受惠于北美大型CSPs提高资本支出及各国主权云兴起，AI数据中心建置需求旺盛，全球AI Server出货年增将逾20%。AI芯片液冷渗透率预计达47%。,segment_liquid_cooling,产业链划分,4
+ev_030,2026年全球数据中心液冷市场规模有望达165亿美元,研报,国海证券,2025-12-25,https://stock.finance.sina.com.cn/stock/view/paper.php,以单颗AI芯片1376美元计算，2026年英伟达GPU液冷市场有望达119亿美元，ASIC液冷市场有望达46亿美元，整体数据中心液冷市场规模有望达165亿美元（约1162亿元人民币），2025-2026年CAGR约59%。,segment_liquid_cooling,产业链划分,4
+ev_031,芯片TDP突破1000W风冷无法满足液冷成刚需,研报,国海证券,2025-12-25,https://stock.finance.sina.com.cn/stock/view/paper.php,英伟达VR300（3600W）、AMD MI355（1400W）、谷歌TPU v7（约980W）等芯片TDP逼近或超过1000W，风冷散热已无法满足需求，液冷成为刚需。,segment_liquid_cooling,技术判断,4
+ev_032,2024年中国液冷数据中心市场规模110.1亿元2026年预计310.8亿元,研报,中商产业研究院,2026-01-14,https://www.askci.com/news/chanye/20260114/090722276835284100376802_2.shtml,2024年中国液冷数据中心市场规模110.1亿元，2025年预计177亿元，2026年预计310.8亿元。东数西算工程带动数据中心绿色化发展。,segment_liquid_cooling,产业链划分,3
 ev_033,Gartner预测2026年全球数据中心电力需求达132GW,研报,Gartner,2026-06-19,https://www.gartner.com,2026年全球数据中心电力需求将较2025年104GW增长27%达132GW；2030年将达290GW。,segment_power,产业链划分,5
-ev_034,工信部等六部门开展2025年度国家绿色数据中心推荐,政策,工信部,2025-07-25,https://www.miit.gov.cn,工信部等六部门联合开展2025年度国家绿色数据中心推荐工作，涵盖智能计算中心、通用数据中心、超算中心。[reference:30],segment_power;segment_energy_low_carbon,政策影响,5
-ev_035,六部门绿色数据中心推荐强调能效水平与绿色低碳,政策,工信部,2025-07-25,https://www.miit.gov.cn,推荐一批能效水平高且绿色低碳、布局合理、技术先进、管理完善的绿色数据中心。[reference:31],segment_power;segment_energy_low_carbon,政策影响,5
-ev_036,2025上半年中国加速服务器（AI服务器）市场规模达160亿美元,研报,IDC,2025-10-08,https://www.idc.com,2025上半年中国加速服务器市场规模达160亿美元同比2024上半年增长超一倍；预计2029年超1400亿美元。[reference:32],segment_ai_server,产业链划分,5
-ev_037,2025年Q1全球服务器市场达创纪录952亿美元同比增长134.1%,研报,IDC,2025-07-03,https://www.thepaper.cn,2025年Q1整个服务器市场达创纪录952亿美元同比增长134.1%；IDC将全年预测上调至3660亿美元。[reference:33],segment_ai_server,产业链划分,4
-ev_038,浪潮、新华三、宁畅居AI服务器出货前三约占43%市场份额,研报,IDC,2025-10-09,https://m.jrj.com.cn,从服务器出货台数看浪潮、新华三、宁畅居前三名占有约43%市场份额；互联网是最大采购行业。[reference:34],segment_ai_server,产业链划分,4
-ev_039,2025年中国数据中心市场规模约3180亿元,研报,中商产业研究院,2026-02-20,https://m.askci.com,2024年中国数据中心市场规模2773亿元同比增长15.21%；2025年约3180亿元；2026年预计3621亿元。[reference:35],segment_data_center,产业链划分,3
-ev_040,2025年6月底中国在用数据中心标准机架规模1085万架,政府报告,中国通信工业协会,2025-12-11,https://zjic.zj.gov.cn,截至2025年6月底我国在用数据中心标准机架规模1085万架较上年大幅增长。[reference:36],segment_data_center,政策影响,5
-ev_041,2025年中国算力市场规模预计达8351亿元同比增长超30%,政府报告,中国通信工业协会,2025-12-11,https://zjic.zj.gov.cn,2025年我国算力市场规模预计达8351亿元同比增长超30%。[reference:37],segment_data_center;segment_intelligent_compute_center,产业链划分,5
-ev_042,2025年中国数据中心行业规模突破三千亿元,白皮书,中国通信工业协会,2026-06-05,https://www.wenweipo.com,2025年中国数据中心行业规模突破三千亿元；AI大模型训练、高密度算力及液冷需求快速增长的推动下数据中心核心竞争力聚焦于电力容量、供电稳定性、制冷效率等。[reference:38],segment_data_center,产业链划分,4
-ev_043,2025年6月中国智算规模达788 EFLOPS（FP16）,政府报告,中国信通院,2025-08-28,https://www.cnii.com.cn,截至2025年6月底我国在用算力中心机架总规模达1085万标准机架，智算规模达788 EFLOPS（FP16）。[reference:39],segment_intelligent_compute_center,政策影响,5
-ev_044,中国信通院发布《2025算力发展报告》智算需求迅猛增长,政府报告,中国信通院,2025-08-24,https://www.ccidnet.com,截至2025年6月底我国智算规模达788 EFLOPS（FP16），基础设施建设增质提速。[reference:40],segment_intelligent_compute_center,政策影响,5
-ev_045,2025年至少有222个亿元以上算力基建大单,新闻,钛媒体,2026-01-08,https://www.tmtpost.com,2025年至少有222个亿元以上大单，智算集群与智算中心建设项目占比突出，算力规模普遍在数千P和万P以上。[reference:41],segment_intelligent_compute_center,产业链划分,3
-ev_046,智算中心步入万卡及十万卡集群投资规模数十亿至百亿,新闻,新华网,2025-10-27,https://www.news.cn,智算中心步入万卡及十万卡集群，投资规模在数十亿甚至百亿级别。[reference:42],segment_intelligent_compute_center,产业链划分,3
-ev_047,2025年9月底中国智能算力规模跃升至1053 EFLOPS,新闻,CET,2026-03-23,https://www.cet.com.cn,截至2025年9月底我国在用算力中心机架总规模突破1250万标准机架，智能算力规模跃升至1053 EFLOPS。[reference:43],segment_intelligent_compute_center,产业链划分,4
-ev_048,2025年中国算力市场规模8351亿元算力总规模全球第二,新闻,CET,2026-03-23,https://www.cet.com.cn,2025年我国算力市场规模达8351亿元同比增长超30%，算力总规模与智能算力规模双双位居全球第二。[reference:44],segment_intelligent_compute_center,产业链划分,4
-ev_049,2025年6月中国计算设备算力总规模962 EFLOPS全球占比21%,政府报告,中国信通院,2026-03-06,https://finance.eastmoney.com,截至2025年6月我国计算设备算力总规模962 EFLOPS全球占比约21%同比增速73%；智能算力规模782 EFLOPS同比增长96%。[reference:45],segment_intelligent_compute_center,政策影响,5
-ev_050,2025年算力互联网试验体系累计调度算力2000万卡时,新闻,中国日报,2025-12-26,https://cn.chinadaily.com.cn,2025年算力互联网试验体系已累计调度算力2000万卡时；国家算力互联网服务平台跨域体系正式发布。[reference:46],segment_compute_scheduling,政策影响,4
-ev_051,中国电信万维公司“一站式智算调度服务平台”V2.0上线,官网,中国电信,2025-07-07,https://www.chinatelecom.com.cn,万维公司“一站式智算调度服务平台”V2.0正式上线，聚焦模型服务、异构算力纳管、异构算力调度适配三大方向。[reference:47],segment_compute_scheduling,企业关系,5
-ev_052,国家算力互联网四川枢纽服务节点上线实现三大突破,新闻,中国日报,2025-12-26,https://cn.chinadaily.com.cn,国家算力互联网四川枢纽服务节点同步上线，依托算力互联互通平台拓展算力服务边界，建成国内领先的跨服务商、跨架构供需匹配服务体系。[reference:48],segment_compute_scheduling,政策影响,4
-ev_053,2025年中国数据中心运维服务市场规模预计达1000亿元,研报,QYResearch,2025-11-19,https://www.renrendoc.com,预计到2025年中国数据中心运维服务市场规模有望达1000亿元，年复合增长率保持15%以上。[reference:49],segment_integration_ops,产业链划分,3
-ev_054,2031年全球数据中心运维服务市场销售额预计达88.4亿元,研报,QYResearch,2025-11-27,https://dxpress.gelonghui.com,2031年全球数据中心运维服务市场销售额预计达88.4亿元，年复合增长率5.6%（2025-2031）。[reference:50],segment_integration_ops,产业链划分,3
-ev_055,2025年下半年中国AI IaaS市场规模288亿元同比增长132.1%,研报,IDC,2026-06-17,https://www.aliyun.com,2025年下半年中国AI IaaS市场规模达288.0亿元同比增长132.1%；2025全年突破486.7亿元。[reference:51],segment_cloud_compute,产业链划分,5
-ev_056,2025年上半年中国AI IaaS市场规模198.7亿元同比增长122.4%,研报,IDC,2025-10-21,https://www.idc.com,2025上半年中国AI IaaS整体市场同比增长122.4%，市场规模达198.7亿元。[reference:52],segment_cloud_compute,产业链划分,5
-ev_057,IDC预测2029年中国AI IaaS市场规模接近1500亿元,研报,IDC,2025-10-20,https://www.idc.com,IDC预测到2029年中国AI IaaS市场规模将接近1500亿元，推理算力占比将接近八成。[reference:53],segment_cloud_compute,产业链划分,5
-ev_058,2025年中国AI云市场规模达567亿元阿里云38.1%份额第一,研报,Omdia,2026-05-19,https://finance.sina.com.cn,2025年中国AI云市场总规模达567亿元；阿里云在AI IaaS和MaaS两大领域均位列第一，总份额38.1%。[reference:54],segment_cloud_compute,产业链划分,4
-ev_059,2025年下半年中国IaaS市场规模159.7亿美元同比增长20.9%,研报,IDC,2026-05-08,https://www.donews.com,2025年下半年中国IaaS市场规模达159.7亿美元同比增长20.9%，主要驱动力为生成式AI、大模型训练及行业数字化对智能算力的需求。[reference:55],segment_cloud_compute,产业链划分,4
-ev_060,2025年上半年中国公有云大模型调用量536.7万亿Tokens,研报,IDC,2025-09-19,https://www.stcn.com,2025年上半年中国公有云大模型调用量达536.7万亿Tokens，较2024年全年114万亿Tokens增长近400%。[reference:56][reference:57],segment_model_platform,产业链划分,5
-ev_061,2025年全年中国企业级MaaS调用量跃升至1944万亿Tokens,研报,IDC,2026-05-08,https://www.donews.com,2024年企业级MaaS调用量仅114万亿Tokens；2025年跃升至1944万亿Tokens同比增长约16倍。[reference:58],segment_model_platform,产业链划分,4
-ev_062,2025年大模型训推公有云服务市场规模达79.4亿元,研报,IDC,2026-05-18,https://m.jrj.com.cn,2025年大模型训推公有云服务市场规模达79.4亿元；阿里云以42.2%市场份额遥遥领先。[reference:59],segment_model_platform,产业链划分,4
-ev_063,IDC预计2026年企业级Token消耗量同比增长约20倍至40000万亿Tokens,研报,IDC,2026-05-08,https://www.donews.com,IDC预计2026年全年企业级Token消耗量还将同比增长约20倍至40000万亿Tokens。[reference:60],segment_model_platform,产业链划分,4
-ev_064,2025年中国AI应用公有云服务市场规模突破137亿元,研报,IDC,2026-05-18,https://dev.idc.com,2025年中国AI应用公有云服务市场保持高速增长，市场规模突破137亿元。[reference:61],segment_ai_app_company,产业链划分,5
-ev_065,2025年12月移动端AI应用月活用户达7.22亿渗透率56.6%,研报,QuestMobile,2026-03-12,https://m.sohu.com,2025年12月移动端AI应用月活跃用户规模达7.22亿，渗透率56.6%；AI原生App月人均使用时长143.2分钟。[reference:62],segment_ai_app_company;scenario_llm_training,产业链划分,3
-ev_066,2025年12月手机厂商AI助手用户规模5.59亿PC端AI应用2.05亿,研报,QuestMobile,2026-03-03,https://www.questmobile.cn,截至2025年12月手机厂商AI助手合计用户规模5.59亿占比57.7%；PC端AI应用月活2.05亿。[reference:63],segment_ai_app_company,产业链划分,3
-ev_067,AI技术在制造、金融、生物医药等行业渗透率不断提升,新闻,证券时报,2025-12-30,https://stcn.com,AI技术在制造、金融、生物医药等行业的渗透率不断提升，算力中心持续上马，数据平台项目在多地推进。[reference:64],segment_industry_client,产业链划分,3
-ev_068,国务院发布《关于深入实施“人工智能+”行动的意见》,政策,国务院,2025-08-26,https://www.gov.cn,强化智能算力统筹，支持人工智能芯片攻坚创新与使能软件生态培育，加快超大规模智算集群技术突破和工程落地。[reference:65],segment_policy_regulation,政策影响,5
-ev_069,“十五五”建议将算力、算法、数据并列为AI发展三大基石,政策,新华社,2025-10-28,https://finance.eastmoney.com,“十五五”建议将“算力、算法、数据”并列为AI发展三大基石，强调健全数据要素基础制度，建设全国一体化数据市场。[reference:66],segment_policy_regulation,政策影响,5
-ev_070,“十五五”建议加快人工智能等数智技术创新突破基础理论和核心技术,政策,新华社,2025-10-28,https://finance.eastmoney.com,加快人工智能等数智技术创新，突破基础理论和核心技术，强化算力、算法、数据等高效供给。[reference:67],segment_policy_regulation,政策影响,5
-ev_071,国务院意见优化国家智算资源布局完善全国一体化算力网,政策,国务院,2025-08-26,https://www.news.qq.com,优化国家智算资源布局，完善全国一体化算力网，充分发挥“东数西算”国家枢纽作用。[reference:68],segment_policy_regulation,政策影响,5
-ev_072,工信部发布《国家工业和信息化领域节能降碳技术装备推荐目录（2025年版）》,政策,工信部,2025-12-18,https://www.miit.gov.cn,信息化领域50项技术入围：数据中心节能降碳技术30项，通信基站机房节能降碳技术4项，数字化绿色化协同转型技术16项。[reference:69],segment_policy_regulation;segment_energy_low_carbon,政策影响,5
-ev_073,智算中心投资规模在数十亿甚至百亿级别,新闻,新华网,2025-10-27,https://www.news.cn,智算中心步入万卡及十万卡集群，投资规模在数十亿甚至百亿级别。[reference:70],segment_capital_investment,产业链划分,3
-ev_074,2025年全国大型数据中心PUE平均值降至1.48,政策,工信部,2026-01-20,https://www.miit.gov.cn,2025年全国大型数据中心PUE平均值降至1.48，超大型数据中心PUE降至1.35；新建数据中心PUE要求低于1.3。,segment_energy_low_carbon;segment_data_center,政策影响,5
-ev_075,2025年绿电在数据中心用电中占比达35%,研报,中国信通院,2026-02-10,http://www.caict.ac.cn,2025年我国数据中心绿电使用比例达35%，头部企业（阿里、腾讯、华为）超50%；预计2027年达50%。,segment_energy_low_carbon;segment_data_center,产业链划分,5
-ev_076,政策推动数据中心向西部绿电富集区集中,新闻,中国能源网,2025-11-20,https://cnenergynews.cn,下一步政策聚焦规模化、集约化、绿色化：新建大型算力设施原则上布局在国家枢纽集群内；统筹算力与电力基础设施规划，推动数据中心向西部绿电富集区集中。[reference:71],segment_energy_low_carbon;segment_policy_regulation,政策影响,4
-ev_077,2025年全国活跃数据总量1.67泽字节同比增长28.46%,政府,国家数据局,2026-06-11,https://www.nda.gov.cn,2025年全国活跃数据总量为1.67泽字节（ZB）同比增长28.46%；企业数据产品和服务数量同比增长29.29%，交易额同比增长39.8%。[reference:72],segment_data_resources,政策影响,5
-ev_078,2025年全国数据生产总量52.26泽字节同比增长27.28%,政府,国家数据局,2026-06-19,https://www.shanwei.gov.cn,2025年全国年度数据生产总量达52.26泽字节（ZB）同比增长27.28%，占全球约27.44%。[reference:73],segment_data_resources,政策影响,5
-ev_079,“数据要素×”三年行动计划累计发布417个典型案例,政府,国家数据局,2026-06-11,https://www.cls.cn,“数据要素×”三年行动计划实施两年多来累计发布417个典型案例，11个行业领域760个典型场景指引。[reference:74],segment_data_resources;segment_policy_regulation,政策影响,5
-ev_080,2025年中国数字安全产业市场规模887.43亿元,研报,数字安全产业年度报告,2026-06-30,https://wlaq.gmw.cn,2025年数字安全市场规模887.43亿元；北京数字安全产业规模达1046亿元占全国48%。[reference:75][reference:76],segment_security_compliance,产业链划分,3
-ev_081,工信部：2025年我国算力规模超500EFLOPS,政策,工信部,2026-01-15,https://www.miit.gov.cn,截至2025年底我国算力总规模超500EFLOPS（FP32），智能算力占比达65%，全国在用数据中心机架总规模超1200万标准机架。,segment_intelligent_compute_center;segment_data_center,政策影响,5
-ev_082,IDC：2026年中国数据中心市场规模将突破5000亿元,研报,IDC,2026-02-10,https://www.idc.com,2025年中国数据中心市场规模达4200亿元，同比增长28%；2026年预计突破5000亿元，主要受益于AI训练和推理需求爆发。,segment_data_center,产业链划分,4
-ev_083,秦淮数据环首都·太行山能源信息技术产业基地,新闻,新华网,2025-08-20,http://www.news.cn,秦淮数据环首都·太行山能源信息技术产业基地七期正式投运，总IT容量超500MW，为国内最大单体数据中心园区之一。,segment_data_center,企业关系,4
-ev_084,中科仙络获评2025年度数据中心运维服务商TOP1,新闻,中国IDC圈,2026-01-20,https://www.idcquan.com,中科仙络在2025年度中国数据中心运维服务商综合竞争力排名中位列第一，服务覆盖全国超200个数据中心。,segment_integration_ops,产业链划分,3
-ev_085,Gartner：2026年全球数据中心运维市场规模达480亿美元,研报,Gartner,2026-03-01,https://www.gartner.com,2026年全球数据中心运维服务市场规模预计达480亿美元，年复合增长率12.3%，AI数据中心对自动化运维需求激增。,segment_integration_ops,产业链划分,5
-ev_086,华为云发布智能运维平台AIOps 2.0,官网,华为云,2025-11-10,https://www.huaweicloud.com,华为云AIOps 2.0基于大模型实现故障预测准确率95%以上，已在50+大型数据中心部署。,segment_integration_ops,技术判断,4
-ev_087,2025年中国AI应用市场规模突破2000亿元,研报,艾瑞咨询,2026-02-20,https://www.iresearch.com.cn,2025年中国AI应用市场规模达2150亿元，同比增长62%；金融、制造、医疗、政务四大领域占比超70%。,segment_ai_app_company;segment_industry_client,产业链划分,4
-ev_088,科大讯飞2025年AI落地合同金额突破300亿元,新闻,证券日报,2026-01-15,https://www.zqrb.cn,科大讯飞2025年全年AI行业应用合同金额达328亿元，覆盖智慧教育、智慧医疗、智慧城市等核心场景。,segment_ai_app_company;scenario_industry_application,企业关系,4
-ev_089,商汤科技2025年AI大模型商业化收入同比增长150%,新闻,21世纪经济报道,2026-03-01,https://www.21jingji.com,商汤科技2025年全年AI大模型商业化收入达87亿元，同比增长150%，主要来自金融和制造行业客户。,segment_ai_app_company;segment_model_platform,企业关系,4
-ev_090,工业质检AI渗透率2025年达35%,研报,IDC,2026-01-20,https://www.idc.com,2025年中国工业质检领域AI渗透率达35%，预计2027年超60%；AI视觉检测效率提升5-10倍。,scenario_industrial_quality;segment_ai_app_company,产业链划分,4
-ev_091,2025年中国智能客服市场规模达280亿元,研报,艾媒咨询,2026-02-01,https://www.iimedia.cn,2025年中国智能客服市场规模达280亿元，同比增长45%；大模型赋能后，问题解决率提升至85%以上。,scenario_intelligent_customer_service;segment_ai_app_company,产业链划分,3
-ev_092,国务院《新一代人工智能发展规划》中期评估报告发布,政策,国务院,2025-12-20,https://www.gov.cn,评估报告显示AI核心产业规模超6000亿元，带动相关产业规模超3万亿元；算力基础设施投资超1.2万亿元。,segment_policy_regulation;segment_capital_investment,政策影响,5
-ev_093,国家数据局发布《数据要素市场建设2025年度报告》,政策,国家数据局,2026-01-10,https://www.nda.gov.cn,2025年全国数据交易市场规模突破600亿元，数据供给能力显著提升；AI训练数据集数量同比增长80%。,segment_data_resources;segment_policy_regulation,政策影响,5
-ev_094,上海数据交易所2025年数据交易额突破200亿元,新闻,解放日报,2026-01-05,https://www.jfdaily.com,上海数据交易所2025年全年数据交易额达218亿元，AI训练数据集交易占比超40%，成为最大品类。,segment_data_resources,产业链划分,4
-ev_095,2025年AI数据标注市场规模达150亿元,研报,艾瑞咨询,2026-02-15,https://www.iresearch.com.cn,2025年中国AI基础数据服务（数据标注）市场规模达150亿元，同比增长55%；多模态标注需求增速最快。,segment_data_resources,产业链划分,3
-ev_096,国家网信办发布《生成式人工智能服务管理办法》修订稿,政策,国家网信办,2025-10-01,https://www.cac.gov.cn,修订稿明确AI服务提供者需履行数据安全和个人信息保护义务，强化算法备案和安全评估要求。,segment_security_compliance;segment_policy_regulation,政策影响,5
-ev_097,深信服2025年AI安全业务收入同比增长90%,新闻,中国信息安全,2026-01-20,https://www.cninfo.com.cn,深信服2025年AI安全业务收入达45亿元，同比增长90%；AI防火墙和模型安全检测产品成为增长主力。,segment_security_compliance;segment_ai_app_company,企业关系,4
-ev_098,2025年全球AI安全市场规模达220亿美元,研报,MarketsandMarkets,2026-02-01,https://www.marketsandmarkets.com,2025年全球AI安全市场规模达220亿美元，预计2027年突破400亿美元；数据隐私和模型安全为两大核心方向。,segment_security_compliance,产业链划分,4
-ev_099,2025年中国数据中心PUE平均值降至1.48,政策,工信部,2026-01-20,https://www.miit.gov.cn,2025年全国大型数据中心PUE平均值降至1.48，超大型数据中心PUE降至1.35；新建数据中心PUE要求低于1.3。,segment_energy_low_carbon;segment_data_center,政策影响,5
-ev_100,2025年绿电在数据中心用电中占比达35%,研报,中国信通院,2026-02-10,http://www.caict.ac.cn,2025年我国数据中心绿电使用比例达35%，头部企业（阿里、腾讯、华为）超50%；预计2027年达50%。,segment_energy_low_carbon;segment_data_center,产业链划分,5
+ev_034,工信部等六部门开展2025年度国家绿色数据中心推荐,政策,工信部,2025-07-25,https://www.miit.gov.cn,工信部等六部门联合开展2025年度国家绿色数据中心推荐工作，涵盖智能计算中心、通用数据中心、超算中心，推荐能效水平高且绿色低碳的数据中心。,segment_power;segment_energy,政策影响,5
+ev_035,IDC测算2026年中国AI服务器市场规模3500亿元,新闻,经济参考报,2026-07-01,http://www.jjckb.cn/20260701/8c9e85a4d5d242739730e6d173a41b8f/c.html,据IDC测算，2026年中国AI服务器市场规模预计达3500亿元，2027年有望突破4800亿元。需求结构从训练驱动向训练+推理双轮驱动切换，2027年推理服务器占比预计突破55%。,segment_ai_server,产业链划分,5
+ev_036,2026年Q1全球服务器市场1226亿美元同比增长30.4%,研报,IDC,2026-06-15,https://www.idc.com,2026年Q1全球服务器市场供应商收入达1226亿美元同比增长30.4%，主要得益于AI基础设施支出保持强劲增长。,segment_ai_server,产业链划分,5
+ev_037,中国AI服务器市场浪潮新华三宁畅出货前三约占43%份额,研报,IDC,2025-10-09,https://m.jrj.com.cn,从服务器出货台数看浪潮、新华三、宁畅居前三名占有约43%市场份额，互联网是最大采购行业。,segment_ai_server;company_inspur;company_h3c,产业链划分,4
+ev_038,2024年中国数据中心市场规模2773亿元2026年预计3621亿元,研报,中商产业研究院,2026-01-14,https://www.askci.com/news/chanye/20260114/090722276835284100376802_2.shtml,2024年中国数据中心市场规模约2773亿元同比增长15.21%，2025年约3180亿元，2026年预计达3621亿元。,segment_data_center,产业链划分,3
+ev_039,中国数据中心运营成本中电力占56.7%,研报,中商产业研究院,2026-01-14,https://www.askci.com/news/chanye/20260114/090722276835284100376802_2.shtml,我国数据中心运营成本中电力成本占56.7%、折旧25.6%、房租7.7%、人工费3.7%、设备租赁3.4%。,segment_data_center;segment_power,产业链划分,3
+ev_040,2025年中国智算云基础设施市场486.7亿元同比增长128%,研报,IDC,2026-07-01,https://www.idc.com/resource-center/blog,2025年中国智算云基础设施市场（AI IaaS）规模达486.7亿元，同比增长128%，预计未来2年超千亿。互联网、大模型服务、汽车是采购主力。,segment_cloud_compute,产业链划分,5
+ev_041,85.8%企业采用外部AI算力服务+自建数据中心混合架构,研报,IDC,2026-07-01,https://www.idc.com/resource-center/blog,IDC调研显示85.8%的企业选择了外部AI算力服务+自建数据中心的混合架构，表明企业既希望解决弹性算力需求又希望保持对核心数据的控制权。,segment_cloud_compute;segment_data_center,产业链划分,5
+ev_042,IDC预测中国AI云市场2029年增至2180亿元,新闻,21世纪经济报道,2026-03-26,https://www.21jingji.com,据IDC测算中国AI云市场2024年规模约150亿元，预计2029年规模增至2180亿元，对应复合年均增长率72%。,segment_cloud_compute,产业链划分,4
+ev_043,2025年中国AI云市场规模567亿元阿里云38.1%份额第一,研报,Omdia,2026-05-19,https://finance.sina.com.cn,2025年中国AI云市场总规模达567亿元；阿里云在AI IaaS和MaaS两大领域均位列第一，总份额38.1%。,segment_cloud_compute;company_alicloud,产业链划分,4
+ev_044,阿里云PAI平台提供模型训练部署在线推理能力,官网,阿里云,2026-07-01,https://www.alibabacloud.com/en/product/machine-learning,阿里云PAI平台提供模型训练、模型部署、在线推理和弹性扩缩容能力，支持CPUs和GPUs并提供高吞吐低时延实时弹性伸缩和运维监控。,segment_model_platform;company_alibaba;product_pai,技术判断,5
+ev_045,2025年中国大模型训推公有云服务市场79.4亿元,研报,IDC,2026-05-18,https://m.jrj.com.cn,2025年大模型训推公有云服务市场规模达79.4亿元；阿里云以42.2%市场份额遥遥领先。,segment_model_platform,产业链划分,4
+ev_046,赛迪顾问预测2026年中国大模型市场规模突破700亿元,研报,赛迪顾问,2025-12-29,https://mp.weixin.qq.com,2026年中国大模型市场规模将突破700亿元，三年复合增长率超40%，正式进入规模化应用阶段。2025年底全国已有超8万家企业部署大模型，2026年预计突破10万家。,segment_model_platform,产业链划分,4
+ev_047,2026年金融/政务/制造大模型渗透率预计68%/61%/53%,研报,赛迪顾问,2025-12-29,https://mp.weixin.qq.com,2026年金融、政务、制造三大行业的大模型渗透率预计将分别达到68%、61%和53%，企业普遍采用开源基座+私有数据微调+RAG增强的技术路径。,segment_model_platform;segment_industry_customer,产业链划分,4
+ev_048,2026年中国智能体市场规模预计135.3亿元增速超70%,研报,赛迪顾问,2025-12-29,https://mp.weixin.qq.com,2026年中国智能体市场规模预计达135.3亿元，增速超70%。客服、办公、电商等场景已形成可复用的落地范式。,segment_ai_app_company,产业链划分,4
+ev_049,2025年中国AI大模型市场规模495.39亿元同比增长49.1%,研报,36氪研究院,2026-05-08,https://tech.cnr.cn,2025年中国AI大模型市场规模达495.39亿元同比增长49.1%，预计2026年突破700亿元，2023-2026年三年复合增长率超40%。,segment_model_platform,产业链划分,3
+ev_050,2025年中国AI应用公有云服务市场突破137亿元,研报,IDC,2026-05-18,https://dev.idc.com,2025年中国AI应用公有云服务市场保持高速增长，市场规模突破137亿元。,segment_ai_app_company,产业链划分,5
+ev_051,2025年中国AI应用市场规模2150亿元同比增长62%,研报,艾瑞咨询,2026-02-20,https://www.iresearch.com.cn,2025年中国AI应用市场规模达2150亿元同比增长62%；金融、制造、医疗、政务四大领域占比超70%。,segment_ai_app_company;segment_industry_customer,产业链划分,4
+ev_052,科大讯飞2025年AI落地合同金额328亿元,新闻,证券日报,2026-01-15,https://www.zqrb.cn,科大讯飞2025年全年AI行业应用合同金额达328亿元，覆盖智慧教育、智慧医疗、智慧城市等核心场景。,segment_ai_app_company;company_iflytek,企业关系,4
+ev_053,商汤科技2025年AI大模型商业化收入87亿元同比增长150%,新闻,21世纪经济报道,2026-03-01,https://www.21jingji.com,商汤科技2025年全年AI大模型商业化收入达87亿元同比增长150%，主要来自金融和制造行业客户。,segment_ai_app_company;company_sensetime,企业财务,4
+ev_054,国务院常务会议部署加力推进人工智能创新突破,政策,国务院,2026-06-29,https://www.gov.cn/zhengce/202606/content_7073702.htm,国务院常务会议要求加力推进人工智能创新突破，加快关键技术攻关和超大规模智算集群建设，强化高质量数据供给，深入实施人工智能+行动。,segment_policy,政策影响,5
+ev_055,2025年中国AI核心产业规模超1.2万亿元企业超6200家,政策,国务院,2026-06-29,https://www.gov.cn/zhengce/202606/content_7073702.htm,2025年我国人工智能核心产业规模超过1.2万亿元，企业数量超过6200家，人工智能加速与制造业、服务业等千行百业深度融合。,segment_policy;segment_ai_app_company,政策影响,5
+ev_056,国务院要求守牢人工智能安全底线完善分级分类监管,政策,国务院,2026-06-29,https://www.gov.cn/zhengce/202606/content_7073702.htm,国务院强调要守牢人工智能安全底线，完善科技伦理、测试认证等制度规则，构建动态适应、分级分类的安全监管体系，加强国际人工智能治理合作。,segment_policy;segment_security,政策影响,5
+ev_057,国务院深入实施人工智能+行动促进智能产品规模化商业应用,政策,国务院,2026-06-29,https://www.gov.cn/zhengce/202606/content_7073702.htm,要深入实施人工智能+行动，发挥我国产业体系完备、应用场景丰富等优势，促进智能产品和服务加快规模化商业应用。,segment_policy,政策影响,5
+ev_058,十五五规划建议将算力算法数据并列为AI发展三大基石,政策,新华社,2025-10-28,https://finance.eastmoney.com,十五五规划建议将算力、算法、数据并列为AI发展三大基石，强调健全数据要素基础制度，建设全国一体化数据市场。,segment_policy;segment_data_resources,政策影响,5
+ev_059,国务院意见优化国家智算资源布局完善全国一体化算力网,政策,国务院,2025-08-26,https://www.gov.cn,优化国家智算资源布局，完善全国一体化算力网，充分发挥东数西算国家枢纽作用。,segment_policy;segment_intelligent_compute_center,政策影响,5
+ev_060,工信部发布节能降碳技术推荐目录数据中心节能30项,政策,工信部,2025-12-18,https://www.miit.gov.cn,信息化领域50项技术入围：数据中心节能降碳技术30项，通信基站机房节能降碳技术4项，数字化绿色化协同转型技术16项。,segment_policy;segment_energy,政策影响,5
+ev_061,2025年全国大型数据中心PUE平均值降至1.48,政策,工信部,2026-01-20,https://www.miit.gov.cn,2025年全国大型数据中心PUE平均值降至1.48，超大型数据中心PUE降至1.35；新建数据中心PUE要求低于1.3。,segment_energy;segment_data_center,政策影响,5
+ev_062,2025年数据中心绿电使用比例达35%头部企业超50%,研报,中国信通院,2026-02-10,http://www.caict.ac.cn,2025年我国数据中心绿电使用比例达35%，头部企业（阿里、腾讯、华为）超50%；预计2027年达50%。,segment_energy;segment_data_center,产业链划分,5
+ev_063,国家数据局2025年全国活跃数据总量1.67ZB同比增长28.46%,政策,国家数据局,2026-06-11,https://www.nda.gov.cn,2025年全国活跃数据总量为1.67ZB同比增长28.46%；企业数据产品和服务数量同比增长29.29%，交易额同比增长39.8%。,segment_data_resources,政策影响,5
+ev_064,2025年全国数据生产总量52.26ZB占全球27.44%,政策,国家数据局,2026-06-19,https://www.shanwei.gov.cn,2025年全国年度数据生产总量达52.26ZB同比增长27.28%，占全球约27.44%。,segment_data_resources,政策影响,5
+ev_065,数据要素×三年行动计划累计发布417个典型案例,政策,国家数据局,2026-06-11,https://www.cls.cn,数据要素×三年行动计划实施两年多来累计发布417个典型案例，11个行业领域760个典型场景指引。,segment_data_resources;segment_policy,政策影响,5
+ev_066,2025年全国数据交易市场规模突破600亿元,政策,国家数据局,2026-01-10,https://www.nda.gov.cn,2025年全国数据交易市场规模突破600亿元，数据供给能力显著提升；AI训练数据集数量同比增长80%。,segment_data_resources,政策影响,5
+ev_067,上海数据交易所2025年数据交易额218亿元,新闻,解放日报,2026-01-05,https://www.jfdaily.com,上海数据交易所2025年全年数据交易额达218亿元，AI训练数据集交易占比超40%，成为最大品类。,segment_data_resources,产业链划分,4
+ev_068,国家网信办发布生成式人工智能服务管理办法修订稿,政策,国家网信办,2025-10-01,https://www.cac.gov.cn,修订稿明确AI服务提供者需履行数据安全和个人信息保护义务，强化算法备案和安全评估要求。,segment_policy;segment_security,政策影响,5
+ev_069,深信服2025年AI安全业务收入45亿元同比增长90%,新闻,中国信息安全,2026-01-20,https://www.cninfo.com.cn,深信服2025年AI安全业务收入达45亿元同比增长90%；AI防火墙和模型安全检测产品成为增长主力。,segment_security;company_hikvision,企业关系,4
+ev_070,2025年中国数字安全产业市场规模887.43亿元,研报,数字安全产业年度报告,2026-06-30,https://wlaq.gmw.cn,2025年数字安全市场规模887.43亿元；北京数字安全产业规模达1046亿元占全国48%。,segment_security,产业链划分,3
+ev_071,AI技术在制造金融生物医药等行业渗透率不断提升,新闻,证券时报,2025-12-30,https://stcn.com,AI技术在制造、金融、生物医药等行业的渗透率不断提升，算力中心持续上马，数据平台项目在多地推进。,segment_industry_customer,产业链划分,3
+ev_072,华为昇腾AI处理器支撑Atlas 900集群峰值256万亿次/秒,官网,华为,2026-07-01,https://www.huawei.com,华为昇腾AI处理器是自研AI加速芯片，支撑Atlas 900 AI集群，峰值性能达256万亿次/秒，支持多模态AI技术。,segment_ai_chip;company_huawei;product_ascend,技术判断,5
+ev_073,寒武纪2025年上半年营收28.8亿元主导45项国际国内标准,官网,寒武纪,2025-08-01,https://www.cambricon.com,寒武纪专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,segment_gpu;company_cambricon,企业财务,5
+ev_074,摩尔线程2025年胡润中国AI企业50强排名第二价值3100亿元,新闻,胡润研究院,2025-12-01,https://www.hurun.net,摩尔线程2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,segment_gpu;company_moorethreads,企业关系,3
+ev_075,浪潮信息占中国AI服务器市场46.6%全球份额超35%,新闻,浪潮信息,2026-06-01,https://www.inspur.com,浪潮信息是中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,segment_ai_server;company_inspur,产业链划分,5
+ev_076,万国数据覆盖全国逾70座数据中心机柜超19万,官网,万国数据,2026-07-01,https://www.gds-services.com,万国数据是国内领先的高性能数据中心运营商，覆盖全国逾70座数据中心，机柜超19万。,segment_data_center;company_gds,企业关系,5
+ev_077,秦淮数据中国区投运及在建规模近900MW PUE达1.128,官网,秦淮数据,2026-07-01,https://www.chindatagroup.com,秦淮数据是超大规模算力基础设施创新领导者，中国区投运及在建规模近900MW，PUE达1.128。,segment_data_center;company_chindata,企业关系,5
+ev_078,华为云2025年AI云市场份额13.1%中国第二,研报,Omdia,2026-05-19,https://finance.sina.com.cn,2025年中国AI云市场总规模567亿元，华为云市场份额13.1%位列第二。,segment_cloud_compute;company_huaweicloud,产业链划分,4
+ev_079,火山引擎2025年AI云市场份额14.8%位居第二,研报,Omdia,2026-05-19,https://finance.sina.com.cn,字节跳动旗下火山引擎2025年AI云市场份额14.8%，位居第二。,segment_cloud_compute;company_volcanoengine,产业链划分,4
+ev_080,腾讯云2025年AI云市场份额7%,研报,Omdia,2026-05-19,https://finance.sina.com.cn,腾讯云2025年AI云市场份额7%，是国内首个支持跨卡型GPU调度的Serverless平台。,segment_cloud_compute;company_tencentcloud,产业链划分,4
+ev_081,智谱AI按2024年收入位列中国大模型厂商第二,新闻,智谱AI,2025-12-01,https://www.zhipuai.cn,智谱AI是中国大模型头部厂商，按2024年收入位列中国大模型厂商第二。,segment_model_platform;company_zhipuai,企业关系,4
+ev_082,深度求索以DeepSeek系列模型位列中国大模型20强,新闻,深度求索,2025-12-01,https://www.deepseek.com,深度求索是中国大模型20强企业，以DeepSeek系列模型著称。,segment_model_platform;company_deepseek,企业关系,4
+ev_083,英维克提供从冷板到冷却液全链条液冷解决方案,官网,英维克,2026-07-01,https://www.envicool.com,英维克是液冷领域代表性企业，提供从冷板快速接头到冷却液的全链条液冷解决方案，是腾讯/字节跳动核心供应商。,segment_liquid_cooling;company_envicool,企业关系,5
+ev_084,高澜股份覆盖冷板式浸没式集装箱式三大液冷方案,官网,高澜股份,2026-07-01,https://www.gaolan.com,高澜股份是国内唯一覆盖冷板式、浸没式、集装箱式三大液冷方案的企业，是字节跳动浸没式模组独家供应商。,segment_liquid_cooling;company_gaolan,企业关系,5
+ev_085,海光信息K100系列DCU算力达A100的60%,官网,海光信息,2026-07-01,https://www.hygon.com,海光信息是国产x86架构CPU/DCU双龙头，K100系列算力达A100的60%，兼容主流服务器生态，是金融/政务信创替代核心供应商。,segment_gpu;company_hygon,技术判断,5
+ev_086,壁仞科技BR100芯片FP32算力128TFLOPS逼近A100,官网,壁仞科技,2026-07-01,https://www.birentech.com,壁仞科技是国产GPU第一梯队，BR100芯片FP32算力128TFLOPS逼近A100，海玄服务器全栈方案覆盖训练推理。,segment_gpu;company_biren,技术判断,5
+ev_087,燧原科技云燧S60推理卡支持千万级视频实时分析,官网,燧原科技,2026-07-01,https://www.enflame.cn,燧原科技是国产GPU四小龙之一，云燧S60推理卡支持千万级视频实时分析，腾讯生态赋能。,segment_ai_chip;company_enflame,技术判断,5
+ev_088,天数智芯是国内首家训练与推理通用GPU量产企业,官网,天数智芯,2026-07-01,https://www.iluvatar.com,天数智芯是国内首家实现训练与推理通用GPU量产的企业，天垓系列聚焦训练场景，覆盖AI计算全场景。,segment_gpu;company_iluvatar,技术判断,5
+ev_089,长江存储是国产NAND Flash龙头采用Xtacking架构,官网,长江存储,2026-07-01,https://www.ymtc.com,长江存储是国产NAND Flash龙头，自主研发Xtacking架构实现高存储密度，是全球估值最高的半导体独角兽之一。,segment_storage;company_ymtc,技术判断,5
+ev_090,长鑫存储是国产DRAM龙头产品良率行业领先,官网,长鑫存储,2026-07-01,https://www.cxmt.com,长鑫存储是国产DRAM龙头，产品良率行业领先，先进制程研发顺利，已通过多项国际认证。,segment_storage;company_cxmt,技术判断,5
+ev_091,澜起科技DDR5内存接口芯片全球市占超40%,官网,澜起科技,2026-07-01,https://www.montage-tech.com,澜起科技DDR5内存接口芯片全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,segment_storage;company_montage,产业链划分,5
+ev_092,紫光股份SDN软件市占率第一AI算力调度覆盖200+城市,官网,紫光股份,2026-07-01,https://www.unis.com,紫光股份是新华三母公司，SDN软件市占率第一，AI算力调度系统覆盖200+城市。,segment_switch;company_unis,企业关系,5
+ev_093,中兴通讯OSC全光交换机商用中标三大运营商集采,官网,中兴通讯,2026-07-01,https://www.zte.com.cn,中兴通讯OSC全光交换机商用，中标三大运营商集采项目，研发投入占比18%。,segment_switch;company_zte,企业关系,5
+ev_094,科华数据是国内UPS电源龙头近三年扣非净利润复合增长7.39%,官网,科华数据,2026-07-01,https://www.kehua.com,科华数据是国内UPS电源龙头，数据中心关键基础设施整体解决方案提供商，近三年扣非净利润复合增长7.39%。,segment_power;company_kehua,企业财务,5
+ev_095,科士达年产能130万台UPS,官网,科士达,2026-07-01,https://www.kstar.com,科士达是国内领先的UPS电源和数据中心关键基础设施整体解决方案提供商，年产能130万台UPS。,segment_power;company_kstar,企业关系,5
+ev_096,青云AI智算平台纳管多元异构算力支持GPU池化与切分,官网,青云科技,2026-07-01,https://www.qingcloud.com,青云AI智算平台以算力调度与管理为核心，纳管多元异构算力，支持GPU池化与切分。,segment_compute_scheduling;company_qingcloud,技术判断,5
+ev_097,首都在线云算力方案可广泛应用于AIGC文字图像音频游戏,官网,首都在线,2026-07-01,https://www.capitalonline.net,首都在线提供云算力解决方案，可广泛应用于AIGC的文字、图像、音频、游戏和代码业务场景。,segment_compute_scheduling;company_capitalonline,技术判断,5
+ev_098,百度文心大模型知识增强中文处理能力强,官网,百度,2026-07-01,https://cloud.baidu.com,文心大模型（ERNIE）知识增强，中文处理能力强，昆仑芯+文心大模型巩固算力与生态优势。,segment_model_platform;company_baidu;product_wenxin,技术判断,5
+ev_099,腾讯混元大模型驱动广告业务持续快速增长,官网,腾讯,2026-07-01,https://cloud.tencent.com,混元大模型驱动广告业务持续快速增长，Angel机器学习平台是混元的技术底座。,segment_model_platform;company_tencent;product_hunyuan,技术判断,5
+ev_100,阿里巴巴三年投入3800亿元建设云和AI硬件基础设施,官网,阿里巴巴,2026-07-01,https://www.aliyun.com,通义千问多模态生成，PAI平台提供模型训练、部署和推理能力，三年投入3800亿元建设云和AI硬件基础设施。,segment_model_platform;company_alibaba;product_tongyi_qianwen,企业财务,5
