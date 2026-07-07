@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.services.graph_loader import get_node_detail, load_graph
+from backend.services.agent_service import rule_agent_answer
 from backend.services.qa_service import answer_question
 from backend.services.search_service import search_graph
 
@@ -59,3 +60,10 @@ def ask(request: AskRequest) -> Dict[str, Any]:
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
     return answer_question(load_graph(), request.question)
+
+
+@app.post("/api/agent")
+def agent(request: AskRequest) -> Dict[str, Any]:
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+    return rule_agent_answer(load_graph(), request.question)
