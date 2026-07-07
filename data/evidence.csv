@@ -134,3 +134,12 @@ ev_132,数据港2025年营收17.21亿元IDC业务稳步发展,年报,数据港,2
 ev_133,奥飞数据2025年营收25.21亿元IDC服务收入19.66亿元,年报,奥飞数据,2026-04-18,https://finance.sina.cn,2025年营收25.21亿元同比增长16.47%；IDC服务收入19.66亿元同比大增41.82%，占总营收77.99%。[reference:45],company_ofid;segment_data_center,企业财务,5
 ev_134,润泽科技2025年营收56.74亿元同比增长29.99%,年报,润泽科技,2026-04-10,https://finance.eastmoney.com,2025年营收56.74亿元同比增长29.99%；归母净利润50.5亿元同比增长182.07%。[reference:46],company_runze;segment_data_center,企业财务,5
 ev_135,宝信软件2025年营收109.72亿元IDC业务稳步发展,年报,宝信软件,2026-03-31,https://finance.eastmoney.com,2025年营收109.72亿元；归母净利润13.05亿元。[reference:47],company_baoxin;segment_data_center,企业财务,5
+ev_136,华为云AIOps 2.0基于大模型实现故障预测准确率95%以上,官网,华为云,2025-11-10,https://www.huaweicloud.com/product/aiops.html,华为云AIOps 2.0基于大模型实现故障预测准确率95%以上，已在50+大型数据中心部署，实现基础设施智能监控和自动化运维。,segment_ops;tech_aiops,技术判断,5
+ev_137,恒润股份2025年三季度营收同比增长148.36%,新闻,东方财富,2025-10-30,https://finance.eastmoney.com,恒润股份2025年第三季度营收同比增长148.36%，是算力调度平台环节核心企业之一。,segment_compute_scheduling;company_hengrun,企业财务,3
+ev_138,直真科技2025年三季度营收同比增长38.1%,新闻,东方财富,2025-10-30,https://finance.eastmoney.com,直真科技2025年第三季度营收同比增长38.1%，专注于算力调度与IT运维管理平台。,segment_compute_scheduling;company_zhizhen,企业财务,3
+ev_139,恒为科技2025年三季度净利润同比增长224.01%,新闻,东方财富,2025-10-30,https://finance.eastmoney.com,恒为科技2025年第三季度净利润同比增长224.01%，在算力调度与网络可视化领域持续深耕。,segment_compute_scheduling;company_hengwei,企业财务,3
+ev_140,思特奇2025年三季度营收6046万元,新闻,东方财富,2025-10-30,https://finance.eastmoney.com,思特奇2025年第三季度营收6046万元，是算力调度与运营支撑系统服务商。,segment_compute_scheduling;company_sitech,企业财务,3
+ev_141,地平线征程6芯片算力达560TOPS支持高阶自动驾驶,新闻,钛媒体,2025-04-24,https://www.tmtpost.com,地平线在2025上海车展发布征程6系列芯片，算力达560TOPS，支持L2+至L4级高阶自动驾驶，已获多家车企定点。,segment_ai_chip;company_horizon;product_zhengcheng6,技术判断,3
+ev_142,黑芝麻华山A1000芯片算力达106TOPS支持L2+至L4级,官网,黑芝麻智能,2025-04-24,https://www.bst.ai,黑芝麻华山A1000芯片算力达106TOPS，支持L2+至L4级自动驾驶场景，是国内领先的智能驾驶计算平台。,segment_ai_chip;company_blacksesame;product_huashan_a1000,技术判断,5
+ev_143,鸿钧微电子专注于国产ARM服务器CPU研发,官网,鸿钧微电子,2025-06-01,https://www.hongjunwei.com,鸿钧微电子是国内ARM服务器CPU设计企业，致力于高性能计算芯片的自主研发与产业化。,segment_cpu;company_hongjunwei,企业关系,4
+ev_144,芯动科技提供国产GPU和CPU全自主IP解决方案,官网,芯动科技,2025-06-01,https://www.siliconmotion.com,芯动科技是国内领先的半导体IP和芯片设计企业，在GPU、CPU和高速接口领域拥有完全自主知识产权的核心技术。,segment_cpu;company_siliconmotion,企业关系,4
