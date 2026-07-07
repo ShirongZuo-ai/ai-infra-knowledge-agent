@@ -2,7 +2,7 @@
 
 本文档面向前端同学，说明第一周后端最小 Demo 的接口使用方式。
 
-当前后端主要服务 AI 基建产业链知识图谱网页 Demo，包括图谱展示、节点详情、关键词搜索和规则版问答。第一周版本暂时不接入真实大模型，也不使用 LangChain、Neo4j 或向量数据库。
+当前后端主要服务 AI 基建产业链知识图谱网页 Demo，包括图谱展示、节点详情、关键词搜索、第一周规则版问答和第二周 Agent 问答接口。当前版本暂时不接入真实大模型，也不使用 LangChain、Neo4j 或向量数据库。
 
 ## 1. 后端启动方式
 
@@ -34,7 +34,8 @@ http://127.0.0.1:8000/docs
 | `GET /api/graph` | 返回完整知识图谱数据 | 前端绘制产业链图谱、分层展示节点和关系 |
 | `GET /api/node/{node_id}` | 返回单个节点详情、上下游节点、相关关系和证据 | 用户点击图谱节点后展示详情面板 |
 | `GET /api/search?q=关键词` | 按关键词搜索节点、关系和证据 | 搜索框、筛选入口、快速定位节点 |
-| `POST /api/ask` | 第一周规则版问答接口，基于关键词匹配图谱数据 | 页面中的简单问答框或 Agent Demo 占位展示 |
+| `POST /api/ask` | 第一周规则版问答接口，基于关键词匹配图谱数据 | 页面中的简单问答框或兜底问答 |
+| `POST /api/agent` | 第二周 Agent 问答接口，按统一 Agent 输出格式返回 | 第二周 Agent 联调、结构化问答、后续接真实大模型 |
 
 ## 3. GET /api/health
 
@@ -257,9 +258,9 @@ curl "http://127.0.0.1:8000/api/search?q=GPU"
 
 ### 用途
 
-这是第一周规则版 Agent 问答接口，不调用真实大模型。它会从用户问题中提取关键词，再基于 nodes、edges、evidence 做简单匹配，最后返回一段结构化产业链分析回答。
+这是第一周规则版问答接口，不调用真实大模型。它会从用户问题中提取关键词，再基于 nodes、edges、evidence 和 assessments 做简单匹配，最后返回一段结构化产业链分析回答。
 
-当前 `/api/ask` 适合作为第一周网页 Demo 的交互占位。第二周可以在这个接口基础上升级为真实产业链分析 Agent。
+当前 `/api/ask` 继续作为规则版兜底接口保留，不会被 `/api/agent` 替换。
 
 ### 请求方式
 
@@ -310,9 +311,99 @@ curl -X POST http://127.0.0.1:8000/api/ask \
 - 当前版本不调用真实 LLM。
 - 当前回答来自关键词匹配和结构化图谱数据。
 - 当前不支持复杂推理、多轮对话或实时外部数据。
-- 第二周可以升级为真正的产业链分析 Agent。
+- 第二周真实 Agent 问答请优先对接 `/api/agent`。
 
-## 8. 前端对接注意事项
+## 8. POST /api/agent
+
+### 用途
+
+这是第二周 Agent 问答接口。它不替换 `/api/ask`，而是在第一周规则问答基础上，按 `docs/Agent输出格式.md` 约定返回统一 JSON。
+
+当前版本仍是规则/模拟版 Agent，暂时不调用真实 LLM。后续可以通过 `backend/services/llm_client.py` 接入真实大模型，并使用环境变量配置：
+
+- `LLM_PROVIDER`
+- `LLM_API_KEY`
+- `LLM_MODEL`
+
+代码中不会写入 API key。
+
+### 请求方式
+
+```text
+POST /api/agent
+```
+
+### 请求示例
+
+```json
+{
+  "question": "哪些环节属于高利润池？"
+}
+```
+
+### curl 示例
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/agent \
+  -H "Content-Type: application/json" \
+  -d '{"question":"哪些环节属于高利润池？"}'
+```
+
+### 问题类型识别
+
+当前规则版 Agent 会做最小问题类型识别：
+
+| 问题类型 | 触发示例 |
+|---|---|
+| 产业定位 | 位置、定位、属于、处于、哪个环节 |
+| 上下游关系 | 上游、下游、上下游、关系、依赖、供应 |
+| 证据查询 | 证据、依据、来源、支撑 |
+| 利润池分析 | 利润池、高利润、赚钱、毛利、价值 |
+| 控制点分析 | 控制点、卡点、壁垒、进入壁垒、关键资源 |
+| 风险判断 | 风险、不确定性、约束 |
+
+### 返回字段
+
+```json
+{
+  "question": "哪些环节属于高利润池？",
+  "answer_type": "profit_pool_analysis",
+  "answer": "结构化回答文本",
+  "industry_boundary": {},
+  "entities": [],
+  "relations": [],
+  "evidence": [],
+  "assessments": [],
+  "profit_pool": [],
+  "control_points": [],
+  "risks": [],
+  "limitations": "当前 /api/agent 是规则/模拟版 Agent，未接入真实大模型。"
+}
+```
+
+| 字段 | 含义 |
+|---|---|
+| `question` | 用户原始问题 |
+| `answer_type` | 问题类型，例如 `profit_pool_analysis`、`control_point_analysis`、`entity_positioning` |
+| `answer` | 面向前端展示的主回答文本 |
+| `industry_boundary` | 产业边界和层级定位，兼容当前 `layer` / `segment` / `entity_type` |
+| `entities` | 回答涉及的节点 |
+| `relations` | 回答涉及的关系 |
+| `evidence` | 支撑回答的证据 |
+| `assessments` | 回答涉及的分析判断 |
+| `profit_pool` | 利润池、价值作用、市场空间相关判断 |
+| `control_points` | 控制点强度、进入壁垒、关键资源相关判断 |
+| `risks` | 风险水平相关判断 |
+| `limitations` | 当前限制说明 |
+
+### 当前限制
+
+- 当前 `/api/agent` 仍是规则/模拟版 Agent。
+- 当前不调用真实 LLM，不做多轮对话。
+- 当前输出必须保持统一 JSON 格式，不允许返回不受控的纯文本。
+- 后续接入真实大模型时，也应先检索 graph.json，再按统一格式组织输出。
+
+## 9. 前端对接注意事项
 
 1. 前端不要直接读取 `backend/data/graph.json`。
 2. 前端统一通过 API 获取数据。
@@ -323,7 +414,7 @@ curl -X POST http://127.0.0.1:8000/api/ask \
 7. 前端不要随意修改 `backend/` 文件。
 8. 如果需要新增字段或接口，先和后端沟通，避免前后端字段不一致。
 
-## 9. 常见测试命令
+## 10. 常见测试命令
 
 ```bash
 curl http://127.0.0.1:8000/api/health
@@ -347,10 +438,17 @@ curl -X POST http://127.0.0.1:8000/api/ask \
   -d '{"question":"NVIDIA 在 AI 基建产业链中是什么位置？"}'
 ```
 
-## 10. 当前版本说明
+```bash
+curl -X POST http://127.0.0.1:8000/api/agent \
+  -H "Content-Type: application/json" \
+  -d '{"question":"哪些环节属于高利润池？"}'
+```
+
+## 11. 当前版本说明
 
 - 当前版本用于第一周 Demo。
 - 当前没有接入真实 LLM。
 - 当前没有使用 LangChain、Neo4j、向量数据库。
-- 当前主要用于图谱展示、节点详情、搜索和规则版问答。
-- 第二周可以在此基础上升级为真正的产业链分析 Agent。
+- 当前主要用于图谱展示、节点详情、搜索、规则版问答和第二周 Agent 接口联调。
+- `/api/ask` 是第一周规则版兜底问答。
+- `/api/agent` 是第二周 Agent 问答接口，当前先用规则/模拟版实现，后续再接真实大模型。
