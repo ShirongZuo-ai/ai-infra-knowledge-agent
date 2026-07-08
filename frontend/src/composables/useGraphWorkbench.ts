@@ -1,8 +1,8 @@
 import { computed, ref } from 'vue';
 
-import { askQuestion, getGraph, getHealth, getNodeDetail, searchGraph } from '@/api/graph';
+import { askAgent, getGraph, getHealth, getNodeDetail, searchGraph } from '@/api/graph';
 import type {
-  AskPayload,
+  AgentHistoryEntry,
   GraphNode,
   GraphPayload,
   HealthPayload,
@@ -28,7 +28,7 @@ export function useGraphWorkbench() {
   const nodeDetail = ref<NodeDetailPayload | null>(null);
   const searchQuery = ref('');
   const searchResult = ref<SearchPayload | null>(null);
-  const askResult = ref<AskPayload | null>(null);
+  const agentHistory = ref<AgentHistoryEntry[]>([]);
 
   const layerGroups = computed(() => groupByLayer(graph.value));
 
@@ -100,7 +100,8 @@ export function useGraphWorkbench() {
 
     asking.value = true;
     try {
-      askResult.value = await askQuestion(value);
+      const result = await askAgent(value);
+      agentHistory.value.push({ question: value, result });
     } finally {
       asking.value = false;
     }
@@ -122,7 +123,7 @@ export function useGraphWorkbench() {
     nodeDetail,
     searchQuery,
     searchResult,
-    askResult,
+    agentHistory,
     layerGroups,
     metrics,
     initialize,

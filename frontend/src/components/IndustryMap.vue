@@ -30,19 +30,40 @@
                 <el-tag size="small" effect="plain">{{ segment.edgeCount }} 关系</el-tag>
               </header>
 
-              <div class="segment-card__nodes" :class="{ 'is-compact': displayMode === '紧凑' }">
-                <button
-                  v-for="node in visibleNodes(segment.nodes)"
-                  :key="node.id"
-                  :ref="(element) => setNodeRef(node.id, element)"
-                  class="entity-chip"
-                  :class="{ 'is-active': node.id === selectedNodeId }"
-                  type="button"
-                  @click="$emit('selectNode', node.id)"
+              <div class="segment-card__groups">
+                <section
+                  v-for="typeGroup in segment.typeGroups"
+                  :key="`${segment.name}-${typeGroup.type}`"
+                  class="entity-type-group"
                 >
-                  <span>{{ node.name }}</span>
-                  <small>{{ formatNodeType(node.type) }}</small>
-                </button>
+                  <header class="entity-type-group__header">
+                    <span>{{ typeGroup.label }}</span>
+                    <small>{{ typeGroup.nodes.length }}</small>
+                  </header>
+
+                  <div
+                    class="entity-type-group__chips"
+                    :class="{ 'is-compact': displayMode === '紧凑' }"
+                  >
+                    <button
+                      v-for="node in visibleNodes(typeGroup.nodes)"
+                      :key="node.id"
+                      :ref="(element) => setNodeRef(node.id, element)"
+                      class="entity-chip"
+                      :class="{ 'is-active': node.id === selectedNodeId, 'is-unlinked': node.relationSummary.length === 0 }"
+                      type="button"
+                      @click="$emit('selectNode', node.id)"
+                    >
+                      <div class="entity-chip__name">{{ node.name }}</div>
+                      <div v-if="node.relationSummary.length" class="entity-chip__relations">
+                        {{ formatRelationSummary(node.relationSummary) }}
+                      </div>
+                      <div v-else class="entity-chip__relations entity-chip__relations--empty">
+                        暂无关联
+                      </div>
+                    </button>
+                  </div>
+                </section>
               </div>
             </article>
           </div>
@@ -55,8 +76,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue';
 
-import type { GraphNode, LayerGroup } from '@/types/graph';
-import { formatNodeType } from '@/utils/format';
+import type { LayerGroup, MapEntity, RelationSummaryItem } from '@/types/graph';
 
 const props = defineProps<{
   layerGroups: LayerGroup[];
@@ -70,6 +90,13 @@ defineEmits<{
 const displayMode = ref('标准');
 const displayOptions = ['标准', '紧凑'];
 const nodeRefs = new Map<string, HTMLElement>();
+
+function formatRelationSummary(items: RelationSummaryItem[]) {
+  const shown = items.slice(0, 3).map((item) => `${item.label} ${item.counterpartName}`);
+  return items.length > shown.length
+    ? `${shown.join(' · ')} 等 ${items.length} 项`
+    : shown.join(' · ');
+}
 
 watch(
   () => props.selectedNodeId,
@@ -87,7 +114,7 @@ watch(displayMode, () => {
   }
 });
 
-function visibleNodes(nodes: GraphNode[]) {
+function visibleNodes(nodes: MapEntity[]) {
   const limit = displayMode.value === '紧凑' ? 6 : 12;
   const visible = nodes.slice(0, limit);
 

@@ -90,6 +90,60 @@ export interface AskPayload {
   evidence: EvidenceItem[];
 }
 
+export interface AssessmentItem {
+  id: string;
+  target_entity_id: string;
+  type: string;
+  value_level: string;
+  score?: number | string;
+  summary: string;
+  basis: string;
+  evidence_ids: string[];
+  [key: string]: unknown;
+}
+
+export interface IndustryBoundary {
+  industry: string;
+  layer: string | string[];
+  segment: string | string[];
+  entity_type: string | string[];
+  industry_chain: string;
+  industry_segment: string[];
+  technology: string[];
+  product_service: string[];
+  company: string[];
+}
+
+export type AgentAnswerType =
+  | 'entity_positioning'
+  | 'relation_query'
+  | 'evidence_query'
+  | 'industry_structure'
+  | 'profit_pool_analysis'
+  | 'control_point_analysis'
+  | 'risk_analysis'
+  | string;
+
+export interface AgentPayload {
+  question: string;
+  answer_type: AgentAnswerType;
+  answer: string;
+  industry_boundary: IndustryBoundary;
+  entities: GraphNode[];
+  relations: GraphEdge[];
+  evidence: EvidenceItem[];
+  assessments: AssessmentItem[];
+  profit_pool: AssessmentItem[];
+  control_points: AssessmentItem[];
+  risks: AssessmentItem[];
+  limitations: string;
+}
+
+export interface AgentHistoryEntry {
+  question: string;
+  result: AgentPayload;
+}
+
 export interface LayerGroup {
   layer: string;
   segments: SegmentGroup[];
@@ -101,4 +155,22 @@ export interface SegmentGroup {
   name: string;
   nodes: GraphNode[];
   edgeCount: number;
+  typeGroups: EntityTypeGroup[];
+}
+
+export interface RelationSummaryItem {
+  edgeId: string;
+  label: string;
+  counterpartId: string;
+  counterpartName: string;
+}
+
+export interface MapEntity extends GraphNode {
+  relationSummary: RelationSummaryItem[];
+}
+
+export interface EntityTypeGroup {
+  type: string;
+  label: string;
+  nodes: MapEntity[];
 }

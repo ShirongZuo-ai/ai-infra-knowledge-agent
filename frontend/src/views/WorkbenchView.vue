@@ -69,14 +69,16 @@
 
         <section class="workspace-right">
           <NodeDetailPanel :node="selectedNode" :detail="nodeDetail" :loading="detailLoading" />
-          <AgentPanel
-            :result="askResult"
-            :loading="asking"
-            @ask="ask"
-            @select-node="selectNode"
-          />
         </section>
       </section>
+
+      <AgentFloatingChat
+        :history="agentHistory"
+        :loading="asking"
+        :selected-node="selectedNode"
+        @ask="ask"
+        @select-node="selectNode"
+      />
     </main>
   </el-config-provider>
 </template>
@@ -91,7 +93,7 @@ import {
 } from '@element-plus/icons-vue';
 import { onMounted, ref } from 'vue';
 
-import AgentPanel from '@/components/AgentPanel.vue';
+import AgentFloatingChat from '@/components/AgentFloatingChat.vue';
 import IndustryMap from '@/components/IndustryMap.vue';
 import LayerSidebar from '@/components/LayerSidebar.vue';
 import MetricCard from '@/components/MetricCard.vue';
@@ -114,7 +116,7 @@ const {
   nodeDetail,
   searchQuery,
   searchResult,
-  askResult,
+  agentHistory,
   layerGroups,
   metrics,
   initialize,

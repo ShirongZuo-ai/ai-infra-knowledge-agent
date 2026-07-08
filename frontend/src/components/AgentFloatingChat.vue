@@ -1,0 +1,262 @@
+<template>
+  <div class="agent-float">
+    <transition name="agent-float-panel">
+      <section v-if="open" class="agent-float__panel">
+        <header class="agent-float__header">
+          <div>
+            <span class="eyebrow">Agent Demo</span>
+            <h2>产业链问答</h2>
+          </div>
+          <div class="agent-float__header-actions">
+            <el-tag effect="plain" size="small">规则版</el-tag>
+            <button type="button" class="agent-float__close" @click="open = false">
+              <el-icon><Close /></el-icon>
+            </button>
+          </div>
+        </header>
+
+        <div v-if="contextNode" class="agent-float__context">
+          <span>当前上下文</span>
+          <el-tag size="small" closable @close="contextNode = null">{{ contextNode.name }}</el-tag>
+        </div>
+
+        <div ref="messagesRef" class="agent-float__messages">
+          <div v-if="history.length === 0" class="agent-float__empty">
+            <p>问点什么吧，比如：</p>
+            <el-button v-for="item in examples" :key="item" text size="small" @click="submit(item)">
+              {{ item }}
+            </el-button>
+          </div>
+
+          <div v-for="(entry, index) in history" :key="index" class="agent-float__exchange">
+            <div class="agent-float__bubble agent-float__bubble--user">{{ entry.question }}</div>
+
+            <div class="agent-float__bubble agent-float__bubble--assistant">
+              <div class="agent-answer__meta">
+                <el-tag size="small" type="primary" effect="plain">
+                  {{ formatAnswerType(entry.result.answer_type) }}
+                </el-tag>
+              </div>
+              <p class="agent-answer__text">{{ entry.result.answer }}</p>
+
+              <button type="button" class="agent-float__detail-toggle" @click="toggleDetail(index)">
+                {{ isDetailOpen(index) ? '收起详情 ▲' : '查看详情 ▼' }}
+              </button>
+
+              <div v-if="isDetailOpen(index)" class="agent-float__detail">
+                <template v-if="entry.result.profit_pool.length">
+                  <el-divider content-position="left">利润池</el-divider>
+                  <AssessmentList
+                    :items="entry.result.profit_pool"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.control_points.length">
+                  <el-divider content-position="left">控制点</el-divider>
+                  <AssessmentList
+                    :items="entry.result.control_points"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.risks.length">
+                  <el-divider content-position="left">风险</el-divider>
+                  <AssessmentList
+                    :items="entry.result.risks"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <el-divider content-position="left">相关实体</el-divider>
+                <div class="agent-answer__nodes">
+                  <el-tag
+                    v-for="node in entry.result.entities.slice(0, 8)"
+                    :key="node.id"
+                    class="clickable-tag"
+                    effect="plain"
+                    @click="$emit('selectNode', node.id)"
+                  >
+                    {{ node.name }}
+                  </el-tag>
+                  <el-empty v-if="entry.result.entities.length === 0" :image-size="40" description="暂无匹配实体" />
+                </div>
+
+                <template v-if="entry.result.relations.length">
+                  <el-divider content-position="left">相关关系</el-divider>
+                  <div class="relation-list">
+                    <article v-for="edge in entry.result.relations.slice(0, 5)" :key="edge.id" class="relation-card">
+                      <header>
+                        <el-tag size="small">{{ formatEdgeType(edge.type, edge.name) }}</el-tag>
+                      </header>
+                      <div class="relation-card__path">
+                        <strong>{{ resolveNodeName(entry, edge.source) }}</strong>
+                        <span>-></span>
+                        <strong>{{ resolveNodeName(entry, edge.target) }}</strong>
+                      </div>
+                      <p>{{ compactText(edge.summary || edge.description) }}</p>
+                    </article>
+                  </div>
+                </template>
+
+                <template v-if="showGenericAssessments(entry)">
+                  <el-divider content-position="left">分析判断</el-divider>
+                  <AssessmentList
+                    :items="entry.result.assessments"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <el-divider content-position="left">
+                  证据
+                  <span v-if="entry.result.evidence.length > EVIDENCE_LIMIT" class="agent-answer__evidence-count">
+                    （显示 {{ EVIDENCE_LIMIT }} / {{ entry.result.evidence.length }} 条）
+                  </span>
+                </el-divider>
+                <EvidenceList :evidence="entry.result.evidence.slice(0, EVIDENCE_LIMIT)" />
+
+                <p v-if="entry.result.limitations" class="agent-answer__limitations">
+                  {{ entry.result.limitations }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="loading" class="agent-float__bubble agent-float__bubble--assistant agent-float__bubble--loading">
+            思考中…
+          </div>
+        </div>
+
+        <div class="agent-float__composer">
+          <el-input v-model="draft" placeholder="输入问题，回车发送" @keyup.enter="handleSubmit" />
+          <el-button type="primary" :loading="loading" @click="handleSubmit">发送</el-button>
+        </div>
+      </section>
+    </transition>
+
+    <button type="button" class="agent-float__trigger" :class="{ 'is-open': open }" @click="open = !open">
+      <el-icon :size="22"><Close v-if="open" /><ChatDotRound v-else /></el-icon>
+    </button>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ChatDotRound, Close } from '@element-plus/icons-vue';
+import { nextTick, ref, watch } from 'vue';
+
+import AssessmentList from '@/components/AssessmentList.vue';
+import EvidenceList from '@/components/EvidenceList.vue';
+import type { AgentHistoryEntry, EvidenceItem, GraphNode } from '@/types/graph';
+import { compactText, formatAnswerType, formatEdgeType } from '@/utils/format';
+
+const props = defineProps<{
+  history: AgentHistoryEntry[];
+  loading: boolean;
+  selectedNode: GraphNode | null;
+}>();
+
+const emit = defineEmits<{
+  ask: [question: string];
+  selectNode: [nodeId: string];
+}>();
+
+const EVIDENCE_LIMIT = 6;
+
+const open = ref(false);
+const draft = ref('');
+const messagesRef = ref<HTMLElement>();
+const openDetailIndex = ref<number | null>(null);
+// 只是"当前打开面板时选中的节点"这个提示 chip，不代表后端真的知道这个上下文——
+// 实际是把节点名拼进问题文本里一起发过去的，见 buildQuestion()。
+const contextNode = ref<GraphNode | null>(null);
+
+const examples = ['GPU 和 AI 服务器是什么关系？', '哪些环节属于高利润池？', 'AI 服务器环节有哪些控制点？'];
+
+watch(open, (value) => {
+  if (value) {
+    contextNode.value = props.selectedNode;
+  }
+});
+
+watch(
+  () => props.selectedNode,
+  (node) => {
+    if (open.value) {
+      contextNode.value = node;
+    }
+  },
+);
+
+watch(
+  () => props.history.length,
+  async (length) => {
+    if (length === 0) {
+      return;
+    }
+    // 详情默认收起，用户自己点"查看详情"才展开——不要每来一条新回答就自动摊开一大段。
+    await nextTick();
+    messagesRef.value?.scrollTo({ top: messagesRef.value.scrollHeight, behavior: 'smooth' });
+  },
+);
+
+function buildQuestion(raw: string) {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return '';
+  }
+  if (contextNode.value && !trimmed.includes(contextNode.value.name)) {
+    return `关于${contextNode.value.name}：${trimmed}`;
+  }
+  return trimmed;
+}
+
+function submit(raw: string) {
+  const question = buildQuestion(raw);
+  if (!question) {
+    return;
+  }
+  emit('ask', question);
+  draft.value = '';
+}
+
+function handleSubmit() {
+  submit(draft.value);
+}
+
+function toggleDetail(index: number) {
+  openDetailIndex.value = openDetailIndex.value === index ? null : index;
+}
+
+function isDetailOpen(index: number) {
+  return openDetailIndex.value === index;
+}
+
+function nodesById(entry: AgentHistoryEntry): Record<string, GraphNode> {
+  const map: Record<string, GraphNode> = {};
+  for (const node of entry.result.entities) {
+    map[node.id] = node;
+  }
+  return map;
+}
+
+function evidenceById(entry: AgentHistoryEntry): Record<string, EvidenceItem> {
+  const map: Record<string, EvidenceItem> = {};
+  for (const item of entry.result.evidence) {
+    map[item.id] = item;
+  }
+  return map;
+}
+
+function resolveNodeName(entry: AgentHistoryEntry, nodeId: string) {
+  return nodesById(entry)[nodeId]?.name || nodeId;
+}
+
+function showGenericAssessments(entry: AgentHistoryEntry) {
+  const { assessments, profit_pool, control_points, risks } = entry.result;
+  return assessments.length > 0 && !profit_pool.length && !control_points.length && !risks.length;
+}
+</script>

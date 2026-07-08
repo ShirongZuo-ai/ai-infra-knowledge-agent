@@ -9,6 +9,16 @@
       <footer>
         <span>{{ item.source_org || '未知机构' }}</span>
         <span>可信度 {{ formatScore(item.credibility_score) }}</span>
+        <a
+          v-if="item.url_or_page"
+          :href="item.url_or_page"
+          class="evidence-card__link"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click.stop
+        >
+          查看来源 ↗
+        </a>
       </footer>
     </article>
     <el-empty v-if="evidence.length === 0" :image-size="56" description="暂无证据" />

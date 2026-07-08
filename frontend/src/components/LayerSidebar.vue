@@ -19,22 +19,61 @@
           </template>
 
           <div v-for="segment in group.segments" :key="`${group.layer}-${segment.name}`" class="segment-block">
-            <div class="segment-block__header">
-              <span>{{ segment.name }}</span>
-              <small>{{ segment.nodes.length }} 个实体</small>
-            </div>
             <button
-              v-for="node in segment.nodes"
-              :key="node.id"
-              :ref="(element) => setNodeRef(node.id, element)"
-              class="node-list-item"
-              :class="{ 'is-active': node.id === selectedNodeId }"
               type="button"
-              @click="$emit('selectNode', node.id)"
+              class="segment-block__header segment-block__toggle"
+              @click="toggleSegment(group.layer, segment.name)"
             >
-              <span>{{ node.name }}</span>
-              <small>{{ formatNodeType(node.type) }}</small>
+              <span>{{ segment.name }}</span>
+              <small>
+                {{ segment.nodes.length }} 个实体
+                <el-icon class="segment-block__caret">
+                  <component :is="isSegmentOpen(group.layer, segment.name) ? ArrowUp : ArrowDown" />
+                </el-icon>
+              </small>
             </button>
+
+            <div v-show="isSegmentOpen(group.layer, segment.name)" class="segment-block__body">
+              <div
+                v-for="typeGroup in segment.typeGroups"
+                :key="`${group.layer}-${segment.name}-${typeGroup.type}`"
+                class="sidebar-type-group"
+              >
+                <button
+                  type="button"
+                  class="sidebar-type-group__header sidebar-type-group__toggle"
+                  @click="toggleTypeGroup(group.layer, segment.name, typeGroup.type)"
+                >
+                  <span>{{ typeGroup.label }}</span>
+                  <small>
+                    {{ typeGroup.nodes.length }}
+                    <el-icon class="segment-block__caret">
+                      <component
+                        :is="isTypeGroupOpen(group.layer, segment.name, typeGroup.type) ? ArrowUp : ArrowDown"
+                      />
+                    </el-icon>
+                  </small>
+                </button>
+
+                <div
+                  v-show="isTypeGroupOpen(group.layer, segment.name, typeGroup.type)"
+                  class="sidebar-type-group__body"
+                >
+                  <button
+                    v-for="node in typeGroup.nodes"
+                    :key="node.id"
+                    :ref="(element) => setNodeRef(node.id, element)"
+                    class="node-list-item"
+                    :class="{ 'is-active': node.id === selectedNodeId }"
+                    type="button"
+                    @click="$emit('selectNode', node.id)"
+                  >
+                    <span>{{ node.name }}</span>
+                    <small>{{ formatNodeType(node.type) }}</small>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </el-collapse-item>
       </el-collapse>
@@ -43,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { ArrowDown, ArrowUp } from '@element-plus/icons-vue';
 import { computed, nextTick, ref, watch } from 'vue';
 
 import type { LayerGroup } from '@/types/graph';
@@ -58,7 +98,48 @@ defineEmits<{
 }>();
 
 const activeLayers = ref<string[]>([]);
+const openSegments = ref<Set<string>>(new Set());
 const nodeRefs = new Map<string, HTMLElement>();
+
+function segmentKey(layer: string, segmentName: string) {
+  return `${layer}::${segmentName}`;
+}
+
+function isSegmentOpen(layer: string, segmentName: string) {
+  return openSegments.value.has(segmentKey(layer, segmentName));
+}
+
+function toggleSegment(layer: string, segmentName: string) {
+  const key = segmentKey(layer, segmentName);
+  const next = new Set(openSegments.value);
+  if (next.has(key)) {
+    next.delete(key);
+  } else {
+    next.add(key);
+  }
+  openSegments.value = next;
+}
+
+const openTypeGroups = ref<Set<string>>(new Set());
+
+function typeGroupKey(layer: string, segmentName: string, type: string) {
+  return `${layer}::${segmentName}::${type}`;
+}
+
+function isTypeGroupOpen(layer: string, segmentName: string, type: string) {
+  return openTypeGroups.value.has(typeGroupKey(layer, segmentName, type));
+}
+
+function toggleTypeGroup(layer: string, segmentName: string, type: string) {
+  const key = typeGroupKey(layer, segmentName, type);
+  const next = new Set(openTypeGroups.value);
+  if (next.has(key)) {
+    next.delete(key);
+  } else {
+    next.add(key);
+  }
+  openTypeGroups.value = next;
+}
 
 const totalNodes = computed(() =>
   props.layerGroups.reduce((total, group) => total + group.nodeCount, 0),
@@ -94,12 +175,32 @@ function setNodeRef(nodeId: string, element: Element | null) {
 }
 
 function expandLayerForNode(nodeId: string) {
-  const layer = props.layerGroups.find((group) =>
-    group.segments.some((segment) => segment.nodes.some((node) => node.id === nodeId)),
-  )?.layer;
+  for (const group of props.layerGroups) {
+    for (const segment of group.segments) {
+      const typeGroup = segment.typeGroups.find((item) => item.nodes.some((node) => node.id === nodeId));
+      if (!typeGroup) {
+        continue;
+      }
 
-  if (layer && !activeLayers.value.includes(layer)) {
-    activeLayers.value = [...activeLayers.value, layer];
+      if (!activeLayers.value.includes(group.layer)) {
+        activeLayers.value = [...activeLayers.value, group.layer];
+      }
+
+      const segKey = segmentKey(group.layer, segment.name);
+      if (!openSegments.value.has(segKey)) {
+        const next = new Set(openSegments.value);
+        next.add(segKey);
+        openSegments.value = next;
+      }
+
+      const typeKey = typeGroupKey(group.layer, segment.name, typeGroup.type);
+      if (!openTypeGroups.value.has(typeKey)) {
+        const next = new Set(openTypeGroups.value);
+        next.add(typeKey);
+        openTypeGroups.value = next;
+      }
+      return;
+    }
   }
 }
 

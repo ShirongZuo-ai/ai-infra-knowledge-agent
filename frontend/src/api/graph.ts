@@ -1,5 +1,6 @@
 import { request } from '@/api/http';
 import type {
+  AgentPayload,
   AskPayload,
   GraphPayload,
   HealthPayload,
@@ -25,6 +26,13 @@ export function searchGraph(query: string) {
 
 export function askQuestion(question: string) {
   return request<AskPayload>('/api/ask', {
+    method: 'POST',
+    body: JSON.stringify({ question }),
+  });
+}
+
+export function askAgent(question: string) {
+  return request<AgentPayload>('/api/agent', {
     method: 'POST',
     body: JSON.stringify({ question }),
   });

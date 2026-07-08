@@ -1,9 +1,76 @@
 import { LAYER_ORDER } from '@/config/app';
-import type { GraphEdge, GraphNode, GraphPayload, LayerGroup, SegmentGroup } from '@/types/graph';
-import { normalizeLayer } from '@/utils/format';
+import type {
+  EntityTypeGroup,
+  GraphEdge,
+  GraphNode,
+  GraphPayload,
+  LayerGroup,
+  MapEntity,
+  RelationSummaryItem,
+  SegmentGroup,
+} from '@/types/graph';
+import { formatEdgeType, formatNodeType, normalizeLayer } from '@/utils/format';
+
+const ENTITY_TYPE_ORDER = ['Company', 'ProductService', 'Technology'];
 
 export function buildNodeMap(nodes: GraphNode[]) {
   return new Map(nodes.map((node) => [node.id, node]));
+}
+
+function buildEdgesByNode(edges: GraphEdge[]): Map<string, GraphEdge[]> {
+  const map = new Map<string, GraphEdge[]>();
+
+  for (const edge of edges) {
+    for (const nodeId of [edge.source, edge.target]) {
+      if (!map.has(nodeId)) {
+        map.set(nodeId, []);
+      }
+      map.get(nodeId)?.push(edge);
+    }
+  }
+
+  return map;
+}
+
+function buildRelationSummary(
+  nodeId: string,
+  edgesByNode: Map<string, GraphEdge[]>,
+  nodeMap: Map<string, GraphNode>,
+): RelationSummaryItem[] {
+  const edges = edgesByNode.get(nodeId) || [];
+
+  return edges.map((edge) => {
+    const counterpartId = edge.source === nodeId ? edge.target : edge.source;
+    return {
+      edgeId: edge.id,
+      label: formatEdgeType(edge.type, edge.name),
+      counterpartId,
+      counterpartName: nodeMap.get(counterpartId)?.name || counterpartId,
+    };
+  });
+}
+
+function groupByType(entities: MapEntity[]): EntityTypeGroup[] {
+  const buckets = new Map<string, MapEntity[]>();
+
+  for (const entity of entities) {
+    const key = entity.type || '其他';
+    if (!buckets.has(key)) {
+      buckets.set(key, []);
+    }
+    buckets.get(key)?.push(entity);
+  }
+
+  const orderedTypes = [
+    ...ENTITY_TYPE_ORDER.filter((type) => buckets.has(type)),
+    ...Array.from(buckets.keys()).filter((type) => !ENTITY_TYPE_ORDER.includes(type)),
+  ];
+
+  return orderedTypes.map((type) => ({
+    type,
+    label: formatNodeType(type),
+    nodes: buckets.get(type) || [],
+  }));
 }
 
 export function groupByLayer(payload: GraphPayload): LayerGroup[] {
@@ -12,6 +79,8 @@ export function groupByLayer(payload: GraphPayload): LayerGroup[] {
     layer: normalizeLayer(node.layer),
   }));
 
+  const nodeMap = buildNodeMap(normalizedNodes);
+  const edgesByNode = buildEdgesByNode(payload.edges);
   const edgesBySegment = countEdgesBySegment(normalizedNodes, payload.edges);
   const layerMap = new Map<string, Map<string, GraphNode[]>>();
 
@@ -38,11 +107,20 @@ export function groupByLayer(payload: GraphPayload): LayerGroup[] {
   return orderedLayers.map((layer) => {
     const segmentMap = layerMap.get(layer) || new Map<string, GraphNode[]>();
     const segments: SegmentGroup[] = Array.from(segmentMap.entries())
-      .map(([name, nodes]) => ({
-        name,
-        nodes: nodes.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')),
-        edgeCount: edgesBySegment.get(name) || 0,
-      }))
+      .map(([name, nodes]) => {
+        const sortedNodes = nodes.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+        const entities: MapEntity[] = sortedNodes.map((node) => ({
+          ...node,
+          relationSummary: buildRelationSummary(node.id, edgesByNode, nodeMap),
+        }));
+
+        return {
+          name,
+          nodes: sortedNodes,
+          edgeCount: edgesBySegment.get(name) || 0,
+          typeGroups: groupByType(entities),
+        };
+      })
       .sort((a, b) => b.nodes.length - a.nodes.length || a.name.localeCompare(b.name, 'zh-CN'));
 
     return {
