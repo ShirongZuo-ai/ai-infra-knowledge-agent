@@ -1,7 +1,7 @@
 import re
 from typing import Any, Dict, List, Set
 
-from backend.services.llm_client import is_llm_configured
+from backend.services.llm_client import generate_structured_answer, is_llm_configured
 from backend.services.search_service import search_graph
 
 
@@ -150,6 +150,13 @@ def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> 
         "risks": risks if answer_type == ANSWER_TYPES["risk"] else [],
         "limitations": _build_limitations(),
     }
+
+
+def deepseek_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
+    rule_result = rule_agent_answer(graph, question)
+    llm_context = _build_llm_context(rule_result)
+    llm_result = generate_structured_answer(question, llm_context)
+    return _merge_deepseek_result(rule_result, llm_result)
 
 
 def _classify_question(question: str) -> str:
@@ -441,3 +448,89 @@ def _build_limitations() -> str:
     if is_llm_configured():
         return "当前 /api/agent 仍使用规则版 Agent 流程，尚未调用已配置的真实 LLM。"
     return "当前 /api/agent 是规则/模拟版 Agent，未接入真实大模型；输出受 graph.json 中结构化数据覆盖范围限制。"
+
+
+def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
+    entities = rule_result.get("matched_nodes") or rule_result.get("entities", [])
+    relations = rule_result.get("matched_edges") or rule_result.get("relations", [])
+    return {
+        "question": rule_result.get("question", ""),
+        "answer_type": rule_result.get("answer_type", ""),
+        "industry_boundary": rule_result.get("industry_boundary", {}),
+        "nodes": [_summarize_node(item) for item in entities[:5]],
+        "edges": [_summarize_edge(item) for item in relations[:8]],
+        "evidence": [_summarize_evidence(item) for item in rule_result.get("evidence", [])[:8]],
+        "assessments": [_summarize_assessment(item) for item in rule_result.get("assessments", [])[:5]],
+        "profit_pool": [_summarize_assessment(item) for item in rule_result.get("profit_pool", [])[:3]],
+        "control_points": [_summarize_assessment(item) for item in rule_result.get("control_points", [])[:3]],
+        "risks": [_summarize_assessment(item) for item in rule_result.get("risks", [])[:3]],
+        "context_policy": "只基于本上下文回答；不能编造上下文中不存在的实体、关系、证据或分析判断。",
+        "limitations": rule_result.get("limitations", ""),
+    }
+
+
+def _merge_deepseek_result(
+    rule_result: Dict[str, Any],
+    llm_result: Dict[str, Any],
+) -> Dict[str, Any]:
+    limitations = str(llm_result.get("limitations") or rule_result.get("limitations") or "")
+    if not rule_result.get("evidence"):
+        missing_evidence_note = "当前图谱检索结果中没有直接证据，回答仅基于已有结构化节点、关系或分析判断。"
+        limitations = f"{limitations} {missing_evidence_note}".strip()
+
+    result = {
+        "question": rule_result.get("question", ""),
+        "answer_type": llm_result.get("answer_type") or rule_result.get("answer_type"),
+        "answer": llm_result.get("answer") or rule_result.get("answer", ""),
+        "industry_boundary": rule_result.get("industry_boundary", {}),
+        "entities": rule_result.get("entities", []),
+        "relations": rule_result.get("relations", []),
+        "evidence": rule_result.get("evidence", []),
+        "assessments": rule_result.get("assessments", []),
+        "profit_pool": _ensure_list(llm_result.get("profit_pool")),
+        "control_points": _ensure_list(llm_result.get("control_points")),
+        "risks": _ensure_list(llm_result.get("risks")),
+        "limitations": limitations,
+        "mode": "deepseek",
+    }
+    result["matched_nodes"] = result["entities"]
+    result["matched_edges"] = result["relations"]
+    result["keywords"] = []
+    return result
+
+
+def _summarize_node(node: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "id": node.get("id", ""),
+        "name": node.get("name", ""),
+        "layer": node.get("layer", ""),
+        "entity_type": node.get("entity_type") or node.get("type", ""),
+    }
+
+
+def _summarize_edge(edge: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "source": edge.get("source", ""),
+        "target": edge.get("target", ""),
+        "relation_type": edge.get("relation_type") or edge.get("type", ""),
+    }
+
+
+def _summarize_evidence(evidence: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "id": evidence.get("id", ""),
+        "title": evidence.get("title", ""),
+        "summary": evidence.get("summary", ""),
+    }
+
+
+def _summarize_assessment(assessment: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "target_entity_id": assessment.get("target_entity_id", ""),
+        "assessment_type": assessment.get("assessment_type") or assessment.get("type", ""),
+        "summary": assessment.get("summary", ""),
+    }
+
+
+def _ensure_list(value: Any) -> List[Any]:
+    return value if isinstance(value, list) else []

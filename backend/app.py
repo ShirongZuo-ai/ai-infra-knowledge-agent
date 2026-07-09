@@ -5,7 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.services.graph_loader import get_node_detail, load_graph
-from backend.services.agent_service import rule_agent_answer
+from backend.services.agent_service import deepseek_agent_answer, rule_agent_answer
+from backend.services.llm_client import LLMJSONParseError
 from backend.services.qa_service import answer_question
 from backend.services.search_service import search_graph
 
@@ -23,6 +24,7 @@ app.add_middleware(
 
 class AskRequest(BaseModel):
     question: str
+    mode: str = "rules"
 
 
 @app.get("/api/health")
@@ -59,7 +61,36 @@ def search(q: str = Query(..., min_length=1)) -> Dict[str, Any]:
 def ask(request: AskRequest) -> Dict[str, Any]:
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
-    return answer_question(load_graph(), request.question)
+    graph_data = load_graph()
+    mode = request.mode.strip().lower()
+    if mode in {"", "rules", "rule"}:
+        return answer_question(graph_data, request.question)
+    if mode == "deepseek":
+        try:
+            return deepseek_agent_answer(graph_data, request.question)
+        except Exception as exc:
+            fallback = answer_question(graph_data, request.question)
+            fallback["mode"] = "rules_fallback"
+            if isinstance(exc, LLMJSONParseError):
+                parse_reason = (
+                    "DeepSeek 输出被 max_tokens 截断"
+                    if exc.finish_reason == "length"
+                    else "DeepSeek 返回内容不是合法 JSON"
+                )
+                failure_reason = (
+                    f"{parse_reason}，已回退到规则版回答。"
+                    f"finish_reason={exc.finish_reason or 'unknown'} "
+                    f"raw_content_length={exc.raw_content_length} "
+                    f"raw_content_preview={exc.raw_content_preview_500} "
+                    f"raw_content_tail={exc.raw_content_tail_500}"
+                )
+            else:
+                failure_reason = f"DeepSeek 调用失败，已回退到规则版回答。失败原因：{exc}"
+            fallback["limitations"] = (
+                f"{fallback.get('limitations', '')} {failure_reason}"
+            ).strip()
+            return fallback
+    raise HTTPException(status_code=400, detail="mode must be 'rules' or 'deepseek'")
 
 
 @app.post("/api/agent")
