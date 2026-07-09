@@ -1,24 +1,19 @@
 # Agent 输出格式
 
-本文档定义第二周产业链 Agent 的统一 JSON 输出格式。第一周 `/api/ask` 主要返回实体、关系和证据；第二周加入 `assessments`、`profit_pool`、`control_points`、`risks`；第三周再扩展决策建议、风险判断和投入产出分析。
+本文档设计第二周 Agent 问答的统一输出格式。目标是让后端返回的数据既能支持产业链分析，也能被前端直接渲染。
 
-## 1. 统一 JSON 示例
+## 1. 第二周统一输出 JSON
 
 ```json
 {
-  "question": "如果一家企业想进入 AI 服务器环节，需要关注哪些控制点和上游资源？",
-  "answer_type": "control_point_analysis",
-  "answer": "AI 服务器位于中游设施层，核心上游资源包括 AI芯片/GPU、CPU/DPU/NPU、存储与内存、网络与光模块。进入该环节需要重点关注高端芯片供给、软硬件适配、客户渠道和运维交付能力。目前回答来自规则检索和结构化图谱，后续可接入真实大模型做综合分析。",
+  "question": "用户问题",
+  "answer_type": "产业链定位 / 关系查询 / 证据查询 / 控制点分析 / 利润池分析 / 决策推理",
+  "answer": "结构化回答文本",
   "industry_boundary": {
-    "industry": "AI基建",
-    "layer": "中游设施层",
-    "segment": "AI服务器",
-    "entity_type": "IndustrySegment",
-    "industry_chain": "AI基建产业链",
-    "industry_segment": "AI服务器",
-    "technology": ["GPU", "CPU/DPU/NPU", "HBM", "高速网络"],
-    "product_service": ["AI服务器"],
-    "company": ["浪潮信息"]
+    "industry": "AI 基建",
+    "layers": ["上游基础层", "中游设施层", "下游服务层", "支撑生态层"],
+    "segments": ["AI芯片/GPU", "AI服务器", "数据中心", "云算力服务"],
+    "entity_types": ["IndustrySegment", "Technology", "ProductService", "Company"]
   },
   "entities": [
     {
@@ -27,15 +22,7 @@
       "type": "IndustrySegment",
       "layer": "中游设施层",
       "segment": "AI服务器",
-      "summary": "集成CPU GPU网络和存储的AI计算整机环节"
-    },
-    {
-      "id": "company_inspur",
-      "name": "浪潮信息",
-      "type": "Company",
-      "layer": "中游设施层",
-      "segment": "AI服务器",
-      "summary": "AI服务器和算力基础设施供应商"
+      "summary": "集成CPU、GPU、网络和存储的AI计算整机环节"
     }
   ],
   "relations": [
@@ -59,18 +46,6 @@
       "summary": "资料支持 AI服务器 环节的市场和产业链判断"
     }
   ],
-  "assessments": [
-    {
-      "id": "assess_008",
-      "target_entity_id": "segment_ai_server",
-      "type": "利润池",
-      "value_level": "中",
-      "score": 3,
-      "summary": "市场规模巨大但竞争激烈，头部厂商通过规模效应保持利润",
-      "basis": "服务器市场规模较大，但整机环节竞争强，利润水平低于高端芯片环节。",
-      "evidence_ids": ["ev_036", "ev_037", "ev_038"]
-    }
-  ],
   "profit_pool": [
     {
       "target_entity_id": "segment_ai_server",
@@ -83,61 +58,81 @@
     {
       "target_entity_id": "segment_ai_chip",
       "value_level": "高",
+      "score": 5,
       "summary": "高端GPU、软件生态和供应链能力是关键控制点"
     }
   ],
-  "risks": [
-    {
-      "target_entity_id": "segment_intelligent_compute_center",
-      "value_level": "中",
-      "summary": "大规模基建面临能耗指标和投资回报周期的双重风险"
-    }
-  ],
-  "limitations": "当前输出来自结构化图谱和规则检索，未接入真实大模型，不能替代完整投研或商业尽调。"
+  "limitations": "当前为第一周规则版问答，复杂分析将在第二周扩展"
 }
 ```
 
-## 2. 字段解释
+## 2. 字段说明
 
-| 字段 | 类型 | 含义 |
-|---|---|---|
-| `question` | string | 用户原始问题 |
-| `answer_type` | string | 回答类型，例如 `entity_positioning`、`relation_query`、`profit_pool_analysis`、`control_point_analysis`、`risk_analysis` |
-| `answer` | string | 面向用户展示的主回答 |
-| `industry_boundary` | object | 产业边界和层级定位，兼容当前四层结构并预留未来五级表达 |
-| `entities` | array | 回答涉及的节点，使用 `id` 作为唯一标识 |
-| `relations` | array | 回答涉及的关系，使用 `source` / `target` 指向节点 ID |
-| `evidence` | array | 支撑回答的证据来源 |
-| `assessments` | array | 原始分析判断，包括利润池、控制点强度、进入壁垒、风险水平等 |
-| `profit_pool` | array | 从 assessments 中抽取的利润池、价值作用、市场空间相关判断 |
-| `control_points` | array | 从 assessments 中抽取的控制点强度、进入壁垒、关键资源相关判断 |
-| `risks` | array | 从 assessments 中抽取的风险水平相关判断 |
-| `limitations` | string | 数据不足、规则版问答、未接入真实大模型等限制说明 |
+| 字段 | 类型 | 含义 | 前端展示建议 |
+|---|---|---|---|
+| `question` | string | 用户原始问题 | 问答历史或问题标题 |
+| `answer_type` | string | 回答类型 | 决定展示模块 |
+| `answer` | string | 结构化回答文本 | 顶部总结卡片 |
+| `industry_boundary` | object | 产业边界、层级和覆盖范围 | 产业链定位区 |
+| `entities` | array | 回答涉及的实体节点 | 实体卡片或标签 |
+| `relations` | array | 回答涉及的关系 | 关系列表或关系图 |
+| `evidence` | array | 支撑回答的证据 | 证据列表 |
+| `profit_pool` | array | 利润池相关判断 | 利润池模块 |
+| `control_points` | array | 控制点、壁垒、关键资源相关判断 | 控制点模块 |
+| `limitations` | string | 当前回答的局限说明 | 底部提示 |
 
-## 3. industry_boundary 兼容规则
+## 3. answer_type 建议枚举
 
-当前四层结构继续保留：
+| answer_type | 说明 |
+|---|---|
+| `产业链定位` | 回答企业、技术、产品处于哪个层级或环节 |
+| `关系查询` | 回答上下游、供应、依赖、支撑等关系 |
+| `证据查询` | 回答某节点或关系有哪些证据支持 |
+| `控制点分析` | 回答关键壁垒、稀缺资源、卡点 |
+| `利润池分析` | 回答高利润环节、价值分布、商业吸引力 |
+| `决策推理` | 回答进入某环节、合作对象、风险和机会等更复杂问题 |
+
+实际接口中也可以使用英文枚举，例如 `entity_positioning`、`relation_query`、`evidence_query`、`control_point_analysis`、`profit_pool_analysis`。
+
+## 4. 第一周 `/api/ask` 已经覆盖的字段
+
+第一周规则版 `/api/ask` 已经可以返回：
 
 | 字段 | 说明 |
 |---|---|
-| `layer` | 当前产业链层级，例如上游基础层、中游设施层、下游服务层、支撑生态层 |
-| `segment` | 当前细分环节，例如 AI芯片/GPU、AI服务器、数据中心 |
-| `entity_type` | 当前实体类型，例如 IndustrySegment、Company、ProductService、Technology |
+| `question` | 用户原始问题 |
+| `answer` | 规则版结构化回答文本 |
+| `matched_nodes` | 匹配到的节点 |
+| `matched_edges` | 匹配到的关系 |
+| `evidence` | 匹配到的证据 |
 
-未来五级表达预留：
+这些字段已经可以支持第一周 Demo 中的问答摘要、相关节点展示和证据展示。
 
-| 字段 | 说明 |
+## 5. 第一周暂时缺少的字段
+
+第一周 `/api/ask` 暂时还不完整覆盖以下第二周 Agent 字段：
+
+| 字段 | 缺口说明 |
 |---|---|
-| `industry_chain` | 产业链整体，例如 AI基建产业链 |
-| `industry_segment` | 产业环节，例如 AI服务器 |
-| `technology` | 涉及技术，例如 GPU、HBM、液冷 |
-| `product_service` | 涉及产品或服务，例如 AI服务器、云算力服务 |
-| `company` | 涉及企业，例如浪潮信息、华为云 |
+| `industry_boundary` | 尚未系统表达产业边界和四层结构 |
+| `profit_pool` | 尚未完整抽取利润池判断 |
+| `control_points` | 尚未完整抽取控制点、壁垒、关键资源 |
 
-## 4. 阶段说明
+这些字段是第二周 Agent 升级重点。
 
-第一周 `/api/ask` 主要返回实体、关系、证据，并保留旧字段兼容前端。
+## 6. 第二周升级方向
 
-第二周加入 `assessments`、`profit_pool`、`control_points`、`risks`，让 Agent 能回答利润池、控制点、进入壁垒和风险类问题。
+第二周目标是从规则版问答升级为 Agent 问答：
 
-第三周加入更完整的决策建议、风险判断、投入产出分析、合作对象推荐和企业进入策略。
+1. 基于 `backend/data/graph.json` 检索节点、关系和证据。
+2. 基于 `data/assessments.csv` 或已同步到 graph.json 的 assessments 做结构化推理。
+3. 根据问题类型组织 `industry_boundary`、`entities`、`relations`、`evidence`、`profit_pool`、`control_points`。
+4. 输出必须是稳定 JSON，前端可以直接渲染，不依赖手工解析长文本。
+5. 即使后续接入真实大模型，也必须保留结构化字段，避免只返回不可控自然语言。
+
+## 7. 使用原则
+
+- `id` 是实体和关系的唯一标识，前端不要用 `name` 当唯一标识。
+- `relations.source` 和 `relations.target` 必须对应 `entities.id` 或图谱中的节点 ID。
+- `evidence` 要能追溯到标题、来源类型、来源机构和摘要。
+- `limitations` 必须保留，用来提示当前数据覆盖范围和分析局限。
