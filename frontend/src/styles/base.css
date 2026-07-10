@@ -159,7 +159,7 @@ textarea {
 }
 
 .workspace-right {
-  height: calc(100vh - 156px);
+  height: calc(100vh - 235px);
   overflow-x: hidden;
   overflow-y: auto;
   padding-right: 6px;
@@ -191,7 +191,7 @@ textarea {
 }
 
 .layer-sidebar {
-  height: calc(100vh - 156px);
+  height: calc(100vh - 235px);
   min-height: 640px;
   overflow: hidden;
 }
@@ -435,7 +435,9 @@ textarea {
 }
 
 .main-card {
-  min-height: 610px;
+  /* 高度由 tabs 内容自适应(见 .main-tabs > .el-tabs__content);
+     旧的 min-height:610px 会在矮屏把卡片撑出视口,产生整页滚动条 */
+  min-height: 0;
 }
 
 .main-card > .el-card__body {
@@ -449,7 +451,9 @@ textarea {
 }
 
 .main-tabs > .el-tabs__content {
-  height: 596px;
+  /* 随视口伸缩(顶部条+指标卡+搜索+tab头约355px),写死596px会在矮屏撑出整页滚动条 */
+  height: calc(100vh - 357px);
+  min-height: 520px;
 }
 
 .main-tabs .el-tab-pane {
@@ -905,6 +909,9 @@ textarea {
 
 /* 产业拆解树 */
 .tree-panel {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--panel-bg);
@@ -919,8 +926,8 @@ textarea {
 }
 
 .tree-chart {
-  height: calc(100vh - 320px);
-  min-height: 560px;
+  flex: 1;
+  min-height: 0;
 }
 
 .assess-card p {
