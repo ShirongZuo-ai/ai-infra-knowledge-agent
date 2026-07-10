@@ -41,6 +41,53 @@ DOMAIN_TERMS = [
     "支撑生态层",
 ]
 
+PROFIT_DIRECT_EVIDENCE_TARGETS = {"企业财务"}
+PROFIT_DIRECT_KEYWORDS = {
+    "营收",
+    "营业收入",
+    "收入",
+    "净利润",
+    "利润",
+    "毛利",
+    "毛利率",
+    "营业利润",
+    "利润率",
+    "现金流",
+    "自由现金流",
+    "市场规模",
+    "售价",
+    "价格",
+    "合同",
+    "订单",
+    "资本回报",
+}
+PROFIT_INDIRECT_KEYWORDS = {
+    "市占",
+    "份额",
+    "增长",
+    "出货",
+    "需求",
+    "采购",
+    "供应",
+    "规模",
+    "议价",
+    "集中",
+}
+PROFIT_WEAK_EVIDENCE_TARGETS = {"技术判断", "企业关系", "产业链划分"}
+PROFIT_WEAK_KEYWORDS = {
+    "算力",
+    "显存",
+    "适配",
+    "峰值",
+    "部署",
+    "融资",
+    "估值",
+    "技术",
+    "性能",
+    "集群",
+    "模型",
+}
+
 STOP_WORDS = {
     "ai",
     "的",
@@ -104,6 +151,7 @@ RISK_TERMS = {"风险", "不确定性", "约束"}
 EVIDENCE_TERMS = {"证据", "依据", "来源", "支撑"}
 RELATION_TERMS = {"上下游", "上游", "下游", "关系", "依赖", "供应"}
 POSITION_TERMS = {"位置", "定位", "属于", "处于", "哪个环节"}
+EXPLICIT_PROFIT_TERMS = {"利润池", "高利润", "利润", "毛利", "赚钱", "利润空间"}
 INDUSTRY_STRUCTURE_TERMS = {
     "层级",
     "分层",
@@ -268,6 +316,7 @@ def build_agent_context(
     context_entity = None
 
     nodes_by_id = _node_map(graph)
+    nodes.extend(_explicit_question_nodes(graph, question))
     if context_entity_id:
         context_entity = nodes_by_id.get(context_entity_id)
         if context_entity:
@@ -362,6 +411,7 @@ def build_agent_context(
     assessments = _annotate_assessments(graph, assessments, scope_node_ids, scope_segment_ids)
     value_role = _annotate_assessments(graph, value_role, scope_node_ids, scope_segment_ids)
     profit_pool = _annotate_assessments(graph, profit_pool, scope_node_ids, scope_segment_ids)
+    profit_pool = _prepare_profit_pool_assessments(graph, profit_pool)
     control_points = _annotate_assessments(graph, control_points, scope_node_ids, scope_segment_ids)
     market_opportunity = _annotate_assessments(graph, market_opportunity, scope_node_ids, scope_segment_ids)
     entry_barriers = _annotate_assessments(graph, entry_barriers, scope_node_ids, scope_segment_ids)
@@ -381,6 +431,12 @@ def build_agent_context(
         },
         question_intent=answer_type or _classify_question(question),
         target_scope="entry" if _is_entry_intent(question) else "general",
+    )
+    visible_profit_pool = (
+        profit_pool
+        if answer_type in {ANSWER_TYPES["profit"], ANSWER_TYPES["business_value"]}
+        or (answer_type == ANSWER_TYPES["comprehensive"] and _is_explicit_profit_question(question))
+        else []
     )
 
     evidence = _dedupe_by_id(
@@ -403,7 +459,7 @@ def build_agent_context(
         "evidence": evidence,
         "assessments": assessments,
         "value_role": value_role,
-        "profit_pool": profit_pool,
+        "profit_pool": visible_profit_pool,
         "control_points": control_points,
         "market_opportunity": market_opportunity,
         "entry_barriers": entry_barriers,
@@ -565,6 +621,10 @@ def _is_entry_intent(question: str) -> bool:
     return any(term in question for term in ["值不值得进入", "值得进入", "进入机会", "是否值得做", "想进入", "进入决策"])
 
 
+def _is_explicit_profit_question(question: str) -> bool:
+    return _has_any(question, EXPLICIT_PROFIT_TERMS)
+
+
 def _normalize_assessment_score(assessment: Dict[str, Any]) -> Optional[int]:
     raw_score = assessment.get("score")
     try:
@@ -625,7 +685,7 @@ def _dimension_detail(
         "evidence_count": len(evidence_ids),
         "source_scope": source_scope,
         "inherited_from": inherited_from,
-        "status": _dimension_status(items, evidence_ids),
+        "status": _dimension_status(dimension_key, items, evidence_ids),
         "limitations": _dimension_limitations(dimension_key, items, source_scope, evidence_ids),
     }
 
@@ -639,6 +699,8 @@ def _dimension_basis(items: List[Dict[str, Any]]) -> str:
 
 def _aggregate_value_level(items: List[Dict[str, Any]], normalized_score: Optional[int]) -> str:
     for item in items:
+        if item.get("display_value_level"):
+            return str(item["display_value_level"])
         if item.get("value_level"):
             return str(item["value_level"])
     if normalized_score is None:
@@ -654,8 +716,17 @@ def _aggregate_value_level(items: List[Dict[str, Any]], normalized_score: Option
     return "低"
 
 
-def _dimension_status(items: List[Dict[str, Any]], evidence_ids: List[str]) -> str:
+def _dimension_status(dimension_key: str, items: List[Dict[str, Any]], evidence_ids: List[str]) -> str:
     if not items:
+        return "待验证"
+    if dimension_key == "profit_pool":
+        statuses = [str(item.get("status") or "") for item in items if item.get("status")]
+        if "已验证" in statuses:
+            return "已验证"
+        if "初步判断" in statuses:
+            return "初步判断"
+        if "候选利润池" in statuses:
+            return "候选利润池"
         return "待验证"
     if evidence_ids and any(item.get("scope") == "entity" for item in items):
         return "已验证"
@@ -675,6 +746,8 @@ def _dimension_limitations(
         notes.append("该维度来自产业环节继承评估，不是目标节点直接结论。")
     if not evidence_ids:
         notes.append("该维度缺少可追溯 evidence_id，需补充证据。")
+    if dimension_key == "profit_pool":
+        notes.extend(str(item.get("limitations")) for item in items if item.get("limitations"))
     return " ".join(notes)
 
 
@@ -906,6 +979,26 @@ def _sort_nodes_for_question(question: str, nodes: List[Dict[str, Any]]) -> List
     return [node for _, node in sorted(enumerate(nodes), key=score, reverse=True)]
 
 
+def _explicit_question_nodes(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+) -> List[Dict[str, Any]]:
+    compact_question = re.sub(r"\s+", "", question).lower()
+    lower_question = question.lower()
+    matches = []
+    for node in graph.get("nodes", []):
+        raw_name = node.get("name") or ""
+        compact_name = re.sub(r"\s+", "", raw_name.lower())
+        if len(compact_name) >= 2 and compact_name in compact_question:
+            matches.append(node)
+            continue
+        for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9-]{2,}", f"{raw_name} {node.get('id') or ''}"):
+            if any(char.isdigit() for char in token) and token.lower() in lower_question:
+                matches.append(node)
+                break
+    return _sort_nodes_for_question(question, _dedupe_by_id(matches))
+
+
 def _exact_question_node_ids(question: str, nodes: List[Dict[str, Any]]) -> Set[str]:
     compact_question = re.sub(r"\s+", "", question).lower()
     lower_question = question.lower()
@@ -1024,6 +1117,144 @@ def _annotate_assessments(
             copied["scope"] = "related_entity"
         annotated.append(copied)
     return _dedupe_by_id(annotated)
+
+
+def _prepare_profit_pool_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    evidence_by_id = {item.get("id"): item for item in graph.get("evidence", [])}
+    nodes_by_id = _node_map(graph)
+    prepared = []
+    for item in assessments:
+        copied = dict(item)
+        evidence_items = [
+            evidence_by_id[evidence_id]
+            for evidence_id in item.get("evidence_ids", [])
+            if evidence_id in evidence_by_id
+        ]
+        evidence_profile = _classify_profit_evidence(evidence_items)
+        source_node = nodes_by_id.get(item.get("target_entity_id"), {})
+        copied["source_entity_id"] = item.get("target_entity_id", "")
+        copied["source_entity_name"] = source_node.get("name") or item.get("target_entity_id", "")
+        copied["assessment_subject"] = copied["source_entity_name"]
+        copied["relation_to_subject"] = _profit_relation_to_subject(item)
+        copied["profit_evidence"] = evidence_profile
+        copied["evidence_count"] = len(evidence_profile["evidence_ids"])
+        copied["status"] = _profit_pool_status(item, evidence_profile)
+        copied["limitations"] = _profit_pool_limitations(item, evidence_profile)
+        if copied["status"] != "已验证" and copied.get("value_level") == "高":
+            copied["display_value_level"] = "候选"
+        else:
+            copied["display_value_level"] = copied.get("value_level") or "待验证"
+        copied["summary"] = _profit_pool_display_summary(copied, evidence_profile)
+        copied["basis"] = _profit_pool_display_basis(copied, evidence_profile)
+        prepared.append(copied)
+    return _dedupe_by_id(prepared)
+
+
+def _profit_relation_to_subject(assessment: Dict[str, Any]) -> str:
+    scope = assessment.get("scope")
+    if scope == "entity":
+        return "entity_profit_pool"
+    if scope == "segment":
+        return "segment_profit_pool"
+    return "related_profit_pool"
+
+
+def _classify_profit_evidence(evidence_items: List[Dict[str, Any]]) -> Dict[str, Any]:
+    direct_ids = []
+    indirect_ids = []
+    weak_ids = []
+    for item in evidence_items:
+        evidence_id = item.get("id")
+        text = " ".join(
+            str(value or "")
+            for value in [
+                item.get("evidence_target"),
+                item.get("source_type"),
+                item.get("title"),
+                item.get("summary"),
+                item.get("description"),
+            ]
+        )
+        target = str(item.get("evidence_target") or "").strip()
+        has_direct_keyword = _contains_any_text(text, PROFIT_DIRECT_KEYWORDS)
+        has_weak_keyword = _contains_any_text(text, PROFIT_WEAK_KEYWORDS)
+        if has_direct_keyword or (target in PROFIT_DIRECT_EVIDENCE_TARGETS and not has_weak_keyword):
+            direct_ids.append(evidence_id)
+        elif _contains_any_text(text, PROFIT_INDIRECT_KEYWORDS):
+            indirect_ids.append(evidence_id)
+        elif target in PROFIT_WEAK_EVIDENCE_TARGETS or has_weak_keyword:
+            weak_ids.append(evidence_id)
+        else:
+            indirect_ids.append(evidence_id)
+    return {
+        "direct_economic_evidence_ids": _dedupe_values(direct_ids),
+        "indirect_business_evidence_ids": _dedupe_values(indirect_ids),
+        "weak_or_non_profit_evidence_ids": _dedupe_values(weak_ids),
+        "evidence_ids": _dedupe_values(item.get("id") for item in evidence_items),
+    }
+
+
+def _contains_any_text(text: str, keywords: Set[str]) -> bool:
+    return any(keyword and keyword in text for keyword in keywords)
+
+
+def _profit_pool_status(assessment: Dict[str, Any], evidence_profile: Dict[str, List[str]]) -> str:
+    direct_count = len(evidence_profile.get("direct_economic_evidence_ids", []))
+    indirect_count = len(evidence_profile.get("indirect_business_evidence_ids", []))
+    if direct_count >= 2 and assessment.get("scope") == "entity":
+        return "已验证"
+    if direct_count >= 2:
+        return "初步判断"
+    if direct_count == 1 and indirect_count >= 1:
+        return "初步判断"
+    if direct_count == 1:
+        return "候选利润池"
+    return "待验证"
+
+
+def _profit_pool_limitations(
+    assessment: Dict[str, Any],
+    evidence_profile: Dict[str, List[str]],
+) -> str:
+    notes = []
+    if assessment.get("scope") == "segment":
+        source = assessment.get("inherited_from_name") or assessment.get("inherited_from") or "所属产业环节"
+        notes.append(f"该利润池判断继承自 {source} 产业环节，不是目标实体自身财务结论。")
+    if not evidence_profile.get("direct_economic_evidence_ids"):
+        notes.append("当前利润类直接证据不足，不能仅凭技术、部署、融资或集中度证据确定为高利润池。")
+    elif len(evidence_profile.get("direct_economic_evidence_ids", [])) < 2:
+        notes.append("当前只有有限直接经济证据，仍需补充利润率、现金流或盈利周期数据。")
+    return " ".join(notes)
+
+
+def _profit_pool_display_summary(
+    assessment: Dict[str, Any],
+    evidence_profile: Dict[str, List[str]],
+) -> str:
+    subject = assessment.get("source_entity_name") or assessment.get("assessment_subject") or "该环节"
+    raw_summary = str(assessment.get("summary") or "").rstrip("。")
+    status = assessment.get("status")
+    direct_count = len(evidence_profile.get("direct_economic_evidence_ids", []))
+    if status in {"已验证", "初步判断"} and direct_count >= 1:
+        if subject == "GPU":
+            return "GPU环节存在明显利润池，但利润主要集中于头部厂商；行业高利润不代表所有 GPU 企业都容易获利。"
+        return f"{raw_summary}；该判断已有一定收入、规模或利润相关证据支撑，但仍需结合利润率和现金流继续验证。"
+    return f"{subject}具备形成利润池的潜力，但当前直接财务证据不足，暂按候选或待验证判断。"
+
+
+def _profit_pool_display_basis(
+    assessment: Dict[str, Any],
+    evidence_profile: Dict[str, List[str]],
+) -> str:
+    direct_count = len(evidence_profile.get("direct_economic_evidence_ids", []))
+    indirect_count = len(evidence_profile.get("indirect_business_evidence_ids", []))
+    weak_count = len(evidence_profile.get("weak_or_non_profit_evidence_ids", []))
+    if direct_count:
+        return f"利润池依据优先来自 {direct_count} 条收入、利润、市场规模或议价相关证据；另有 {indirect_count} 条间接业务证据。"
+    return f"当前引用证据中直接经济证据不足，主要是 {weak_count + indirect_count} 条技术、部署、融资、份额或产业链线索，不能单独证明高利润池。"
 
 
 def _select_assessments(
@@ -1365,11 +1596,18 @@ def _build_comprehensive_answer(
 
 
 def _format_assessments(assessments: List[Dict[str, Any]]) -> str:
-    return "；".join(
-        f"{item.get('type', '分析判断')}（{item.get('value_level', '待确认')}）："
-        f"{item.get('summary', '').rstrip('。')}"
-        for item in assessments
-    )
+    parts = []
+    for item in assessments:
+        level = item.get("display_value_level") or item.get("value_level") or "待确认"
+        source = ""
+        if item.get("scope") == "segment" and (item.get("inherited_from_name") or item.get("inherited_from")):
+            source = f"，继承自{item.get('inherited_from_name') or item.get('inherited_from')}"
+        status = f"，{item.get('status')}" if item.get("status") else ""
+        parts.append(
+            f"{item.get('type', '分析判断')}（{level}{status}{source}）："
+            f"{item.get('summary', '').rstrip('。')}"
+        )
+    return "；".join(parts)
 
 
 def _build_limitations() -> str:
@@ -1513,6 +1751,11 @@ def _summarize_assessment(assessment: Dict[str, Any]) -> Dict[str, Any]:
         "evidence_ids": assessment.get("evidence_ids", []),
         "scope": assessment.get("scope", ""),
         "inherited_from": assessment.get("inherited_from", ""),
+        "inherited_from_name": assessment.get("inherited_from_name", ""),
+        "source_entity_name": assessment.get("source_entity_name", ""),
+        "relation_to_subject": assessment.get("relation_to_subject", ""),
+        "status": assessment.get("status", ""),
+        "limitations": assessment.get("limitations", ""),
     }
 
 

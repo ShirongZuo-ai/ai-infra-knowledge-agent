@@ -76,6 +76,9 @@ def generate_structured_answer(
                     "market_opportunity 表示市场空间或机会，不等同于严格利润池；entry_barriers、domestic_substitution、cooperation_value 也不能统称为控制点。"
                     "scope=segment 表示该分析判断来自产业环节继承，不是目标节点的直接评估，回答中要区分。"
                     "business_value 是后端基于 assessments 计算出的商业价值评分对象；不得修改其中的 score、grade、confidence，不得重新计算分数。"
+                    "profit_pool 只能使用 graph_context.profit_pool 中后端返回的结构化结果；不得新增利润池节点，不得把 upstream_profit_pool 或 related_profit_pool 写成当前企业自身利润池。"
+                    "不得修改 value_level、scope、inherited_from、status；不得将 NVIDIA、GPU、Blackwell、Rubin 的利润直接归属于戴尔等下游企业。"
+                    "技术性能、融资、部署数量、估值或主体集中度不能单独证明高利润池；若 status 不是已验证，只能使用候选、初步判断、待验证等措辞。"
                     "不要编造不存在的实体、关系、证据、市场规模、市场份额或毛利率。"
                     "不得编造 ROI、投资收益率、未来三年准确市场份额、利润率或具体市场规模；上下文没有就必须说明信息不足。"
                     "你必须只输出一个 JSON object，不要输出 Markdown，不要输出解释文字，不要使用 ```json 代码块。"
@@ -101,6 +104,7 @@ def generate_structured_answer(
                             "只返回 answer_type、answer、profit_pool、control_points、risks、limitations。"
                             "不要返回 entities、relations、evidence、assessments。"
                             "如果 graph_context.business_value 存在，必须引用其 score、grade、confidence 组织结论，但不得改写这些数值。"
+                            "如果 graph_context.profit_pool 存在，必须保持其中 scope、inherited_from、status 语义；没有返回的利润池不得自行补充。"
                             "简单问题 answer 不超过 180 字；综合产业分析 answer 控制在 250 到 450 个汉字。"
                             "profit_pool/control_points/risks 每项不超过 30 字，最多 3 项；没有依据时返回空数组。"
                         ),

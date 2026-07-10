@@ -103,6 +103,15 @@ export interface AssessmentItem {
   summary: string;
   basis: string;
   evidence_ids: string[];
+  display_value_level?: string;
+  source_entity_id?: string;
+  source_entity_name?: string;
+  inherited_from?: string;
+  inherited_from_name?: string;
+  relation_to_subject?: string;
+  status?: string;
+  limitations?: string;
+  evidence_count?: number;
   [key: string]: unknown;
 }
 

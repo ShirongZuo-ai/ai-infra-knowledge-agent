@@ -16,7 +16,7 @@
         </header>
 
         <div v-if="contextNode" class="agent-float__context">
-          <span>当前上下文</span>
+          <span>当前图谱选中</span>
           <el-tag size="small" closable @close="contextNode = null">{{ contextNode.name }}</el-tag>
         </div>
 

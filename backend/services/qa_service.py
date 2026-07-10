@@ -61,7 +61,7 @@ PROFIT_TERMS = {"利润池", "高利润", "赚钱", "毛利", "价值"}
 CONTROL_TERMS = {"控制点", "卡点", "壁垒", "进入壁垒", "关键资源"}
 RISK_TERMS = {"风险"}
 
-PROFIT_ASSESSMENT_TYPES = {"利润池", "价值作用", "市场空间"}
+PROFIT_ASSESSMENT_TYPES = {"利润池"}
 CONTROL_ASSESSMENT_TYPES = {"控制点强度", "进入壁垒", "国产替代机会", "合作价值"}
 RISK_ASSESSMENT_TYPES = {"风险水平"}
 
@@ -98,6 +98,42 @@ def _dedupe_by_id(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return result
 
 
+def _explicit_question_nodes(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+) -> List[Dict[str, Any]]:
+    compact_question = re.sub(r"\s+", "", question).lower()
+    lower_question = question.lower()
+    matches = []
+    for node in graph.get("nodes", []):
+        raw_name = node.get("name") or ""
+        compact_name = re.sub(r"\s+", "", raw_name.lower())
+        if len(compact_name) >= 2 and compact_name in compact_question:
+            matches.append(node)
+            continue
+        for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9-]{2,}", f"{raw_name} {node.get('id') or ''}"):
+            if any(char.isdigit() for char in token) and token.lower() in lower_question:
+                matches.append(node)
+                break
+    return _dedupe_by_id(matches)
+
+
+def _segment_nodes_for_entities(
+    graph: Dict[str, List[Dict[str, Any]]],
+    nodes: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    segment_names = {node.get("segment") for node in nodes if node.get("segment")}
+    return [
+        node for node in graph.get("nodes", [])
+        if node.get("type") == "IndustrySegment"
+        and (
+            node.get("name") in segment_names
+            or node.get("segment") in segment_names
+            or node.get("id") in segment_names
+        )
+    ]
+
+
 def _has_any_term(question: str, terms: set[str]) -> bool:
     return any(term in question for term in terms)
 
@@ -118,7 +154,7 @@ def _filter_assessments(
     scoped = [
         item for item in candidates if item.get("target_entity_id") in target_node_ids
     ]
-    return scoped or candidates
+    return scoped
 
 
 def _collect_evidence_for_assessments(
@@ -168,6 +204,7 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
     edges: List[Dict[str, Any]] = []
     evidence: List[Dict[str, Any]] = []
     assessments: List[Dict[str, Any]] = []
+    nodes.extend(_explicit_question_nodes(graph, question))
 
     for keyword in keywords:
         result = search_graph(graph, keyword)
@@ -181,14 +218,17 @@ def answer_question(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Di
     evidence = _dedupe_by_id(evidence)
     assessments = _dedupe_by_id(assessments)
     nodes_by_id = {node["id"]: node for node in graph.get("nodes", [])}
+    primary_nodes = nodes[:1]
+    inherited_segments = _segment_nodes_for_entities(graph, primary_nodes)
     matched_node_ids = {node["id"] for node in nodes}
+    subject_analysis_node_ids = {node["id"] for node in primary_nodes + inherited_segments} or matched_node_ids
 
     profit_pool: List[Dict[str, Any]] = []
     control_points: List[Dict[str, Any]] = []
     risks: List[Dict[str, Any]] = []
 
     if _has_any_term(question, PROFIT_TERMS):
-        profit_pool = _filter_assessments(graph, PROFIT_ASSESSMENT_TYPES, matched_node_ids)
+        profit_pool = _filter_assessments(graph, PROFIT_ASSESSMENT_TYPES, subject_analysis_node_ids)
     if _has_any_term(question, CONTROL_TERMS):
         control_points = _filter_assessments(graph, CONTROL_ASSESSMENT_TYPES, matched_node_ids)
     if _has_any_term(question, RISK_TERMS):
