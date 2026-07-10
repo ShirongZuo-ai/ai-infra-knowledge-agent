@@ -28,6 +28,25 @@ export function formatAnswerType(type: string) {
   return ANSWER_TYPE_LABELS[type] || type || '综合分析';
 }
 
+// 按实体类型给出自然的指代词，用于推荐问题文案（这家企业/这个技术/这个产品…）。
+export function entitySubject(type: string) {
+  switch (type) {
+    case 'Company':
+      return '这家企业';
+    case 'Technology':
+      return '这个技术';
+    case 'Product':
+    case 'ProductService':
+      return '这个产品';
+    case 'IndustrySegment':
+      return '这个环节';
+    case 'PolicyStandard':
+      return '这条政策';
+    default:
+      return '它';
+  }
+}
+
 export function formatBoundaryPart(value: string | string[] | undefined) {
   if (!value) {
     return '';

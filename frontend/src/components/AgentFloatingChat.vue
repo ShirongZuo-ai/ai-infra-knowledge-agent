@@ -161,7 +161,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import AssessmentList from '@/components/AssessmentList.vue';
 import EvidenceList from '@/components/EvidenceList.vue';
 import type { AgentHistoryEntry, AgentMode, EvidenceItem, GraphNode } from '@/types/graph';
-import { compactText, formatAnswerType, formatEdgeType } from '@/utils/format';
+import { compactText, entitySubject, formatAnswerType, formatEdgeType } from '@/utils/format';
 
 const props = defineProps<{
   history: AgentHistoryEntry[];
@@ -217,7 +217,19 @@ const openDetailIndex = ref<number | null>(null);
 // 实际是把节点名拼进问题文本里一起发过去的，见 buildQuestion()。
 const contextNode = ref<GraphNode | null>(null);
 
-const examples = ['GPU 和 AI 服务器是什么关系？', '哪些环节属于高利润池？', 'AI 服务器环节有哪些控制点？'];
+// 选中实体时，示例问题跟着实体走；否则给一组通用问题。
+const examples = computed(() => {
+  const node = contextNode.value;
+  if (node) {
+    const subject = entitySubject(node.type);
+    return [
+      `关于${node.name}：${subject}为什么重要？`,
+      `关于${node.name}：它和哪些实体有上下游关系？`,
+      `关于${node.name}：相关证据在哪里？`,
+    ];
+  }
+  return ['GPU 和 AI 服务器是什么关系？', '哪些环节属于高利润池？', 'AI 服务器环节有哪些控制点？'];
+});
 
 watch(open, (value) => {
   if (value) {
@@ -269,6 +281,19 @@ function submit(raw: string) {
 function handleSubmit() {
   submit(draft.value);
 }
+
+// 供外部（实体画像的推荐问题）调用：打开面板并直接提问。
+// 传入的问题已带实体名，这里不再走 buildQuestion 二次拼接。
+function openAndAsk(question: string) {
+  open.value = true;
+  const value = question.trim();
+  if (!value) {
+    return;
+  }
+  emit('ask', value, mode.value);
+}
+
+defineExpose({ openAndAsk });
 
 function toggleDetail(index: number) {
   openDetailIndex.value = openDetailIndex.value === index ? null : index;

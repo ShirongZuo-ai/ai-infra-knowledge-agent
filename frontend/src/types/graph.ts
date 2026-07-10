@@ -65,6 +65,8 @@ export interface NodeDetailPayload {
   upstream_nodes: GraphNode[];
   downstream_nodes: GraphNode[];
   evidence: EvidenceItem[];
+  // 后端在实体有分析判断（利润池/控制点等）时会带上，前端用于画像的「分析判断」分面。
+  assessments?: AssessmentItem[];
 }
 
 export interface SearchPayload {

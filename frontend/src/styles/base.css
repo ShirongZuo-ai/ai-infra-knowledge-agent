@@ -620,6 +620,209 @@ textarea {
   padding: 0 14px 14px;
 }
 
+/* ===== 实体画像分面 ===== */
+.type-badge {
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+
+.profile-block {
+  padding: 0 14px 16px;
+}
+
+.profile-block__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #1e293b;
+}
+
+.profile-block__count {
+  margin-left: auto;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot--blue { background: var(--blue); }
+.dot--teal { background: var(--teal); }
+.dot--amber { background: var(--amber); }
+.dot--violet { background: var(--violet); }
+.dot--danger { background: var(--danger); }
+.dot--muted { background: #94a3b8; }
+
+/* 推荐问题 */
+.profile-block--ask {
+  padding-top: 6px;
+}
+
+.ask-chips {
+  display: grid;
+  gap: 8px;
+}
+
+.ask-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dbe7ff;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f6faff, #eef4ff);
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.ask-chip > span {
+  flex: 1 1 auto;
+}
+
+.ask-chip__icon {
+  flex: 0 0 auto;
+  font-size: 15px;
+}
+
+.ask-chip__arrow {
+  flex: 0 0 auto;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.ask-chip:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 14px rgb(37 99 235 / 16%);
+  transform: translateY(-1px);
+}
+
+.ask-chip:hover .ask-chip__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 关联实体 chips */
+.neighbor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neighbor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background 0.14s ease;
+}
+
+.neighbor-chip:hover {
+  border-color: var(--blue);
+  background: #f5f9ff;
+}
+
+.neighbor-chip__name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neighbor-chip__rel {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 分析判断 */
+.assess-list {
+  display: grid;
+  gap: 8px;
+}
+
+.assess-card {
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.assess-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assess-card__head strong {
+  font-size: 13px;
+}
+
+.assess-card__head em {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.level--high { background: #eef2ff; color: #1d4ed8; }
+.level--mid { background: #fffbeb; color: #b45309; }
+.level--low { background: #f1f5f9; color: #64748b; }
+
+.assess-card p {
+  margin: 6px 0 0;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.profile-more {
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--blue);
+  font-size: 13px;
+  cursor: pointer;
+}
+
 .relation-list,
 .evidence-list {
   display: grid;
@@ -1017,7 +1220,8 @@ textarea {
   .workspace-right {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* 右栏现在只有实体画像一个面板（问答已改为悬浮窗），窄屏铺满整行，避免右半留白 */
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     overflow: visible;
     padding-right: 0;

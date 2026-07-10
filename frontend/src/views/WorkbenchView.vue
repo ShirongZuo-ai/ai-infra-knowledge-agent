@@ -68,11 +68,18 @@
         </section>
 
         <section class="workspace-right">
-          <NodeDetailPanel :node="selectedNode" :detail="nodeDetail" :loading="detailLoading" />
+          <NodeDetailPanel
+            :node="selectedNode"
+            :detail="nodeDetail"
+            :loading="detailLoading"
+            @ask="handleProfileAsk"
+            @select-node="selectNode"
+          />
         </section>
       </section>
 
       <AgentFloatingChat
+        ref="chatRef"
         :history="agentHistory"
         :loading="asking"
         :selected-node="selectedNode"
@@ -103,6 +110,12 @@ import SearchCommand from '@/components/SearchCommand.vue';
 import { useGraphWorkbench } from '@/composables/useGraphWorkbench';
 
 const activeMainTab = ref('map');
+const chatRef = ref<InstanceType<typeof AgentFloatingChat> | null>(null);
+
+// 实体画像里点「推荐问题」→ 打开右下角问答并直接提问。
+function handleProfileAsk(question: string) {
+  chatRef.value?.openAndAsk(question);
+}
 
 const {
   loading,

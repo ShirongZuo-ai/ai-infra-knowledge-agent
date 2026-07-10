@@ -2,72 +2,146 @@
   <aside class="detail-panel">
     <div class="panel-title">
       <div>
-        <span class="eyebrow">节点详情</span>
-        <h2>{{ node?.name || '未选择节点' }}</h2>
+        <span class="eyebrow">实体画像</span>
+        <h2>{{ node?.name || '未选择实体' }}</h2>
       </div>
-      <el-tag v-if="node" effect="dark">{{ formatNodeType(node.type) }}</el-tag>
+      <el-tag
+        v-if="node"
+        effect="dark"
+        class="type-badge"
+        :color="typeColor(node.type)"
+      >
+        {{ formatNodeType(node.type) }}
+      </el-tag>
     </div>
 
     <el-skeleton v-if="loading" :rows="8" animated />
-    <el-empty v-else-if="!detail" :image-size="80" description="请选择左侧或图谱中的节点" />
+    <el-empty v-else-if="!detail" :image-size="80" description="请选择左侧或图谱中的实体" />
 
     <template v-else>
-      <div class="detail-panel__section">
-        <p class="detail-panel__summary">
-          {{ compactText(detail.node.summary || detail.node.description) }}
-        </p>
-        <div class="meta-grid">
-          <div>
-            <span>层级</span>
-            <strong>{{ detail.node.layer || '未标注' }}</strong>
-          </div>
-          <div>
-            <span>环节</span>
-            <strong>{{ detail.node.segment || '未标注' }}</strong>
-          </div>
-          <div>
-            <span>上游</span>
-            <strong>{{ detail.upstream_nodes.length }}</strong>
-          </div>
-          <div>
-            <span>下游</span>
-            <strong>{{ detail.downstream_nodes.length }}</strong>
-          </div>
+      <p class="detail-panel__summary">
+        {{ compactText(detail.node.summary || detail.node.description) }}
+      </p>
+
+      <div class="meta-grid">
+        <div>
+          <span>层级</span>
+          <strong>{{ detail.node.layer || '未标注' }}</strong>
+        </div>
+        <div>
+          <span>环节</span>
+          <strong>{{ detail.node.segment || '未标注' }}</strong>
+        </div>
+        <div>
+          <span>上游</span>
+          <strong>{{ detail.upstream_nodes.length }}</strong>
+        </div>
+        <div>
+          <span>下游</span>
+          <strong>{{ detail.downstream_nodes.length }}</strong>
         </div>
       </div>
 
-      <el-tabs v-model="activeTab" class="compact-tabs">
-        <el-tab-pane label="关系" name="relations">
-          <div class="relation-list">
-            <article v-for="edge in detail.related_edges" :key="edge.id" class="relation-card">
-              <header>
-                <el-tag size="small">{{ formatEdgeType(edge.type, edge.name) }}</el-tag>
-                <span>可信度 {{ formatScore(edge.confidence) }}</span>
-              </header>
-              <div class="relation-card__path">
-                <strong>{{ resolveEndpointName(edge.source) }}</strong>
-                <span>-></span>
-                <strong>{{ resolveEndpointName(edge.target) }}</strong>
-              </div>
-              <p>{{ compactText(edge.summary || edge.description) }}</p>
-            </article>
-            <el-empty v-if="detail.related_edges.length === 0" :image-size="56" description="暂无关系" />
+      <!-- 推荐问题：点击直接进入右下角问答，且已带上当前实体 -->
+      <section class="profile-block profile-block--ask">
+        <header class="profile-block__head">
+          <span class="dot dot--blue" />
+          推荐问题
+        </header>
+        <div class="ask-chips">
+          <button
+            v-for="item in recommendedQuestions"
+            :key="item.key"
+            type="button"
+            class="ask-chip"
+            @click="$emit('ask', item.question)"
+          >
+            <el-icon class="ask-chip__icon"><ChatLineRound /></el-icon>
+            <span>{{ item.label }}</span>
+            <el-icon class="ask-chip__arrow"><Right /></el-icon>
+          </button>
+        </div>
+      </section>
+
+      <!-- 关联实体分面：相关技术 / 产品服务 / 产业环节 / 相关企业 / 投资合作 -->
+      <section
+        v-for="group in neighborGroups"
+        :key="group.key"
+        class="profile-block"
+      >
+        <header class="profile-block__head">
+          <span class="dot" :class="`dot--${group.dot}`" />
+          {{ group.label }}
+          <span class="profile-block__count">{{ group.items.length }}</span>
+        </header>
+        <div class="neighbor-chips">
+          <button
+            v-for="item in group.items"
+            :key="item.node.id"
+            type="button"
+            class="neighbor-chip"
+            :title="`${item.node.name} · ${item.relationLabel}`"
+            @click="$emit('selectNode', item.node.id)"
+          >
+            <span class="neighbor-chip__name">{{ item.node.name }}</span>
+            <span class="neighbor-chip__rel">
+              {{ item.direction === 'out' ? '→' : '←' }} {{ item.relationLabel }}
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 分析判断（利润池 / 控制点强度 等） -->
+      <section v-if="assessments.length" class="profile-block">
+        <header class="profile-block__head">
+          <span class="dot dot--amber" />
+          分析判断
+          <span class="profile-block__count">{{ assessments.length }}</span>
+        </header>
+        <div class="assess-list">
+          <div v-for="item in assessments" :key="item.id" class="assess-card">
+            <div class="assess-card__head">
+              <strong>{{ item.type || '分析判断' }}</strong>
+              <em :class="valueLevelClass(item.value_level)">{{ item.value_level || '待确认' }}</em>
+            </div>
+            <p>{{ compactText(item.summary || item.basis) }}</p>
           </div>
-        </el-tab-pane>
-        <el-tab-pane label="证据" name="evidence">
-          <EvidenceList :evidence="detail.evidence" />
-        </el-tab-pane>
-      </el-tabs>
+        </div>
+      </section>
+
+      <!-- 证据来源 -->
+      <section class="profile-block">
+        <header class="profile-block__head">
+          <span class="dot dot--teal" />
+          证据来源
+          <span class="profile-block__count">{{ detail.evidence.length }}</span>
+        </header>
+        <EvidenceList :evidence="detail.evidence.slice(0, evidenceLimit)" />
+        <el-empty
+          v-if="detail.evidence.length === 0"
+          :image-size="48"
+          description="暂无证据"
+        />
+        <button
+          v-if="detail.evidence.length > evidenceLimit"
+          type="button"
+          class="profile-more"
+          @click="evidenceLimit = detail.evidence.length"
+        >
+          展开剩余 {{ detail.evidence.length - evidenceLimit }} 条证据 ▼
+        </button>
+      </section>
     </template>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ChatLineRound, Right } from '@element-plus/icons-vue';
+import { computed, ref, watch } from 'vue';
 
 import EvidenceList from '@/components/EvidenceList.vue';
-import type { GraphNode, NodeDetailPayload } from '@/types/graph';
-import { compactText, formatEdgeType, formatNodeType, formatScore } from '@/utils/format';
+import type { AssessmentItem, GraphNode, NodeDetailPayload } from '@/types/graph';
+import { compactText, entitySubject, formatEdgeType, formatNodeType } from '@/utils/format';
 
 const props = defineProps<{
   node: GraphNode | null;
@@ -75,22 +149,158 @@ const props = defineProps<{
   loading: boolean;
 }>();
 
-const activeTab = ref('relations');
+defineEmits<{
+  ask: [question: string];
+  selectNode: [nodeId: string];
+}>();
 
-function resolveEndpointName(nodeId: string) {
+const EVIDENCE_LIMIT = 4;
+const evidenceLimit = ref(EVIDENCE_LIMIT);
+
+// 换实体时收起证据，避免上一实体的展开状态串味。
+watch(
+  () => props.node?.id,
+  () => {
+    evidenceLimit.value = EVIDENCE_LIMIT;
+  },
+);
+
+const TYPE_COLORS: Record<string, string> = {
+  Company: '#d97706',
+  Technology: '#7c3aed',
+  ProductService: '#2563eb',
+  Product: '#2563eb',
+  IndustrySegment: '#059669',
+  PolicyStandard: '#dc2626',
+};
+
+function typeColor(type: string) {
+  return TYPE_COLORS[type] || '#475569';
+}
+
+const INVEST_COOP_TYPES = new Set(['INVESTS_IN', 'PARTNERS_WITH']);
+const INVEST_COOP_NAME = /投资|合作/;
+
+interface NeighborItem {
+  node: GraphNode;
+  relationLabel: string;
+  direction: 'out' | 'in';
+}
+
+interface NeighborGroup {
+  key: string;
+  label: string;
+  dot: string;
+  items: NeighborItem[];
+}
+
+// 按「关联对象类型 / 关系性质」把邻居拆成画像分面。
+const neighborGroups = computed<NeighborGroup[]>(() => {
   const detail = props.detail;
   if (!detail) {
-    return nodeId;
+    return [];
   }
 
-  if (detail.node.id === nodeId) {
-    return detail.node.name || nodeId;
+  const nodeMap: Record<string, GraphNode> = {};
+  for (const item of [detail.node, ...detail.upstream_nodes, ...detail.downstream_nodes]) {
+    if (item) {
+      nodeMap[item.id] = item;
+    }
   }
 
-  const relatedNode = [...detail.upstream_nodes, ...detail.downstream_nodes].find(
-    (node) => node.id === nodeId,
-  );
+  const groups: Record<string, NeighborGroup & { seen: Set<string> }> = {
+    tech: { key: 'tech', label: '相关技术', dot: 'violet', items: [], seen: new Set() },
+    product: { key: 'product', label: '产品与服务', dot: 'blue', items: [], seen: new Set() },
+    segment: { key: 'segment', label: '相关产业环节', dot: 'teal', items: [], seen: new Set() },
+    company: { key: 'company', label: '相关企业', dot: 'amber', items: [], seen: new Set() },
+    invest: { key: 'invest', label: '投资与合作', dot: 'danger', items: [], seen: new Set() },
+    other: { key: 'other', label: '其他关联', dot: 'muted', items: [], seen: new Set() },
+  };
 
-  return relatedNode?.name || nodeId;
+  for (const edge of detail.related_edges) {
+    const selfId = detail.node.id;
+    const otherId = edge.source === selfId ? edge.target : edge.source;
+    const otherNode = nodeMap[otherId];
+    if (!otherNode) {
+      continue;
+    }
+
+    const isInvestCoop =
+      INVEST_COOP_TYPES.has(edge.type) || INVEST_COOP_NAME.test(edge.name || '');
+    let bucket = groups.other;
+    if (isInvestCoop) {
+      bucket = groups.invest;
+    } else if (otherNode.type === 'Technology') {
+      bucket = groups.tech;
+    } else if (otherNode.type === 'ProductService' || otherNode.type === 'Product') {
+      bucket = groups.product;
+    } else if (otherNode.type === 'IndustrySegment') {
+      bucket = groups.segment;
+    } else if (otherNode.type === 'Company') {
+      bucket = groups.company;
+    }
+
+    if (bucket.seen.has(otherNode.id)) {
+      continue;
+    }
+    bucket.seen.add(otherNode.id);
+    bucket.items.push({
+      node: otherNode,
+      relationLabel: formatEdgeType(edge.type, edge.name),
+      direction: edge.source === selfId ? 'out' : 'in',
+    });
+  }
+
+  return Object.values(groups).filter((group) => group.items.length > 0);
+});
+
+const assessments = computed<AssessmentItem[]>(() => props.detail?.assessments || []);
+
+interface Recommended {
+  key: string;
+  label: string;
+  question: string;
+}
+
+// 三条推荐问题随实体类型/名称动态生成，点击后带着实体名进入问答。
+const recommendedQuestions = computed<Recommended[]>(() => {
+  const node = props.node;
+  if (!node) {
+    return [];
+  }
+  const subject = entitySubject(node.type);
+  const relLabel =
+    node.type === 'Company'
+      ? '它和哪些技术、产品有关？'
+      : node.type === 'IndustrySegment'
+        ? '这个环节有哪些企业和技术？'
+        : '它和哪些实体有关？';
+  return [
+    {
+      key: 'why',
+      label: `${subject}为什么重要？`,
+      question: `关于${node.name}：${subject}为什么重要？在 AI 基建产业链里处于什么位置？`,
+    },
+    {
+      key: 'relation',
+      label: relLabel,
+      question: `关于${node.name}：${relLabel}上下游关系是什么？`,
+    },
+    {
+      key: 'evidence',
+      label: '相关证据在哪里？',
+      question: `关于${node.name}：相关的证据和资料来源有哪些？`,
+    },
+  ];
+});
+
+function valueLevelClass(level: string) {
+  if (['高', '强', '很强'].some((k) => level?.includes(k))) {
+    return 'level--high';
+  }
+  if (['低', '弱'].some((k) => level?.includes(k))) {
+    return 'level--low';
+  }
+  return 'level--mid';
 }
 </script>
