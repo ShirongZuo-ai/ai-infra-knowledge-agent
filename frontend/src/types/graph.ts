@@ -121,6 +121,7 @@ export type AgentAnswerType =
   | 'relation_query'
   | 'evidence_query'
   | 'industry_structure'
+  | '综合产业分析'
   | 'profit_pool_analysis'
   | 'control_point_analysis'
   | 'risk_analysis'
@@ -130,6 +131,7 @@ export type AgentMode = 'rules' | 'deepseek';
 
 export interface AgentPayload {
   question: string;
+  mode?: 'deepseek' | 'rules' | 'rules_fallback' | string;
   answer_type: AgentAnswerType;
   answer: string;
   industry_boundary: IndustryBoundary;
@@ -139,19 +141,22 @@ export interface AgentPayload {
   assessments: AssessmentItem[];
   profit_pool: AssessmentItem[];
   control_points: AssessmentItem[];
+  market_opportunity?: AssessmentItem[];
+  entry_barriers?: AssessmentItem[];
+  domestic_substitution?: AssessmentItem[];
+  cooperation_value?: AssessmentItem[];
   risks: AssessmentItem[];
+  analysis_dimensions?: {
+    positioning: boolean;
+    upstream_downstream: boolean;
+    evidence_supported: boolean;
+    profit_pool_supported: boolean;
+    control_point_supported: boolean;
+    market_opportunity_supported?: boolean;
+    entry_barrier_supported?: boolean;
+  };
   limitations: string;
-  // 后端在 DeepSeek 路径会回传实际使用的引擎："deepseek" 或回退时的 "rules_fallback"。
-  mode?: string;
 }
-
-// DeepSeek 成功时结构与 AgentPayload 对齐；但调用失败回退时后端只返回
-// qa_service 的简单结构（question/keywords/answer/matched_nodes/matched_edges/evidence + mode/limitations），
-// 缺 answer_type/entities/relations/profit_pool 等字段，所以这里统一放宽为可选，交给前端 normalize 兜底。
-export type RawAgentPayload = Partial<AgentPayload> & {
-  matched_nodes?: GraphNode[];
-  matched_edges?: GraphEdge[];
-};
 
 export interface AgentHistoryEntry {
   question: string;

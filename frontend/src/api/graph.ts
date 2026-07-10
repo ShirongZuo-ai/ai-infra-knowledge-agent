@@ -5,7 +5,6 @@ import type {
   GraphPayload,
   HealthPayload,
   NodeDetailPayload,
-  RawAgentPayload,
   SearchPayload,
 } from '@/types/graph';
 
@@ -32,18 +31,10 @@ export function askQuestion(question: string) {
   });
 }
 
-export function askAgent(question: string) {
+// 问答统一走 /api/agent：mode 为 rules / deepseek，两种模式（含 deepseek 失败回退）都返回富结构。
+export function askAgent(question: string, mode = 'deepseek') {
   return request<AgentPayload>('/api/agent', {
     method: 'POST',
-    body: JSON.stringify({ question }),
-  });
-}
-
-// DeepSeek 智能分析：走 /api/ask 的 deepseek 模式。成功返回富结构（同 AgentPayload），
-// 失败时后端会回退成简单结构，所以用 RawAgentPayload 承接，由 composable 做 normalize。
-export function askDeepseek(question: string) {
-  return request<RawAgentPayload>('/api/ask', {
-    method: 'POST',
-    body: JSON.stringify({ question, mode: 'deepseek' }),
+    body: JSON.stringify({ question, mode }),
   });
 }

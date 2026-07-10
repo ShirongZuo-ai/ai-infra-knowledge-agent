@@ -1,16 +1,13 @@
 import { computed, ref } from 'vue';
 
-import { askAgent, askDeepseek, getGraph, getHealth, getNodeDetail, searchGraph } from '@/api/graph';
+import { askAgent, getGraph, getHealth, getNodeDetail, searchGraph } from '@/api/graph';
 import type {
   AgentHistoryEntry,
   AgentMode,
-  AgentPayload,
   GraphNode,
   GraphPayload,
   HealthPayload,
-  IndustryBoundary,
   NodeDetailPayload,
-  RawAgentPayload,
   SearchPayload,
 } from '@/types/graph';
 import { groupByLayer } from '@/utils/graph';
@@ -20,39 +17,6 @@ const EMPTY_GRAPH: GraphPayload = {
   edges: [],
   evidence: [],
 };
-
-const EMPTY_BOUNDARY: IndustryBoundary = {
-  industry: 'AI基建',
-  layer: [],
-  segment: [],
-  entity_type: [],
-  industry_chain: '',
-  industry_segment: [],
-  technology: [],
-  product_service: [],
-  company: [],
-};
-
-// DeepSeek 回退时后端只给简单结构（缺 entities/relations/profit_pool 等），
-// 这里补齐所有数组字段，避免富界面在 .length / .slice 上崩溃；
-// entities/relations 缺失时退回 matched_nodes/matched_edges。
-function normalizeAgentResult(raw: RawAgentPayload): AgentPayload {
-  return {
-    question: raw.question ?? '',
-    answer_type: raw.answer_type ?? '',
-    answer: raw.answer ?? '',
-    industry_boundary: raw.industry_boundary ?? EMPTY_BOUNDARY,
-    entities: raw.entities ?? raw.matched_nodes ?? [],
-    relations: raw.relations ?? raw.matched_edges ?? [],
-    evidence: raw.evidence ?? [],
-    assessments: raw.assessments ?? [],
-    profit_pool: raw.profit_pool ?? [],
-    control_points: raw.control_points ?? [],
-    risks: raw.risks ?? [],
-    limitations: raw.limitations ?? '',
-    mode: raw.mode,
-  };
-}
 
 export function useGraphWorkbench() {
   const loading = ref(false);
@@ -137,8 +101,9 @@ export function useGraphWorkbench() {
 
     asking.value = true;
     try {
-      const raw = mode === 'deepseek' ? await askDeepseek(value) : await askAgent(value);
-      agentHistory.value.push({ question: value, mode, result: normalizeAgentResult(raw) });
+      // /api/agent 两种模式（含 deepseek 失败回退）都返回富结构，result.mode 标记实际引擎。
+      const result = await askAgent(value, mode);
+      agentHistory.value.push({ question: value, mode, result });
     } finally {
       asking.value = false;
     }

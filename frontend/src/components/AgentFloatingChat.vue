@@ -67,6 +67,42 @@
                   />
                 </template>
 
+                <template v-if="entry.result.entry_barriers?.length">
+                  <el-divider content-position="left">进入壁垒</el-divider>
+                  <AssessmentList
+                    :items="entry.result.entry_barriers"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.market_opportunity?.length">
+                  <el-divider content-position="left">市场空间</el-divider>
+                  <AssessmentList
+                    :items="entry.result.market_opportunity"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.domestic_substitution?.length">
+                  <el-divider content-position="left">国产替代</el-divider>
+                  <AssessmentList
+                    :items="entry.result.domestic_substitution"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.cooperation_value?.length">
+                  <el-divider content-position="left">合作价值</el-divider>
+                  <AssessmentList
+                    :items="entry.result.cooperation_value"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
                 <template v-if="entry.result.risks.length">
                   <el-divider content-position="left">风险</el-divider>
                   <AssessmentList
@@ -324,7 +360,25 @@ function resolveNodeName(entry: AgentHistoryEntry, nodeId: string) {
 }
 
 function showGenericAssessments(entry: AgentHistoryEntry) {
-  const { assessments, profit_pool, control_points, risks } = entry.result;
-  return assessments.length > 0 && !profit_pool.length && !control_points.length && !risks.length;
+  const {
+    assessments,
+    profit_pool,
+    control_points,
+    market_opportunity,
+    entry_barriers,
+    domestic_substitution,
+    cooperation_value,
+    risks,
+  } = entry.result;
+  return (
+    assessments.length > 0 &&
+    !profit_pool.length &&
+    !control_points.length &&
+    !(market_opportunity?.length) &&
+    !(entry_barriers?.length) &&
+    !(domestic_substitution?.length) &&
+    !(cooperation_value?.length) &&
+    !risks.length
+  );
 }
 </script>
