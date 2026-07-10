@@ -16,7 +16,7 @@
         </header>
 
         <div v-if="contextNode" class="agent-float__context">
-          <span>当前上下文</span>
+          <span>当前图谱选中</span>
           <el-tag size="small" closable @close="contextNode = null">{{ contextNode.name }}</el-tag>
         </div>
 
@@ -47,7 +47,107 @@
               </button>
 
               <div v-if="isDetailOpen(index)" class="agent-float__detail">
-                <template v-if="entry.result.profit_pool.length">
+                <template v-if="entry.result.business_value">
+                  <el-divider content-position="left">商业价值分析</el-divider>
+                  <article class="business-value-card">
+                    <header class="business-value-card__summary">
+                      <div class="business-value-card__score">
+                        <span class="business-value-card__label">综合商业价值</span>
+                        <strong>{{ entry.result.business_value.score }}<small>/100</small></strong>
+                      </div>
+                      <div class="business-value-card__badges">
+                        <el-tag size="small" type="success">等级 {{ entry.result.business_value.grade }}</el-tag>
+                        <el-tag size="small" effect="plain">置信度 {{ entry.result.business_value.confidence }}</el-tag>
+                        <el-tag size="small" effect="plain">{{ businessScopeLabel(entry.result.business_value.scope) }}</el-tag>
+                      </div>
+                    </header>
+                    <p v-if="entry.result.business_value.summary">{{ entry.result.business_value.summary }}</p>
+
+                    <div v-if="entry.result.business_value.strengths.length" class="business-value-card__section">
+                      <span>价值来源</span>
+                      <el-tag v-for="item in entry.result.business_value.strengths" :key="item" size="small" effect="plain">
+                        {{ item }}
+                      </el-tag>
+                    </div>
+
+                    <div v-if="entry.result.business_value.risks.length" class="business-value-card__section">
+                      <span>主要风险</span>
+                      <el-tag v-for="item in entry.result.business_value.risks" :key="item" size="small" type="warning" effect="plain">
+                        {{ item }}
+                      </el-tag>
+                    </div>
+
+                    <p v-if="entry.result.business_value.recommendation" class="business-value-card__recommendation">
+                      建议：{{ entry.result.business_value.recommendation }}
+                    </p>
+
+                    <div v-if="entry.result.business_value.core_dimensions?.length" class="business-value-card__dimensions">
+                      <h3>四项核心分析</h3>
+                      <article
+                        v-for="dimension in entry.result.business_value.core_dimensions"
+                        :key="dimension.dimension_key"
+                        class="business-dimension-card"
+                        :class="{ 'business-dimension-card--risk': dimension.dimension_key === 'risks' }"
+                      >
+                        <header>
+                          <strong>{{ dimension.label }}</strong>
+                          <div class="business-dimension-card__tags">
+                            <el-tag size="small" :type="dimensionTagType(dimension)" effect="plain">
+                              {{ dimension.value_level || dimensionScoreText(dimension) }}
+                            </el-tag>
+                            <el-tag size="small" effect="plain">{{ dimension.status || '初步判断' }}</el-tag>
+                          </div>
+                        </header>
+                        <p v-if="dimension.summary">{{ dimension.summary }}</p>
+                        <p v-if="dimension.basis" class="business-dimension-card__basis">依据：{{ dimension.basis }}</p>
+                        <footer>
+                          <span>{{ sourceScopeLabel(dimension.source_scope) }}</span>
+                          <span>证据 {{ dimension.evidence_count ?? dimension.evidence_ids?.length ?? 0 }}</span>
+                          <span v-if="dimension.inherited_from?.length">继承自：{{ dimension.inherited_from.join('、') }}</span>
+                        </footer>
+                        <p v-if="dimension.limitations" class="business-dimension-card__limitations">
+                          {{ dimension.limitations }}
+                        </p>
+                      </article>
+                    </div>
+
+                    <details v-if="entry.result.business_value.auxiliary_dimensions?.length" class="business-value-card__details">
+                      <summary>辅助维度</summary>
+                      <div class="business-value-card__aux-grid">
+                        <article
+                          v-for="dimension in entry.result.business_value.auxiliary_dimensions"
+                          :key="dimension.dimension_key"
+                          class="business-dimension-card business-dimension-card--aux"
+                        >
+                          <header>
+                            <strong>{{ dimension.label }}</strong>
+                            <el-tag size="small" effect="plain">{{ dimension.value_level || dimensionScoreText(dimension) }}</el-tag>
+                          </header>
+                          <p v-if="dimension.summary">{{ dimension.summary }}</p>
+                          <footer>
+                            <span>{{ sourceScopeLabel(dimension.source_scope) }}</span>
+                            <span>证据 {{ dimension.evidence_count ?? dimension.evidence_ids?.length ?? 0 }}</span>
+                          </footer>
+                        </article>
+                      </div>
+                    </details>
+
+                    <footer class="business-value-card__meta">
+                      <span v-if="entry.result.business_value.inherited_from.length">
+                        继承来源：{{ entry.result.business_value.inherited_from.join('、') }}
+                      </span>
+                      <span>Assessment {{ entry.result.business_value.assessment_count || 0 }}</span>
+                      <span>Evidence {{ entry.result.business_value.evidence_count || entry.result.business_value.evidence_ids?.length || 0 }}</span>
+                    </footer>
+
+                    <details v-if="entry.result.business_value.limitations" class="business-value-card__details">
+                      <summary>局限说明</summary>
+                      <p class="business-value-card__limitations">{{ entry.result.business_value.limitations }}</p>
+                    </details>
+                  </article>
+                </template>
+
+                <template v-if="!entry.result.business_value && entry.result.profit_pool.length">
                   <el-divider content-position="left">利润池</el-divider>
                   <AssessmentList
                     :items="entry.result.profit_pool"
@@ -56,7 +156,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.control_points.length">
+                <template v-if="!entry.result.business_value && entry.result.control_points.length">
                   <el-divider content-position="left">控制点</el-divider>
                   <AssessmentList
                     :items="entry.result.control_points"
@@ -65,7 +165,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.entry_barriers?.length">
+                <template v-if="!entry.result.business_value && entry.result.entry_barriers?.length">
                   <el-divider content-position="left">进入壁垒</el-divider>
                   <AssessmentList
                     :items="entry.result.entry_barriers"
@@ -74,7 +174,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.market_opportunity?.length">
+                <template v-if="!entry.result.business_value && entry.result.market_opportunity?.length">
                   <el-divider content-position="left">市场空间</el-divider>
                   <AssessmentList
                     :items="entry.result.market_opportunity"
@@ -83,7 +183,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.domestic_substitution?.length">
+                <template v-if="!entry.result.business_value && entry.result.domestic_substitution?.length">
                   <el-divider content-position="left">国产替代</el-divider>
                   <AssessmentList
                     :items="entry.result.domestic_substitution"
@@ -92,7 +192,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.cooperation_value?.length">
+                <template v-if="!entry.result.business_value && entry.result.cooperation_value?.length">
                   <el-divider content-position="left">合作价值</el-divider>
                   <AssessmentList
                     :items="entry.result.cooperation_value"
@@ -101,7 +201,7 @@
                   />
                 </template>
 
-                <template v-if="entry.result.risks.length">
+                <template v-if="!entry.result.business_value && entry.result.risks.length">
                   <el-divider content-position="left">风险</el-divider>
                   <AssessmentList
                     :items="entry.result.risks"
@@ -189,7 +289,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 
 import AssessmentList from '@/components/AssessmentList.vue';
 import EvidenceList from '@/components/EvidenceList.vue';
-import type { AgentHistoryEntry, EvidenceItem, GraphNode } from '@/types/graph';
+import type { AgentHistoryEntry, BusinessValueDimension, EvidenceItem, GraphNode } from '@/types/graph';
 import { compactText, entitySubject, formatAnswerType, formatEdgeType } from '@/utils/format';
 
 const props = defineProps<{
@@ -281,10 +381,36 @@ function buildQuestion(raw: string) {
   if (!trimmed) {
     return '';
   }
-  if (contextNode.value && !trimmed.includes(contextNode.value.name)) {
+  if (contextNode.value && shouldUseContextSubject(trimmed)) {
     return `关于${contextNode.value.name}：${trimmed}`;
   }
   return trimmed;
+}
+
+function shouldUseContextSubject(question: string) {
+  const compact = question.replace(/\s+/g, '');
+  if (!contextNode.value || compact.includes(contextNode.value.name.replace(/\s+/g, ''))) {
+    return false;
+  }
+  const hasExplicitAsciiEntity = /[A-Za-z][A-Za-z0-9-]{1,}/.test(question);
+  const explicitTerms = [
+    'AI芯片',
+    'GPU',
+    'HBM',
+    'CUDA',
+    'AI服务器',
+    '数据中心',
+    '智算中心',
+    '云算力',
+    '大模型',
+    '液冷',
+    '浪潮信息',
+    'NVIDIA',
+  ];
+  if (hasExplicitAsciiEntity || explicitTerms.some((term) => compact.includes(term))) {
+    return false;
+  }
+  return /^(它|其|该|这个|这|商业价值|价值|风险|控制点|利润池|值得|值不值得|未来|ROI|投资回报)/.test(compact);
 }
 
 function submit(raw: string) {
@@ -362,5 +488,55 @@ function showGenericAssessments(entry: AgentHistoryEntry) {
     !(cooperation_value?.length) &&
     !risks.length
   );
+}
+
+function businessScopeLabel(scope: string) {
+  if (scope === 'entity') {
+    return '节点直接评估';
+  }
+  if (scope === 'segment') {
+    return '继承产业环节';
+  }
+  return '评估范围待确认';
+}
+
+function sourceScopeLabel(scope?: string) {
+  if (scope === 'entity') {
+    return '节点直接评估';
+  }
+  if (scope === 'segment') {
+    return '继承产业环节';
+  }
+  return '来源待验证';
+}
+
+function dimensionScoreText(dimension: BusinessValueDimension) {
+  if (typeof dimension.normalized_score === 'number') {
+    return `${dimension.normalized_score}`;
+  }
+  if (typeof dimension.score === 'number') {
+    return `${dimension.score}`;
+  }
+  return '待验证';
+}
+
+function dimensionTagType(dimension: BusinessValueDimension): 'success' | 'warning' | 'danger' | 'info' {
+  const score = dimension.normalized_score ?? dimension.score;
+  if (dimension.dimension_key === 'risks') {
+    if (typeof score === 'number' && score >= 70) {
+      return 'danger';
+    }
+    if (typeof score === 'number' && score >= 55) {
+      return 'warning';
+    }
+    return 'info';
+  }
+  if (typeof score === 'number' && score >= 70) {
+    return 'success';
+  }
+  if (typeof score === 'number' && score >= 55) {
+    return 'warning';
+  }
+  return 'info';
 }
 </script>

@@ -2,16 +2,21 @@
   <div class="assessment-list">
     <article v-for="item in items" :key="item.id" class="assessment-card">
       <header>
-        <strong>{{ resolveTargetName(item.target_entity_id) }}</strong>
+        <strong>{{ resolveAssessmentSubject(item) }}</strong>
         <div class="assessment-card__tags">
           <el-tag size="small" effect="plain">{{ item.type }}</el-tag>
           <el-tag size="small" :type="levelTagType(item.value_level)" effect="dark">
-            {{ item.value_level || '待确认' }}
+            {{ item.display_value_level || item.value_level || '待确认' }}
           </el-tag>
+          <el-tag v-if="item.status" size="small" effect="plain">{{ item.status }}</el-tag>
         </div>
       </header>
       <p>{{ compactText(item.summary) }}</p>
       <p v-if="item.basis" class="assessment-card__basis">依据：{{ item.basis }}</p>
+      <p v-if="item.inherited_from_name || item.inherited_from" class="assessment-card__basis">
+        继承来源：{{ item.inherited_from_name || resolveTargetName(item.inherited_from || '') }}
+      </p>
+      <p v-if="item.limitations" class="assessment-card__basis">局限：{{ item.limitations }}</p>
 
       <div v-if="resolveEvidence(item).length" class="assessment-card__evidence">
         <span>依据来源：</span>
@@ -43,6 +48,10 @@ const props = defineProps<{
 
 function resolveTargetName(targetId: string) {
   return props.nodesById?.[targetId]?.name || targetId;
+}
+
+function resolveAssessmentSubject(item: AssessmentItem) {
+  return item.source_entity_name || resolveTargetName(item.target_entity_id);
 }
 
 function resolveEvidence(item: AssessmentItem): EvidenceItem[] {
