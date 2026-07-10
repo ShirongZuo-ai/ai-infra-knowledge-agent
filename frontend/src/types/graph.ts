@@ -124,6 +124,8 @@ export type AgentAnswerType =
   | 'risk_analysis'
   | string;
 
+export type AgentMode = 'rules' | 'deepseek';
+
 export interface AgentPayload {
   question: string;
   answer_type: AgentAnswerType;
@@ -137,10 +139,21 @@ export interface AgentPayload {
   control_points: AssessmentItem[];
   risks: AssessmentItem[];
   limitations: string;
+  // 后端在 DeepSeek 路径会回传实际使用的引擎："deepseek" 或回退时的 "rules_fallback"。
+  mode?: string;
 }
+
+// DeepSeek 成功时结构与 AgentPayload 对齐；但调用失败回退时后端只返回
+// qa_service 的简单结构（question/keywords/answer/matched_nodes/matched_edges/evidence + mode/limitations），
+// 缺 answer_type/entities/relations/profit_pool 等字段，所以这里统一放宽为可选，交给前端 normalize 兜底。
+export type RawAgentPayload = Partial<AgentPayload> & {
+  matched_nodes?: GraphNode[];
+  matched_edges?: GraphEdge[];
+};
 
 export interface AgentHistoryEntry {
   question: string;
+  mode: AgentMode;
   result: AgentPayload;
 }
 

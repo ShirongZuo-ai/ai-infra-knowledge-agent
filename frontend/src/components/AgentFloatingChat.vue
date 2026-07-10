@@ -8,7 +8,9 @@
             <h2>产业链问答</h2>
           </div>
           <div class="agent-float__header-actions">
-            <el-tag effect="plain" size="small">规则版</el-tag>
+            <el-tag effect="plain" size="small" :type="mode === 'deepseek' ? 'success' : 'info'">
+              {{ mode === 'deepseek' ? 'DeepSeek' : '规则版' }}
+            </el-tag>
             <button type="button" class="agent-float__close" @click="open = false">
               <el-icon><Close /></el-icon>
             </button>
@@ -35,6 +37,9 @@
               <div class="agent-answer__meta">
                 <el-tag size="small" type="primary" effect="plain">
                   {{ formatAnswerType(entry.result.answer_type) }}
+                </el-tag>
+                <el-tag size="small" effect="plain" :type="engineTagType(entry)">
+                  {{ engineLabel(entry) }}
                 </el-tag>
               </div>
               <p class="agent-answer__text">{{ entry.result.answer }}</p>
@@ -131,6 +136,11 @@
           </div>
         </div>
 
+        <div class="agent-float__toolbar">
+          <el-segmented v-model="mode" :options="modeOptions" size="small" />
+          <span class="agent-float__hint">{{ modeHint }}</span>
+        </div>
+
         <div class="agent-float__composer">
           <el-input v-model="draft" placeholder="输入问题，回车发送" @keyup.enter="handleSubmit" />
           <el-button type="primary" :loading="loading" @click="handleSubmit">发送</el-button>
@@ -146,11 +156,11 @@
 
 <script setup lang="ts">
 import { ChatDotRound, Close } from '@element-plus/icons-vue';
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import AssessmentList from '@/components/AssessmentList.vue';
 import EvidenceList from '@/components/EvidenceList.vue';
-import type { AgentHistoryEntry, EvidenceItem, GraphNode } from '@/types/graph';
+import type { AgentHistoryEntry, AgentMode, EvidenceItem, GraphNode } from '@/types/graph';
 import { compactText, formatAnswerType, formatEdgeType } from '@/utils/format';
 
 const props = defineProps<{
@@ -160,7 +170,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  ask: [question: string];
+  ask: [question: string, mode: AgentMode];
   selectNode: [nodeId: string];
 }>();
 
@@ -168,6 +178,39 @@ const EVIDENCE_LIMIT = 6;
 
 const open = ref(false);
 const draft = ref('');
+const mode = ref<AgentMode>('rules');
+
+const modeOptions = [
+  { label: '规则版', value: 'rules' },
+  { label: 'DeepSeek', value: 'deepseek' },
+];
+
+const modeHint = computed(() =>
+  mode.value === 'deepseek'
+    ? 'AI 智能分析：基于图谱检索结果由 DeepSeek 生成，较慢，需后端配置密钥'
+    : '本地规则检索：即时、离线可用',
+);
+
+// 每条回答标注实际生效的引擎：DeepSeek 成功 / 回退规则 / 纯规则版。
+function engineLabel(entry: AgentHistoryEntry) {
+  if (entry.result.mode === 'deepseek') {
+    return 'DeepSeek';
+  }
+  if (entry.result.mode === 'rules_fallback') {
+    return 'DeepSeek→规则回退';
+  }
+  return '规则版';
+}
+
+function engineTagType(entry: AgentHistoryEntry) {
+  if (entry.result.mode === 'deepseek') {
+    return 'success';
+  }
+  if (entry.result.mode === 'rules_fallback') {
+    return 'warning';
+  }
+  return 'info';
+}
 const messagesRef = ref<HTMLElement>();
 const openDetailIndex = ref<number | null>(null);
 // 只是"当前打开面板时选中的节点"这个提示 chip，不代表后端真的知道这个上下文——
@@ -219,7 +262,7 @@ function submit(raw: string) {
   if (!question) {
     return;
   }
-  emit('ask', question);
+  emit('ask', question, mode.value);
   draft.value = '';
 }
 
