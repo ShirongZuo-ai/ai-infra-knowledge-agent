@@ -167,11 +167,16 @@ textarea {
 }
 
 .workspace-right::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
+/* 滚动条滑块平时隐藏、悬停该栏时才显示:避免和聊天面板的滚动条并排杵着 */
 .workspace-right::-webkit-scrollbar-thumb {
   border-radius: 999px;
+  background: transparent;
+}
+
+.workspace-right:hover::-webkit-scrollbar-thumb {
   background: #cbd5e1;
 }
 
@@ -1408,6 +1413,20 @@ textarea {
   gap: 12px;
   overflow-y: auto;
   padding: 14px;
+  scrollbar-width: thin;
+}
+
+.agent-float__messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.agent-float__messages::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.agent-float__messages:hover::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 
 .agent-float__empty {
