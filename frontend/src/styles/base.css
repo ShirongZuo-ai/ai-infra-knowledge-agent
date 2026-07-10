@@ -246,8 +246,24 @@ textarea {
 }
 
 .category-heading small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--muted);
   font-weight: 500;
+}
+
+.category-heading--toggle {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.category-heading--toggle:hover {
+  background: #e2e8f0;
 }
 
 .segment-block--in-category {

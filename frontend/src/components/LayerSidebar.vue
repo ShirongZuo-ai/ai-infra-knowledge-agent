@@ -19,13 +19,24 @@
           </template>
 
           <template v-for="category in group.categories" :key="`${group.layer}-${category.name || '_flat'}`">
-            <div v-if="category.name" class="category-heading">
+            <button
+              v-if="category.name"
+              type="button"
+              class="category-heading category-heading--toggle"
+              @click="toggleCategory(group.layer, category.name)"
+            >
               <span>{{ category.name }}</span>
-              <small>{{ category.nodeCount }}</small>
-            </div>
+              <small>
+                {{ category.nodeCount }}
+                <el-icon class="segment-block__caret">
+                  <component :is="isCategoryOpen(group.layer, category.name) ? ArrowUp : ArrowDown" />
+                </el-icon>
+              </small>
+            </button>
 
             <div
               v-for="segment in category.segments"
+              v-show="!category.name || isCategoryOpen(group.layer, category.name)"
               :key="`${group.layer}-${segment.name}`"
               class="segment-block"
               :class="{ 'segment-block--in-category': category.name }"
@@ -97,6 +108,7 @@
 import { ArrowDown, ArrowUp } from '@element-plus/icons-vue';
 import { computed, nextTick, ref, watch } from 'vue';
 
+import { SEGMENT_CATEGORY_MAP } from '@/config/app';
 import type { LayerGroup } from '@/types/graph';
 import { formatNodeType } from '@/utils/format';
 
@@ -111,7 +123,28 @@ defineEmits<{
 
 const activeLayers = ref<string[]>([]);
 const openSegments = ref<Set<string>>(new Set());
+// 大类默认全部展开;点击标题可收起该组环节。
+const closedCategories = ref<Set<string>>(new Set());
 const nodeRefs = new Map<string, HTMLElement>();
+
+function categoryKey(layer: string, categoryName: string) {
+  return `${layer}::${categoryName}`;
+}
+
+function isCategoryOpen(layer: string, categoryName: string) {
+  return !closedCategories.value.has(categoryKey(layer, categoryName));
+}
+
+function toggleCategory(layer: string, categoryName: string) {
+  const key = categoryKey(layer, categoryName);
+  const next = new Set(closedCategories.value);
+  if (next.has(key)) {
+    next.delete(key);
+  } else {
+    next.add(key);
+  }
+  closedCategories.value = next;
+}
 
 function segmentKey(layer: string, segmentName: string) {
   return `${layer}::${segmentName}`;
@@ -196,6 +229,17 @@ function expandLayerForNode(nodeId: string) {
 
       if (!activeLayers.value.includes(group.layer)) {
         activeLayers.value = [...activeLayers.value, group.layer];
+      }
+
+      // 若所在大类被收起,自动展开,否则滚动定位落空。
+      const categoryName = SEGMENT_CATEGORY_MAP[segment.name];
+      if (categoryName) {
+        const catKey = categoryKey(group.layer, categoryName);
+        if (closedCategories.value.has(catKey)) {
+          const next = new Set(closedCategories.value);
+          next.delete(catKey);
+          closedCategories.value = next;
+        }
       }
 
       const segKey = segmentKey(group.layer, segment.name);
