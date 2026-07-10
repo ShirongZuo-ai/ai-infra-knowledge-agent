@@ -93,7 +93,8 @@ export function useGraphWorkbench() {
     searchResult.value = null;
   }
 
-  async function ask(question: string, mode: AgentMode = 'rules') {
+  // 问答统一走 DeepSeek（后端失败时自动富结构回退，result.mode 标记实际引擎）。
+  async function ask(question: string, mode: AgentMode = 'deepseek') {
     const value = question.trim();
     if (!value) {
       return;

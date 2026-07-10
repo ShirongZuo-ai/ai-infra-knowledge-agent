@@ -8,9 +8,7 @@
             <h2>产业链问答</h2>
           </div>
           <div class="agent-float__header-actions">
-            <el-tag effect="plain" size="small" :type="mode === 'deepseek' ? 'success' : 'info'">
-              {{ mode === 'deepseek' ? 'DeepSeek' : '规则版' }}
-            </el-tag>
+            <el-tag effect="plain" size="small" type="success">DeepSeek 智能分析</el-tag>
             <button type="button" class="agent-float__close" @click="open = false">
               <el-icon><Close /></el-icon>
             </button>
@@ -172,11 +170,6 @@
           </div>
         </div>
 
-        <div class="agent-float__toolbar">
-          <el-segmented v-model="mode" :options="modeOptions" size="small" />
-          <span class="agent-float__hint">{{ modeHint }}</span>
-        </div>
-
         <div class="agent-float__composer">
           <el-input v-model="draft" placeholder="输入问题，回车发送" @keyup.enter="handleSubmit" />
           <el-button type="primary" :loading="loading" @click="handleSubmit">发送</el-button>
@@ -196,7 +189,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 
 import AssessmentList from '@/components/AssessmentList.vue';
 import EvidenceList from '@/components/EvidenceList.vue';
-import type { AgentHistoryEntry, AgentMode, EvidenceItem, GraphNode } from '@/types/graph';
+import type { AgentHistoryEntry, EvidenceItem, GraphNode } from '@/types/graph';
 import { compactText, entitySubject, formatAnswerType, formatEdgeType } from '@/utils/format';
 
 const props = defineProps<{
@@ -206,7 +199,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  ask: [question: string, mode: AgentMode];
+  ask: [question: string];
   selectNode: [nodeId: string];
 }>();
 
@@ -214,21 +207,9 @@ const EVIDENCE_LIMIT = 6;
 
 const open = ref(false);
 const draft = ref('');
-// 默认走 DeepSeek 智能分析；后端未配密钥/调用失败时会自动回退规则版（回答上会标注）。
-const mode = ref<AgentMode>('deepseek');
 
-const modeOptions = [
-  { label: '规则版', value: 'rules' },
-  { label: 'DeepSeek', value: 'deepseek' },
-];
-
-const modeHint = computed(() =>
-  mode.value === 'deepseek'
-    ? 'AI 智能分析：基于图谱检索结果由 DeepSeek 生成，较慢，需后端配置密钥'
-    : '本地规则检索：即时、离线可用',
-);
-
-// 每条回答标注实际生效的引擎：DeepSeek 成功 / 回退规则 / 纯规则版。
+// 问答统一走 DeepSeek；后端未配密钥/调用失败时自动回退规则检索，
+// 此时回答上会标注橙色「DeepSeek→规则回退」，limitations 里带具体原因。
 function engineLabel(entry: AgentHistoryEntry) {
   if (entry.result.mode === 'deepseek') {
     return 'DeepSeek';
@@ -311,7 +292,7 @@ function submit(raw: string) {
   if (!question) {
     return;
   }
-  emit('ask', question, mode.value);
+  emit('ask', question);
   draft.value = '';
 }
 
@@ -327,7 +308,7 @@ function openAndAsk(question: string) {
   if (!value) {
     return;
   }
-  emit('ask', value, mode.value);
+  emit('ask', value);
 }
 
 defineExpose({ openAndAsk });
