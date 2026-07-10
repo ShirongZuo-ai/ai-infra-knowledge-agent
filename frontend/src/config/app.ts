@@ -51,6 +51,7 @@ export const ANSWER_TYPE_LABELS: Record<string, string> = {
   relation_query: '关系查询',
   evidence_query: '证据查询',
   industry_structure: '产业结构',
+  商业价值分析: '商业价值分析',
   profit_pool_analysis: '利润池分析',
   control_point_analysis: '控制点分析',
   risk_analysis: '风险分析',

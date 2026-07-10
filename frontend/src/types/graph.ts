@@ -124,12 +124,52 @@ export type AgentAnswerType =
   | 'evidence_query'
   | 'industry_structure'
   | '综合产业分析'
+  | '商业价值分析'
   | 'profit_pool_analysis'
   | 'control_point_analysis'
   | 'risk_analysis'
   | string;
 
 export type AgentMode = 'rules' | 'deepseek';
+
+export interface BusinessValueDimension {
+  dimension_key: string;
+  label: string;
+  supported: boolean;
+  score?: number | null;
+  normalized_score?: number | null;
+  value_level?: string;
+  weight?: number;
+  assessment_count?: number;
+  evidence_count?: number;
+  summary?: string;
+  basis?: string;
+  assessment_ids?: string[];
+  evidence_ids?: string[];
+  source_scope?: string;
+  inherited_from?: string[];
+  status?: string;
+  limitations?: string;
+}
+
+export interface BusinessValuePayload {
+  score: number;
+  grade: string;
+  confidence: string;
+  summary: string;
+  dimensions?: Record<string, BusinessValueDimension>;
+  core_dimensions?: BusinessValueDimension[];
+  auxiliary_dimensions?: BusinessValueDimension[];
+  strengths: string[];
+  risks: string[];
+  recommendation: string;
+  scope: string;
+  inherited_from: string[];
+  evidence_ids?: string[];
+  assessment_count?: number;
+  evidence_count?: number;
+  limitations: string;
+}
 
 export interface AgentPayload {
   question: string;
@@ -141,6 +181,7 @@ export interface AgentPayload {
   relations: GraphEdge[];
   evidence: EvidenceItem[];
   assessments: AssessmentItem[];
+  value_role?: AssessmentItem[];
   profit_pool: AssessmentItem[];
   control_points: AssessmentItem[];
   market_opportunity?: AssessmentItem[];
@@ -148,6 +189,7 @@ export interface AgentPayload {
   domestic_substitution?: AssessmentItem[];
   cooperation_value?: AssessmentItem[];
   risks: AssessmentItem[];
+  business_value?: BusinessValuePayload | null;
   analysis_dimensions?: {
     positioning: boolean;
     upstream_downstream: boolean;
@@ -156,6 +198,7 @@ export interface AgentPayload {
     control_point_supported: boolean;
     market_opportunity_supported?: boolean;
     entry_barrier_supported?: boolean;
+    business_value_supported?: boolean;
   };
   limitations: string;
 }

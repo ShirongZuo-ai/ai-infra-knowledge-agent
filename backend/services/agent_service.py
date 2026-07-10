@@ -7,6 +7,7 @@ from backend.services.search_service import search_graph
 
 ANSWER_TYPES = {
     "comprehensive": "综合产业分析",
+    "business_value": "商业价值分析",
     "industry_structure": "industry_structure",
     "position": "entity_positioning",
     "relation": "relation_query",
@@ -63,16 +64,39 @@ STOP_WORDS = {
 COMPREHENSIVE_TERMS = {
     "综合分析",
     "为什么重要",
-    "产业价值",
     "竞争优势",
     "产业地位",
-    "战略价值",
-    "进入机会",
     "进入决策",
     "想进入",
     "进入AI",
     "进入 AI",
     "上下游依赖",
+}
+BUSINESS_VALUE_TERMS = {
+    "商业价值",
+    "产业价值",
+    "价值作用",
+    "投资价值",
+    "商业前景",
+    "未来价值",
+    "发展前景",
+    "值不值得进入",
+    "值不值得投资",
+    "值不值得布局",
+    "是否值得做",
+    "进入机会",
+    "投资机会",
+    "市场价值",
+    "战略价值",
+    "值得进入",
+    "值得投资",
+    "值得布局",
+    "值得做",
+    "ROI",
+    "roi",
+    "投资回报",
+    "投资收益率",
+    "市场份额",
 }
 PROFIT_TERMS = {"利润池", "利润", "高利润", "赚钱", "毛利", "价值", "利润空间"}
 CONTROL_TERMS = {"控制点", "卡点", "壁垒", "进入壁垒", "关键资源", "控制力"}
@@ -95,6 +119,7 @@ INDUSTRY_STRUCTURE_TERMS = {
 }
 
 PROFIT_ASSESSMENT_TYPES = {"利润池"}
+VALUE_ROLE_ASSESSMENT_TYPES = {"价值作用"}
 CONTROL_ASSESSMENT_TYPES = {"控制点强度"}
 MARKET_OPPORTUNITY_ASSESSMENT_TYPES = {"市场空间"}
 ENTRY_BARRIER_ASSESSMENT_TYPES = {"进入壁垒"}
@@ -105,6 +130,8 @@ ASSESSMENT_TYPE_ALIASES = {
     "profit_pool": "利润池",
     "profit-pool": "利润池",
     "利润池": "利润池",
+    "value_role": "价值作用",
+    "价值作用": "价值作用",
     "control_point": "控制点强度",
     "control_points": "控制点强度",
     "控制点": "控制点强度",
@@ -137,6 +164,44 @@ COMPREHENSIVE_CONTEXT_LIMITS = {
     "assessments": 8,
 }
 
+BUSINESS_VALUE_WEIGHTS = {
+    "value_role": 0.20,
+    "profit_pool": 0.25,
+    "control_points": 0.20,
+    "market_opportunity": 0.20,
+    "cooperation_value": 0.10,
+    "domestic_substitution": 0.10,
+    "entry_barriers": 0.10,
+}
+
+BUSINESS_VALUE_DIMENSION_LABELS = {
+    "value_role": "价值作用",
+    "profit_pool": "利润池",
+    "control_points": "控制点强度",
+    "market_opportunity": "市场空间",
+    "entry_barriers": "进入壁垒",
+    "cooperation_value": "合作价值",
+    "domestic_substitution": "国产替代机会",
+    "risks": "风险水平",
+}
+
+CORE_BUSINESS_DIMENSIONS = ["value_role", "profit_pool", "control_points", "risks"]
+AUX_BUSINESS_DIMENSIONS = [
+    "market_opportunity",
+    "entry_barriers",
+    "cooperation_value",
+    "domestic_substitution",
+]
+RISK_DEDUCTION_WEIGHT = 0.15
+
+VALUE_LEVEL_SCORES = {
+    "低": 30,
+    "中低": 45,
+    "中": 60,
+    "中高": 75,
+    "高": 90,
+}
+
 
 def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
     answer_type = _classify_question(question)
@@ -149,6 +214,7 @@ def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> 
         context["entities"],
         context["relations"],
         context["assessments"],
+        context["value_role"],
         context["profit_pool"],
         context["control_points"],
         context["market_opportunity"],
@@ -156,12 +222,14 @@ def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> 
         context["domestic_substitution"],
         context["cooperation_value"],
         context["risks"],
+        context["business_value"],
     )
 
     expose_all_analysis = answer_type == ANSWER_TYPES["comprehensive"]
-    expose_profit = expose_all_analysis or answer_type == ANSWER_TYPES["profit"]
-    expose_control = expose_all_analysis or answer_type == ANSWER_TYPES["control"]
-    expose_risk = expose_all_analysis or answer_type == ANSWER_TYPES["risk"]
+    expose_business = answer_type == ANSWER_TYPES["business_value"]
+    expose_profit = expose_all_analysis or expose_business or answer_type == ANSWER_TYPES["profit"]
+    expose_control = expose_all_analysis or expose_business or answer_type == ANSWER_TYPES["control"]
+    expose_risk = expose_all_analysis or expose_business or answer_type == ANSWER_TYPES["risk"]
     return {
         "question": question,
         "answer_type": answer_type,
@@ -171,6 +239,7 @@ def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> 
         "relations": context["relations"],
         "evidence": context["evidence"],
         "assessments": context["assessments"],
+        "value_role": context["value_role"] if expose_business else [],
         "profit_pool": context["profit_pool"] if expose_profit else [],
         "control_points": context["control_points"] if expose_control else [],
         "market_opportunity": context["market_opportunity"] if expose_profit else [],
@@ -178,6 +247,7 @@ def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> 
         "domestic_substitution": context["domestic_substitution"] if expose_control else [],
         "cooperation_value": context["cooperation_value"] if expose_control else [],
         "risks": context["risks"] if expose_risk else [],
+        "business_value": context["business_value"] if expose_business else None,
         "analysis_dimensions": _build_analysis_dimensions(context),
         "limitations": _build_limitations_for_context(context),
     }
@@ -212,45 +282,46 @@ def build_agent_context(
         evidence.extend(result.get("evidence", []))
         assessments.extend(result.get("assessments", []))
 
-    nodes = _sort_nodes_for_question(question, _dedupe_by_id(nodes))
-    directly_matched_node_ids = _exact_question_node_ids(question, nodes)
+    focus_question = _focus_question_for_direct_match(question, nodes)
+    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes))
+    directly_matched_node_ids = _exact_question_node_ids(focus_question, nodes)
+    direct_scope_nodes = [node for node in nodes if node.get("id") in directly_matched_node_ids]
+    primary_scope_nodes = direct_scope_nodes[:1] or nodes[:1]
+    primary_segment_nodes = _segment_nodes_for_entities(graph, primary_scope_nodes)
+    primary_scope_node_ids = {node["id"] for node in primary_scope_nodes}
+    primary_segment_ids = {node["id"] for node in primary_segment_nodes}
     relations = _dedupe_by_id(relations)
     evidence = _dedupe_by_id(evidence)
     assessments = _dedupe_by_id(assessments)
 
     inherited_segment_ids = {
-        node["id"] for node in _segment_nodes_for_entities(graph, nodes)
-        if node.get("id") not in directly_matched_node_ids
+        node_id for node_id in primary_segment_ids
+        if node_id not in primary_scope_node_ids
     }
-    nodes = _sort_nodes_for_question(question, _dedupe_by_id(nodes + _segment_nodes_for_entities(graph, nodes)))
+    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + _segment_nodes_for_entities(graph, nodes)))
     node_ids = {node["id"] for node in nodes}
     related_relations = _related_relations(graph, node_ids)
     relations = _dedupe_by_id(relations + related_relations)
-    nodes = _sort_nodes_for_question(question, _dedupe_by_id(nodes + _expand_entities_from_relations(graph, [], relations)))
+    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + _expand_entities_from_relations(graph, [], relations)))
     new_segment_nodes = _segment_nodes_for_entities(graph, nodes)
-    inherited_segment_ids.update(
-        node["id"] for node in new_segment_nodes
-        if node.get("id") not in directly_matched_node_ids
-    )
-    nodes = _sort_nodes_for_question(question, _dedupe_by_id(nodes + new_segment_nodes))
+    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + new_segment_nodes))
     node_ids = {node["id"] for node in nodes}
-    inherited_segment_ids.update(
-        node["id"] for node in nodes
-        if node.get("type") == "IndustrySegment"
-        and node.get("id") not in directly_matched_node_ids
-    )
+    analysis_node_ids = primary_scope_node_ids | primary_segment_ids
+    if not analysis_node_ids:
+        analysis_node_ids = node_ids
 
-    profit_pool = _select_assessments(graph, PROFIT_ASSESSMENT_TYPES, node_ids)
-    control_points = _select_assessments(graph, CONTROL_ASSESSMENT_TYPES, node_ids)
-    market_opportunity = _select_assessments(graph, MARKET_OPPORTUNITY_ASSESSMENT_TYPES, node_ids)
-    entry_barriers = _select_assessments(graph, ENTRY_BARRIER_ASSESSMENT_TYPES, node_ids)
-    domestic_substitution = _select_assessments(graph, DOMESTIC_SUBSTITUTION_ASSESSMENT_TYPES, node_ids)
-    cooperation_value = _select_assessments(graph, COOPERATION_VALUE_ASSESSMENT_TYPES, node_ids)
-    risks = _select_assessments(graph, RISK_ASSESSMENT_TYPES, node_ids)
+    value_role = _select_assessments(graph, VALUE_ROLE_ASSESSMENT_TYPES, analysis_node_ids)
+    profit_pool = _select_assessments(graph, PROFIT_ASSESSMENT_TYPES, analysis_node_ids)
+    control_points = _select_assessments(graph, CONTROL_ASSESSMENT_TYPES, analysis_node_ids)
+    market_opportunity = _select_assessments(graph, MARKET_OPPORTUNITY_ASSESSMENT_TYPES, analysis_node_ids)
+    entry_barriers = _select_assessments(graph, ENTRY_BARRIER_ASSESSMENT_TYPES, analysis_node_ids)
+    domestic_substitution = _select_assessments(graph, DOMESTIC_SUBSTITUTION_ASSESSMENT_TYPES, analysis_node_ids)
+    cooperation_value = _select_assessments(graph, COOPERATION_VALUE_ASSESSMENT_TYPES, analysis_node_ids)
+    risks = _select_assessments(graph, RISK_ASSESSMENT_TYPES, analysis_node_ids)
 
-    if answer_type in {ANSWER_TYPES["profit"], ANSWER_TYPES["comprehensive"]}:
+    if answer_type in {ANSWER_TYPES["profit"], ANSWER_TYPES["comprehensive"], ANSWER_TYPES["business_value"]}:
         assessments = _dedupe_by_id(assessments + profit_pool + market_opportunity)
-    if answer_type in {ANSWER_TYPES["control"], ANSWER_TYPES["comprehensive"]}:
+    if answer_type in {ANSWER_TYPES["control"], ANSWER_TYPES["comprehensive"], ANSWER_TYPES["business_value"]}:
         assessments = _dedupe_by_id(
             assessments
             + control_points
@@ -258,13 +329,16 @@ def build_agent_context(
             + domestic_substitution
             + cooperation_value
         )
-    if answer_type in {ANSWER_TYPES["risk"], ANSWER_TYPES["comprehensive"]}:
+    if answer_type in {ANSWER_TYPES["risk"], ANSWER_TYPES["comprehensive"], ANSWER_TYPES["business_value"]}:
         assessments = _dedupe_by_id(assessments + risks)
+    if answer_type == ANSWER_TYPES["business_value"]:
+        assessments = _dedupe_by_id(assessments + value_role)
     if answer_type not in {
         ANSWER_TYPES["profit"],
         ANSWER_TYPES["control"],
         ANSWER_TYPES["risk"],
         ANSWER_TYPES["comprehensive"],
+        ANSWER_TYPES["business_value"],
     }:
         scoped_assessments = [
             item for item in graph.get("assessments", [])
@@ -274,6 +348,7 @@ def build_agent_context(
 
     selected_assessments = _dedupe_by_id(
         assessments
+        + value_role
         + profit_pool
         + control_points
         + market_opportunity
@@ -282,23 +357,31 @@ def build_agent_context(
         + cooperation_value
         + risks
     )
-    inherited_segment_ids.update(
-        item.get("target_entity_id")
-        for item in selected_assessments
-        if nodes_by_id.get(item.get("target_entity_id"), {}).get("type") == "IndustrySegment"
-        and item.get("target_entity_id") not in directly_matched_node_ids
-    )
-
-    scope_node_ids = directly_matched_node_ids
+    scope_node_ids = primary_scope_node_ids or directly_matched_node_ids
     scope_segment_ids = inherited_segment_ids
-    assessments = _annotate_assessments(assessments, scope_node_ids, scope_segment_ids)
-    profit_pool = _annotate_assessments(profit_pool, scope_node_ids, scope_segment_ids)
-    control_points = _annotate_assessments(control_points, scope_node_ids, scope_segment_ids)
-    market_opportunity = _annotate_assessments(market_opportunity, scope_node_ids, scope_segment_ids)
-    entry_barriers = _annotate_assessments(entry_barriers, scope_node_ids, scope_segment_ids)
-    domestic_substitution = _annotate_assessments(domestic_substitution, scope_node_ids, scope_segment_ids)
-    cooperation_value = _annotate_assessments(cooperation_value, scope_node_ids, scope_segment_ids)
-    risks = _annotate_assessments(risks, scope_node_ids, scope_segment_ids)
+    assessments = _annotate_assessments(graph, assessments, scope_node_ids, scope_segment_ids)
+    value_role = _annotate_assessments(graph, value_role, scope_node_ids, scope_segment_ids)
+    profit_pool = _annotate_assessments(graph, profit_pool, scope_node_ids, scope_segment_ids)
+    control_points = _annotate_assessments(graph, control_points, scope_node_ids, scope_segment_ids)
+    market_opportunity = _annotate_assessments(graph, market_opportunity, scope_node_ids, scope_segment_ids)
+    entry_barriers = _annotate_assessments(graph, entry_barriers, scope_node_ids, scope_segment_ids)
+    domestic_substitution = _annotate_assessments(graph, domestic_substitution, scope_node_ids, scope_segment_ids)
+    cooperation_value = _annotate_assessments(graph, cooperation_value, scope_node_ids, scope_segment_ids)
+    risks = _annotate_assessments(graph, risks, scope_node_ids, scope_segment_ids)
+    business_value = calculate_business_value(
+        {
+            "value_role": value_role,
+            "profit_pool": profit_pool,
+            "control_points": control_points,
+            "market_opportunity": market_opportunity,
+            "entry_barriers": entry_barriers,
+            "domestic_substitution": domestic_substitution,
+            "cooperation_value": cooperation_value,
+            "risks": risks,
+        },
+        question_intent=answer_type or _classify_question(question),
+        target_scope="entry" if _is_entry_intent(question) else "general",
+    )
 
     evidence = _dedupe_by_id(
         evidence
@@ -307,9 +390,9 @@ def build_agent_context(
         + _evidence_for_assessments(graph, assessments)
     )
 
-    nodes = _sort_nodes_for_question(question, _dedupe_by_id(nodes + _nodes_for_assessments(graph, assessments)))
+    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + _nodes_for_assessments(graph, assessments)))
     entities = _expand_entities_from_relations(graph, nodes, relations)
-    entities = _sort_nodes_for_question(question, entities)
+    entities = _sort_nodes_for_question(focus_question, entities)
 
     context = {
         "question": question,
@@ -319,6 +402,7 @@ def build_agent_context(
         "relations": relations,
         "evidence": evidence,
         "assessments": assessments,
+        "value_role": value_role,
         "profit_pool": profit_pool,
         "control_points": control_points,
         "market_opportunity": market_opportunity,
@@ -326,6 +410,7 @@ def build_agent_context(
         "domestic_substitution": domestic_substitution,
         "cooperation_value": cooperation_value,
         "risks": risks,
+        "business_value": business_value,
     }
     return _cap_context(context, answer_type or ANSWER_TYPES["position"])
 
@@ -337,7 +422,107 @@ def deepseek_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str)
     return _merge_deepseek_result(rule_result, llm_result)
 
 
+def calculate_business_value(
+    assessments: Dict[str, List[Dict[str, Any]]],
+    question_intent: str,
+    target_scope: str,
+) -> Optional[Dict[str, Any]]:
+    dimensions: Dict[str, Dict[str, Any]] = {}
+    weighted_score = 0.0
+    weight_total = 0.0
+    used_assessments: List[Dict[str, Any]] = []
+
+    for key, weight in BUSINESS_VALUE_WEIGHTS.items():
+        items = _preferred_scope_assessments(assessments.get(key, []))
+        scores = [_normalize_assessment_score(item) for item in items]
+        supported_scores = [score for score in scores if score is not None]
+        supported = bool(supported_scores)
+        average_score = round(sum(supported_scores) / len(supported_scores)) if supported_scores else None
+        if average_score is not None:
+            weighted_score += average_score * weight
+            weight_total += weight
+            used_assessments.extend(items)
+
+        dimensions[key] = {
+            "dimension_key": key,
+            "label": BUSINESS_VALUE_DIMENSION_LABELS[key],
+            "supported": supported,
+            "score": average_score,
+            "normalized_score": average_score,
+            "weight": weight,
+            "assessment_count": len(items),
+            **_dimension_detail(key, items, average_score),
+        }
+
+    risk_items_for_dimension = _preferred_scope_assessments(assessments.get("risks", []))
+    risk_scores = [_normalize_assessment_score(item) for item in risk_items_for_dimension]
+    supported_risk_scores = [score for score in risk_scores if score is not None]
+    risk_score = round(sum(supported_risk_scores) / len(supported_risk_scores)) if supported_risk_scores else None
+    if risk_items_for_dimension:
+        used_assessments.extend(risk_items_for_dimension)
+    dimensions["risks"] = {
+        "dimension_key": "risks",
+        "label": BUSINESS_VALUE_DIMENSION_LABELS["risks"],
+        "supported": bool(supported_risk_scores),
+        "score": risk_score,
+        "normalized_score": risk_score,
+        "weight": -RISK_DEDUCTION_WEIGHT,
+        "assessment_count": len(risk_items_for_dimension),
+        **_dimension_detail("risks", risk_items_for_dimension, risk_score),
+    }
+
+    if not used_assessments or weight_total == 0:
+        return None
+
+    positive_score = weighted_score / weight_total
+    risk_deduction = (risk_score or 0) * RISK_DEDUCTION_WEIGHT if risk_score is not None else 0
+    score = max(0, min(100, round(positive_score - risk_deduction)))
+    evidence_ids = _dedupe_values(
+        evidence_id
+        for item in used_assessments
+        for evidence_id in item.get("evidence_ids", [])
+    )
+    inherited_from = _dedupe_values(
+        item.get("inherited_from_name") or item.get("inherited_from")
+        for item in used_assessments
+        if item.get("scope") == "segment" and item.get("inherited_from")
+    )
+    direct_count = sum(1 for item in used_assessments if item.get("scope") == "entity")
+    scope = "entity" if direct_count else "segment"
+    confidence = _business_value_confidence(dimensions, evidence_ids)
+    strengths = _business_value_strengths(dimensions)
+    risk_items = _business_value_risks(dimensions)
+    limitations = _business_value_limitations(
+        dimensions,
+        evidence_ids,
+        scope,
+        inherited_from,
+        target_scope,
+    )
+
+    return {
+        "score": score,
+        "grade": _business_value_grade(score),
+        "confidence": confidence,
+        "summary": _business_value_summary(score, dimensions, scope, inherited_from),
+        "dimensions": dimensions,
+        "core_dimensions": [dimensions[key] for key in CORE_BUSINESS_DIMENSIONS if dimensions.get(key, {}).get("supported")],
+        "auxiliary_dimensions": [dimensions[key] for key in AUX_BUSINESS_DIMENSIONS if dimensions.get(key, {}).get("supported")],
+        "strengths": strengths,
+        "risks": risk_items,
+        "recommendation": _business_value_recommendation(score, confidence, target_scope, dimensions),
+        "scope": scope,
+        "inherited_from": inherited_from,
+        "evidence_ids": evidence_ids,
+        "assessment_count": len(_dedupe_by_id(used_assessments)),
+        "evidence_count": len(evidence_ids),
+        "limitations": limitations,
+    }
+
+
 def _classify_question(question: str) -> str:
+    if _has_any(question, BUSINESS_VALUE_TERMS):
+        return ANSWER_TYPES["business_value"]
     if _has_any(question, COMPREHENSIVE_TERMS):
         return ANSWER_TYPES["comprehensive"]
     if _has_any(question, PROFIT_TERMS):
@@ -376,6 +561,235 @@ def _has_any(question: str, terms: Set[str]) -> bool:
     return any(term in question for term in terms)
 
 
+def _is_entry_intent(question: str) -> bool:
+    return any(term in question for term in ["值不值得进入", "值得进入", "进入机会", "是否值得做", "想进入", "进入决策"])
+
+
+def _normalize_assessment_score(assessment: Dict[str, Any]) -> Optional[int]:
+    raw_score = assessment.get("score")
+    try:
+        score = float(raw_score)
+    except (TypeError, ValueError):
+        score = None
+
+    if score is not None:
+        if 0 <= score <= 5:
+            return round(score * 20)
+        if 0 <= score <= 100:
+            return round(score)
+
+    value_level = str(assessment.get("value_level") or "").strip()
+    return VALUE_LEVEL_SCORES.get(value_level)
+
+
+def _dimension_summary(items: List[Dict[str, Any]]) -> str:
+    for item in items:
+        if item.get("summary"):
+            return str(item["summary"])
+    return ""
+
+
+def _preferred_scope_assessments(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    scoped = [item for item in items if item.get("scope") in {"entity", "segment"}]
+    direct = [item for item in scoped if item.get("scope") == "entity"]
+    return direct or [item for item in scoped if item.get("scope") == "segment"]
+
+
+def _dimension_detail(
+    dimension_key: str,
+    items: List[Dict[str, Any]],
+    normalized_score: Optional[int],
+) -> Dict[str, Any]:
+    evidence_ids = _dedupe_values(
+        evidence_id for item in items for evidence_id in item.get("evidence_ids", [])
+    )
+    assessment_ids = _dedupe_values(item.get("id") for item in items)
+    inherited_from = _dedupe_values(
+        item.get("inherited_from_name") or item.get("inherited_from")
+        for item in items
+        if item.get("scope") == "segment" and item.get("inherited_from")
+    )
+    scopes = {item.get("scope") for item in items if item.get("scope")}
+    if "entity" in scopes:
+        source_scope = "entity"
+    elif "segment" in scopes:
+        source_scope = "segment"
+    else:
+        source_scope = "missing"
+    return {
+        "value_level": _aggregate_value_level(items, normalized_score),
+        "summary": _dimension_summary(items),
+        "basis": _dimension_basis(items),
+        "assessment_ids": assessment_ids,
+        "evidence_ids": evidence_ids,
+        "evidence_count": len(evidence_ids),
+        "source_scope": source_scope,
+        "inherited_from": inherited_from,
+        "status": _dimension_status(items, evidence_ids),
+        "limitations": _dimension_limitations(dimension_key, items, source_scope, evidence_ids),
+    }
+
+
+def _dimension_basis(items: List[Dict[str, Any]]) -> str:
+    for item in items:
+        if item.get("basis"):
+            return str(item["basis"])
+    return ""
+
+
+def _aggregate_value_level(items: List[Dict[str, Any]], normalized_score: Optional[int]) -> str:
+    for item in items:
+        if item.get("value_level"):
+            return str(item["value_level"])
+    if normalized_score is None:
+        return "待验证"
+    if normalized_score >= 85:
+        return "高"
+    if normalized_score >= 70:
+        return "中高"
+    if normalized_score >= 55:
+        return "中"
+    if normalized_score >= 40:
+        return "中低"
+    return "低"
+
+
+def _dimension_status(items: List[Dict[str, Any]], evidence_ids: List[str]) -> str:
+    if not items:
+        return "待验证"
+    if evidence_ids and any(item.get("scope") == "entity" for item in items):
+        return "已验证"
+    return "初步判断"
+
+
+def _dimension_limitations(
+    dimension_key: str,
+    items: List[Dict[str, Any]],
+    source_scope: str,
+    evidence_ids: List[str],
+) -> str:
+    if not items:
+        return f"缺少{BUSINESS_VALUE_DIMENSION_LABELS.get(dimension_key, '该维度')} assessment，未生成默认结论。"
+    notes = []
+    if source_scope == "segment":
+        notes.append("该维度来自产业环节继承评估，不是目标节点直接结论。")
+    if not evidence_ids:
+        notes.append("该维度缺少可追溯 evidence_id，需补充证据。")
+    return " ".join(notes)
+
+
+def _dedupe_values(values: Any) -> List[Any]:
+    seen = set()
+    result = []
+    for value in values:
+        if not value or value in seen:
+            continue
+        seen.add(value)
+        result.append(value)
+    return result
+
+
+def _business_value_grade(score: int) -> str:
+    if score >= 85:
+        return "A"
+    if score >= 70:
+        return "B"
+    if score >= 55:
+        return "C"
+    if score >= 40:
+        return "D"
+    return "E"
+
+
+def _business_value_confidence(
+    dimensions: Dict[str, Dict[str, Any]],
+    evidence_ids: List[str],
+) -> str:
+    supported_dimensions = sum(1 for item in dimensions.values() if item.get("supported"))
+    if supported_dimensions >= 5 and len(evidence_ids) >= 6:
+        return "高"
+    if supported_dimensions >= 3 and len(evidence_ids) >= 3:
+        return "中"
+    return "低"
+
+
+def _business_value_strengths(dimensions: Dict[str, Dict[str, Any]]) -> List[str]:
+    strengths = []
+    for key in ["value_role", "profit_pool", "control_points", "market_opportunity", "cooperation_value", "domestic_substitution"]:
+        item = dimensions.get(key, {})
+        if item.get("supported") and (item.get("score") or 0) >= 70:
+            strengths.append(f"{item.get('label')}较强")
+    return strengths[:5]
+
+
+def _business_value_risks(dimensions: Dict[str, Dict[str, Any]]) -> List[str]:
+    risks = []
+    risk_score = dimensions.get("risks", {}).get("score")
+    if risk_score is not None and risk_score >= 60:
+        risks.append("风险水平需要重点关注")
+    entry_score = dimensions.get("entry_barriers", {}).get("score")
+    if entry_score is not None and entry_score >= 70:
+        risks.append("进入壁垒较高，新进入者需要资源和生态基础")
+    return risks[:4]
+
+
+def _business_value_summary(
+    score: int,
+    dimensions: Dict[str, Dict[str, Any]],
+    scope: str,
+    inherited_from: List[str],
+) -> str:
+    grade = _business_value_grade(score)
+    supported = [
+        dimensions[key].get("label")
+        for key in CORE_BUSINESS_DIMENSIONS + AUX_BUSINESS_DIMENSIONS
+        if dimensions.get(key, {}).get("supported")
+    ][:4]
+    scope_text = "节点直接评估" if scope == "entity" else "产业环节继承评估"
+    source_text = f"，继承自 {'、'.join(inherited_from)}" if inherited_from else ""
+    return f"商业价值综合评分为 {score}，等级 {grade}；主要依据 {', '.join(supported) or '有限 assessment'}，来源为{scope_text}{source_text}。"
+
+
+def _business_value_recommendation(
+    score: int,
+    confidence: str,
+    target_scope: str,
+    dimensions: Dict[str, Dict[str, Any]],
+) -> str:
+    entry_score = dimensions.get("entry_barriers", {}).get("score")
+    if target_scope == "entry" and entry_score is not None and entry_score >= 80:
+        return "不建议无基础团队直接进入；更适合具备技术、供应链或客户资源的主体以合作方式切入。"
+    if score >= 70 and confidence in {"中", "高"}:
+        return "具备布局价值，但应结合自身资源选择细分切入点，并持续验证证据和 assessment 覆盖范围。"
+    if score >= 55:
+        return "存在观察和试点价值，建议先补充市场、客户和财务证据后再做进入或投资决策。"
+    return "当前结构化证据不足或风险约束较强，不宜仅基于现有图谱作进入或投资决策。"
+
+
+def _business_value_limitations(
+    dimensions: Dict[str, Dict[str, Any]],
+    evidence_ids: List[str],
+    scope: str,
+    inherited_from: List[str],
+    target_scope: str,
+) -> str:
+    unsupported = [
+        item.get("label")
+        for item in dimensions.values()
+        if not item.get("supported")
+    ]
+    notes = ["商业价值评分由后端基于已有 assessments 计算，DeepSeek 仅负责语言组织。"]
+    if unsupported:
+        notes.append(f"缺少 {'、'.join(unsupported[:4])} 等维度的直接 assessment，未默认高分。")
+    if not evidence_ids:
+        notes.append("当前没有匹配到 assessment 引用证据，置信度降低。")
+    if scope == "segment" and inherited_from:
+        notes.append(f"当前商业价值来自产业环节整体评估，继承自 {'、'.join(inherited_from)}，不是目标节点单独财务分析。")
+    if target_scope == "entry":
+        notes.append("该问题涉及进入决策，进入壁垒越高会降低进入建议。")
+    return " ".join(notes)
+
+
 def _dedupe_by_id(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     seen = set()
     result = []
@@ -394,7 +808,7 @@ def _limit_by_id(items: List[Dict[str, Any]], limit: int) -> List[Dict[str, Any]
 def _cap_context(context: Dict[str, Any], answer_type: str) -> Dict[str, Any]:
     limits = (
         COMPREHENSIVE_CONTEXT_LIMITS
-        if answer_type == ANSWER_TYPES["comprehensive"]
+        if answer_type in {ANSWER_TYPES["comprehensive"], ANSWER_TYPES["business_value"]}
         else SIMPLE_CONTEXT_LIMITS
     )
     capped = dict(context)
@@ -420,6 +834,8 @@ def _cap_context(context: Dict[str, Any], answer_type: str) -> Dict[str, Any]:
         assessment_priority = context.get("risks", [])
     else:
         assessment_priority = (
+            context.get("value_role", [])
+            +
             context.get("profit_pool", [])
             + context.get("control_points", [])
             + context.get("market_opportunity", [])
@@ -434,6 +850,7 @@ def _cap_context(context: Dict[str, Any], answer_type: str) -> Dict[str, Any]:
 
     for key in [
         "profit_pool",
+        "value_role",
         "control_points",
         "market_opportunity",
         "entry_barriers",
@@ -491,12 +908,29 @@ def _sort_nodes_for_question(question: str, nodes: List[Dict[str, Any]]) -> List
 
 def _exact_question_node_ids(question: str, nodes: List[Dict[str, Any]]) -> Set[str]:
     compact_question = re.sub(r"\s+", "", question).lower()
+    lower_question = question.lower()
     result = set()
     for node in nodes:
-        compact_name = re.sub(r"\s+", "", (node.get("name") or "").lower())
+        raw_name = node.get("name") or ""
+        compact_name = re.sub(r"\s+", "", raw_name.lower())
         if compact_name and compact_name in compact_question:
             result.add(node["id"])
+            continue
+        for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9-]{2,}", f"{raw_name} {node.get('id') or ''}"):
+            if any(char.isdigit() for char in token) and token.lower() in lower_question:
+                result.add(node["id"])
+                break
     return result
+
+
+def _focus_question_for_direct_match(question: str, nodes: List[Dict[str, Any]]) -> str:
+    parts = re.split(r"[：:]", question, maxsplit=1)
+    if len(parts) != 2:
+        return question
+    tail = parts[1].strip()
+    if tail and _exact_question_node_ids(tail, nodes):
+        return tail
+    return question
 
 
 def _node_map(graph: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Dict[str, Any]]:
@@ -570,10 +1004,12 @@ def _normalize_assessment_type(value: str) -> str:
 
 
 def _annotate_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
     assessments: List[Dict[str, Any]],
     direct_node_ids: Set[str],
     inherited_segment_ids: Set[str],
 ) -> List[Dict[str, Any]]:
+    nodes_by_id = _node_map(graph)
     annotated = []
     for item in assessments:
         target_id = item.get("target_entity_id")
@@ -581,8 +1017,11 @@ def _annotate_assessments(
         if target_id in inherited_segment_ids and target_id not in direct_node_ids:
             copied["scope"] = "segment"
             copied["inherited_from"] = target_id
-        else:
+            copied["inherited_from_name"] = nodes_by_id.get(target_id, {}).get("name") or target_id
+        elif target_id in direct_node_ids:
             copied["scope"] = "entity"
+        else:
+            copied["scope"] = "related_entity"
         annotated.append(copied)
     return _dedupe_by_id(annotated)
 
@@ -645,7 +1084,13 @@ def _industry_structure_answer(
         "assessments": assessments,
         "profit_pool": [],
         "control_points": [],
+        "market_opportunity": [],
+        "entry_barriers": [],
+        "domestic_substitution": [],
+        "cooperation_value": [],
         "risks": [],
+        "business_value": None,
+        "analysis_dimensions": {},
         "limitations": "当前 /api/agent 是规则版 Agent；产业链层级划分基于现有 CSV 图谱中的 layer、segment 和 entity_type 字段。",
     }
 
@@ -743,6 +1188,7 @@ def _build_answer(
     nodes: List[Dict[str, Any]],
     relations: List[Dict[str, Any]],
     assessments: List[Dict[str, Any]],
+    value_role: List[Dict[str, Any]],
     profit_pool: List[Dict[str, Any]],
     control_points: List[Dict[str, Any]],
     market_opportunity: List[Dict[str, Any]],
@@ -750,7 +1196,21 @@ def _build_answer(
     domestic_substitution: List[Dict[str, Any]],
     cooperation_value: List[Dict[str, Any]],
     risks: List[Dict[str, Any]],
+    business_value: Optional[Dict[str, Any]],
 ) -> str:
+    if answer_type == ANSWER_TYPES["business_value"]:
+        return _build_business_value_answer(
+            nodes,
+            relations,
+            value_role,
+            profit_pool,
+            control_points,
+            market_opportunity,
+            entry_barriers,
+            risks,
+            business_value,
+        )
+
     if answer_type == ANSWER_TYPES["comprehensive"]:
         return _build_comprehensive_answer(
             nodes,
@@ -791,6 +1251,58 @@ def _build_answer(
         parts.append(f"相关分析判断：{assessment_text}。")
     if len(parts) == 1:
         parts.append("当前图谱中没有找到足够的结构化信息，需要继续补充实体、关系、证据或分析判断。")
+    return "\n".join(parts)
+
+
+def _build_business_value_answer(
+    nodes: List[Dict[str, Any]],
+    relations: List[Dict[str, Any]],
+    value_role: List[Dict[str, Any]],
+    profit_pool: List[Dict[str, Any]],
+    control_points: List[Dict[str, Any]],
+    market_opportunity: List[Dict[str, Any]],
+    entry_barriers: List[Dict[str, Any]],
+    risks: List[Dict[str, Any]],
+    business_value: Optional[Dict[str, Any]],
+) -> str:
+    primary = nodes[0] if nodes else {}
+    primary_name = primary.get("name") or "该节点"
+    if not business_value:
+        return (
+            f"当前图谱暂时无法对{primary_name}形成商业价值评分：缺少可用的价值作用、利润池、控制点、市场空间、"
+            "进入壁垒、合作价值、国产替代机会或风险 assessment，不能默认给出高价值结论。"
+        )
+
+    source_text = (
+        f"该判断来自产业环节继承评估（{', '.join(business_value.get('inherited_from', []))}），"
+        if business_value.get("scope") == "segment"
+        else "该判断包含节点直接评估，"
+    )
+    strengths = "、".join(business_value.get("strengths", [])[:3]) or "现有优势维度有限"
+    risks_text = "、".join(business_value.get("risks", [])[:2]) or "当前未匹配到突出的风险项"
+    relation_text = "；".join(
+        (relation.get("summary") or relation.get("description") or "").rstrip("。")
+        for relation in relations[:2]
+        if relation.get("summary") or relation.get("description")
+    )
+    parts = [
+        f"综合来看，{primary_name}商业价值等级为 {business_value.get('grade')}，评分 {business_value.get('score')}，置信度为{business_value.get('confidence')}。",
+        f"{source_text}主要价值来源包括：{strengths}。",
+    ]
+    if value_role:
+        parts.append(f"价值作用：{_format_assessments(value_role[:1])}。")
+    if market_opportunity:
+        parts.append(f"市场机会：{_format_assessments(market_opportunity[:2])}。")
+    if profit_pool:
+        parts.append(f"利润池：{_format_assessments(profit_pool[:2])}。")
+    if control_points:
+        parts.append(f"控制点：{_format_assessments(control_points[:2])}。")
+    if entry_barriers:
+        parts.append(f"进入壁垒：{_format_assessments(entry_barriers[:2])}。")
+    if relation_text:
+        parts.append(f"产业关系：{relation_text}。")
+    parts.append(f"主要风险：{risks_text}。建议：{business_value.get('recommendation')}")
+    parts.append("信息边界：不编造 ROI、市场份额、利润率或市场规模，所有判断以当前 graph.json 与 assessments 为准。")
     return "\n".join(parts)
 
 
@@ -886,13 +1398,17 @@ def _build_analysis_dimensions(context: Dict[str, Any]) -> Dict[str, bool]:
         "control_point_supported": bool(context.get("control_points")),
         "market_opportunity_supported": bool(context.get("market_opportunity")),
         "entry_barrier_supported": bool(context.get("entry_barriers")),
+        "business_value_supported": bool(context.get("business_value")),
     }
 
 
 def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
     entities = rule_result.get("matched_nodes") or rule_result.get("entities", [])
     relations = rule_result.get("matched_edges") or rule_result.get("relations", [])
-    is_comprehensive = rule_result.get("answer_type") == ANSWER_TYPES["comprehensive"]
+    is_comprehensive = rule_result.get("answer_type") in {
+        ANSWER_TYPES["comprehensive"],
+        ANSWER_TYPES["business_value"],
+    }
     assessment_limit = 8 if is_comprehensive else 5
     return {
         "question": rule_result.get("question", ""),
@@ -902,6 +1418,7 @@ def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
         "edges": [_summarize_edge(item) for item in relations[:8]],
         "evidence": [_summarize_evidence(item) for item in rule_result.get("evidence", [])[:8]],
         "assessments": [_summarize_assessment(item) for item in rule_result.get("assessments", [])[:assessment_limit]],
+        "value_role": [_summarize_assessment(item) for item in rule_result.get("value_role", [])[:2]],
         "profit_pool": [_summarize_assessment(item) for item in rule_result.get("profit_pool", [])[:3]],
         "control_points": [_summarize_assessment(item) for item in rule_result.get("control_points", [])[:3]],
         "market_opportunity": [_summarize_assessment(item) for item in rule_result.get("market_opportunity", [])[:3]],
@@ -909,11 +1426,14 @@ def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
         "domestic_substitution": [_summarize_assessment(item) for item in rule_result.get("domestic_substitution", [])[:2]],
         "cooperation_value": [_summarize_assessment(item) for item in rule_result.get("cooperation_value", [])[:2]],
         "risks": [_summarize_assessment(item) for item in rule_result.get("risks", [])[:3]],
+        "business_value": _summarize_business_value(rule_result.get("business_value")),
         "context_policy": (
             "只基于本上下文回答；不能编造上下文中不存在的实体、关系、证据或分析判断。"
+            "value_role 只代表 assessment_type=价值作用；"
             "profit_pool 只代表 assessment_type=利润池；market_opportunity 只代表市场空间，不能直接等同利润池。"
             "control_points 只代表控制点强度；entry_barriers、domestic_substitution、cooperation_value 需单独表述，不能统称控制点。"
             "scope=segment 表示该判断来自产业环节继承，不是节点直接评估。"
+            "business_value.score、grade、confidence 由后端计算，模型不得修改或重新计算。"
         ),
         "limitations": rule_result.get("limitations", ""),
     }
@@ -937,6 +1457,7 @@ def _merge_deepseek_result(
         "relations": rule_result.get("relations", []),
         "evidence": rule_result.get("evidence", []),
         "assessments": rule_result.get("assessments", []),
+        "value_role": rule_result.get("value_role", []),
         "profit_pool": rule_result.get("profit_pool", []),
         "control_points": rule_result.get("control_points", []),
         "market_opportunity": rule_result.get("market_opportunity", []),
@@ -944,6 +1465,7 @@ def _merge_deepseek_result(
         "domestic_substitution": rule_result.get("domestic_substitution", []),
         "cooperation_value": rule_result.get("cooperation_value", []),
         "risks": rule_result.get("risks", []),
+        "business_value": rule_result.get("business_value"),
         "analysis_dimensions": rule_result.get("analysis_dimensions", {}),
         "limitations": limitations,
         "mode": "deepseek",
@@ -991,4 +1513,25 @@ def _summarize_assessment(assessment: Dict[str, Any]) -> Dict[str, Any]:
         "evidence_ids": assessment.get("evidence_ids", []),
         "scope": assessment.get("scope", ""),
         "inherited_from": assessment.get("inherited_from", ""),
+    }
+
+
+def _summarize_business_value(business_value: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not business_value:
+        return None
+    return {
+        "score": business_value.get("score"),
+        "grade": business_value.get("grade"),
+        "confidence": business_value.get("confidence"),
+        "summary": business_value.get("summary", ""),
+        "core_dimensions": business_value.get("core_dimensions", []),
+        "auxiliary_dimensions": business_value.get("auxiliary_dimensions", []),
+        "strengths": business_value.get("strengths", [])[:5],
+        "risks": business_value.get("risks", [])[:4],
+        "recommendation": business_value.get("recommendation", ""),
+        "scope": business_value.get("scope", ""),
+        "inherited_from": business_value.get("inherited_from", []),
+        "assessment_count": business_value.get("assessment_count", 0),
+        "evidence_count": business_value.get("evidence_count", 0),
+        "limitations": business_value.get("limitations", ""),
     }
