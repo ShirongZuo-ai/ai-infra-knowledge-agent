@@ -7,7 +7,7 @@
       </div>
       <div class="tree-panel__legend">
         <span class="value-badge level--high">利润池·高</span>
-        <span>点击环节/分组可展开收起，点击实体查看画像</span>
+        <span>有关系连线的产品挂在技术下、公司挂在产品下；点击环节展开，点击实体看画像</span>
       </div>
     </div>
 
@@ -19,12 +19,14 @@
 import * as echarts from 'echarts';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-import type { AssessmentItem, LayerGroup, MapEntity } from '@/types/graph';
+import type { AssessmentItem, LayerGroup, MapEntity, SegmentGroup } from '@/types/graph';
 import { topAssessments } from '@/utils/graph';
 
 const props = defineProps<{
   layerGroups: LayerGroup[];
   active: boolean;
+  // 当前选中实体所在的环节名：树默认展开这个环节，打开页面即可看到完整拆解路径。
+  selectedSegment?: string;
 }>();
 
 const emit = defineEmits<{
@@ -33,13 +35,6 @@ const emit = defineEmits<{
 
 const chartRef = ref<HTMLDivElement>();
 let chart: echarts.ECharts | null = null;
-
-// 树状拆解的分组顺序：按任务要求 关键技术 → 产品/服务 → 公司主体。
-const TYPE_GROUP_ORDER: Array<{ type: string; label: string }> = [
-  { type: 'Technology', label: '关键技术' },
-  { type: 'ProductService', label: '产品/服务' },
-  { type: 'Company', label: '公司主体' },
-];
 
 const LAYER_COLORS: Record<string, string> = {
   上游基础层: '#2563eb',
@@ -120,18 +115,110 @@ function entityTooltip(node: MapEntity) {
   return `<strong>${node.name}</strong><br/>${summary}${badges ? `<br/><br/>${badges}` : ''}`;
 }
 
-// expandSegment：只展开这个环节的实体明细，其余收起（默认全部收起，点击按需展开）。
+function entityLeaf(node: MapEntity, color: string): TreeNode {
+  return {
+    name: node.name,
+    nodeId: node.id,
+    label: { fontSize: 12 },
+    itemStyle: { color },
+    tooltip: { formatter: entityTooltip(node) },
+  };
+}
+
+// 环节内按真实关系构建「技术 → 产品 → 公司」链：
+// 有连线的产品挂到对应技术下、公司挂到对应产品下；没连线的落到保底分组，保证一个不丢。
+function buildSegmentChain(segment: SegmentGroup): TreeNode[] {
+  const bucketOf = (type: string) =>
+    segment.typeGroups.find((item) => item.type === type)?.nodes ?? [];
+  const techs = bucketOf('Technology');
+  const products = [...bucketOf('ProductService'), ...bucketOf('Product')];
+  const companies = bucketOf('Company');
+  const productById = new Map(products.map((node) => [node.id, node]));
+  const companyById = new Map(companies.map((node) => [node.id, node]));
+
+  const counterpartIds = (node: MapEntity) => node.relationSummary.map((item) => item.counterpartId);
+
+  const usedCompanies = new Set<string>();
+  const companyChildren = (product: MapEntity): TreeNode[] =>
+    counterpartIds(product)
+      .filter((id) => companyById.has(id))
+      .map((id) => {
+        usedCompanies.add(id);
+        return entityLeaf(companyById.get(id)!, '#d97706');
+      });
+
+  // 有子节点的技术/产品，标签放到节点下方：默认的“朝左”会和同层其它环节的文字互相压字。
+  const midLabel = { fontSize: 12, position: 'bottom', distance: 4 };
+
+  const usedProducts = new Set<string>();
+  const productNode = (product: MapEntity): TreeNode => {
+    const children = companyChildren(product);
+    const leaf = entityLeaf(product, '#0ea5e9');
+    return children.length ? { ...leaf, label: midLabel, children } : leaf;
+  };
+
+  const techNodes: TreeNode[] = techs.map((tech) => {
+    const linkedProducts = counterpartIds(tech)
+      .filter((id) => productById.has(id) && !usedProducts.has(id))
+      .map((id) => {
+        usedProducts.add(id);
+        return productNode(productById.get(id)!);
+      });
+    const leaf = entityLeaf(tech, '#7c3aed');
+    return linkedProducts.length ? { ...leaf, label: midLabel, children: linkedProducts } : leaf;
+  });
+
+  const restProducts = products.filter((node) => !usedProducts.has(node.id)).map(productNode);
+  const restCompanies = companies
+    .filter((node) => !usedCompanies.has(node.id))
+    .map((node) => entityLeaf(node, '#d97706'));
+
+  const groups: TreeNode[] = [];
+  if (techNodes.length) {
+    groups.push({
+      name: `关键技术 (${techs.length})`,
+      label: { fontSize: 12, color: '#475569' },
+      itemStyle: { color: '#94a3b8' },
+      collapsed: false,
+      children: techNodes,
+    });
+  }
+  if (restProducts.length) {
+    groups.push({
+      name: `产品/服务 (${restProducts.length})`,
+      label: { fontSize: 12, color: '#475569' },
+      itemStyle: { color: '#94a3b8' },
+      collapsed: false,
+      children: restProducts,
+    });
+  }
+  if (restCompanies.length) {
+    groups.push({
+      name: `公司主体 (${restCompanies.length})`,
+      label: { fontSize: 12, color: '#475569' },
+      itemStyle: { color: '#94a3b8' },
+      collapsed: false,
+      children: restCompanies,
+    });
+  }
+  return groups;
+}
+
+// expandSegment：展开这个环节的拆解链，其余收起（点击环节可继续展开）。
 function buildTree(expandSegment?: string): TreeNode {
   return {
     name: 'AI 基建产业链',
     label: { fontSize: 15, fontWeight: 700 },
     children: props.layerGroups.map((group) => {
       const color = LAYER_COLORS[group.layer] || '#475569';
+      const containsExpanded = group.segments.some((segment) => segment.name === expandSegment);
       return {
         name: group.layer,
         label: { fontSize: 14, fontWeight: 650, color },
         itemStyle: { color },
         lineStyle: { color },
+        // 展开某环节时收起其它层级，把纵向空间让给拆解链，避免标签互相压字。
+        collapsed: expandSegment ? !containsExpanded : false,
         children: group.segments.map((segment) => ({
           name: segment.name,
           nodeId: segment.segmentNodeId,
@@ -139,27 +226,7 @@ function buildTree(expandSegment?: string): TreeNode {
           itemStyle: { color, borderColor: color },
           lineStyle: { color: '#cbd5e1' },
           collapsed: segment.name !== expandSegment,
-          children: TYPE_GROUP_ORDER.flatMap(({ type, label }) => {
-            const bucket = segment.typeGroups.find((item) => item.type === type);
-            if (!bucket?.nodes.length) {
-              return [];
-            }
-            return [
-              {
-                name: `${label} (${bucket.nodes.length})`,
-                label: { fontSize: 12, color: '#475569' },
-                itemStyle: { color: '#94a3b8' },
-                collapsed: false,
-                children: bucket.nodes.map((node) => ({
-                  name: node.name,
-                  nodeId: node.id,
-                  label: { fontSize: 12 },
-                  itemStyle: { color: '#0ea5e9' },
-                  tooltip: { formatter: entityTooltip(node) },
-                })),
-              },
-            ];
-          }),
+          children: buildSegmentChain(segment),
         })),
       };
     }),
@@ -221,11 +288,11 @@ function renderChart(expandSegment?: string) {
     }
   }
 
-  chart.setOption(buildOption(expandSegment), true);
+  chart.setOption(buildOption(expandSegment ?? props.selectedSegment), true);
 }
 
 watch(
-  () => [props.active, props.layerGroups] as const,
+  () => [props.active, props.layerGroups, props.selectedSegment] as const,
   async () => {
     await nextTick();
     renderChart();

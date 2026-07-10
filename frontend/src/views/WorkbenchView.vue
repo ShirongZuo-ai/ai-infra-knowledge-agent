@@ -51,6 +51,7 @@
                 <IndustryTree
                   :layer-groups="layerGroups"
                   :active="activeMainTab === 'tree'"
+                  :selected-segment="selectedNode?.segment"
                   @select-node="selectNode"
                 />
               </el-tab-pane>
