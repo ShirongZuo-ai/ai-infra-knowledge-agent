@@ -70,11 +70,11 @@ ev_068,国家网信办发布生成式人工智能服务管理办法修订稿,政
 ev_069,深信服2025年AI安全业务收入45亿元同比增长90%,官网,深信服,2026-01-20,https://static.cninfo.com.cn/finalpage/2026-04-01/1225066411.PDF,深信服2025年AI安全业务收入达45亿元同比增长90%；AI防火墙和模型安全检测产品成为增长主力。,segment_security;company_hikvision,企业关系,4
 ev_070,2025年中国数字安全产业市场规模887.43亿元,研报,数字安全产业年度报告,2026-06-30,https://www.dwcon.cn/uploads/file/2025/621%E3%80%90%E6%95%B0%E4%B8%96%E5%92%A8%E8%AF%A2%E3%80%91%E4%B8%AD%E5%9B%BD%E6%95%B0%E5%AD%97%E5%AE%89%E5%85%A8%E4%BA%A7%E4%B8%9A%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A2025-%E5%85%AC%E5%BC%80%E7%89%88v5.pdf,2025年数字安全市场规模887.43亿元；北京数字安全产业规模达1046亿元占全国48%。,segment_security,产业链划分,3
 ev_071,AI技术在制造金融生物医药等行业渗透率不断提升,政策,中国政府网,2026-01-10,https://www.gov.cn/zhengce/202601/content_7054423.htm,AI技术在制造、金融、生物医药等行业的渗透率不断提升，算力中心持续上马，数据平台项目在多地推进。,segment_industry_customer,产业链划分,5
-ev_072,华为昇腾AI处理器支撑Atlas 900集群峰值256万亿次/秒,官网,华为,2026-07-01,https://www.huawei.com,华为昇腾AI处理器是自研AI加速芯片，支撑Atlas 900 AI集群，峰值性能达256万亿次/秒，支持多模态AI技术。,segment_ai_chip;company_huawei;product_ascend,技术判断,5
-ev_073,寒武纪2025年上半年营收28.8亿元主导45项国际国内标准,官网,寒武纪,2025-08-01,https://www.cambricon.com,寒武纪专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,segment_gpu;company_cambricon,企业财务,5
-ev_074,摩尔线程2025年胡润中国AI企业50强排名第二价值3100亿元,新闻,胡润研究院,2025-12-01,https://www.hurun.net,摩尔线程2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,segment_gpu;company_moorethreads,企业关系,3
-ev_075,浪潮信息占中国AI服务器市场46.6%全球份额超35%,新闻,浪潮信息,2026-06-01,https://www.inspur.com,浪潮信息是中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,segment_ai_server;company_inspur,产业链划分,5
-ev_076,万国数据覆盖全国逾70座数据中心机柜超19万,官网,万国数据,2026-07-01,https://www.gds-services.com,万国数据是国内领先的高性能数据中心运营商，覆盖全国逾70座数据中心，机柜超19万。,segment_data_center;company_gds,企业关系,5
+ev_072,华为昇腾AI处理器支撑Atlas 900集群峰值256万亿次/秒,官网,华为,2026-07-01,https://e.huawei.com/cn/products/computing/ascend,华为昇腾AI处理器是自研AI加速芯片，支撑Atlas 900 AI集群，峰值性能达256万亿次/秒，支持多模态AI技术。,segment_ai_chip;company_huawei;product_ascend,技术判断,5
+ev_073,寒武纪2025年上半年营收28.8亿元主导45项国际国内标准,新闻,新浪财经,2025-08-26,https://finance.sina.com.cn/stock/aigc/stockfs/2025-08-26/doc-infnismu1290269.shtml,寒武纪专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,segment_gpu;company_cambricon,企业财务,4
+ev_074,摩尔线程2025年胡润中国AI企业50强排名第二价值3100亿元,新闻,国际科技创新中心,2026-01-20,https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202601/t20260120_235954.html,摩尔线程2025年胡润中国人工智能企业50强排名第二，价值3100亿元。,segment_gpu;company_moorethreads,企业关系,3
+ev_075,浪潮信息占中国AI服务器市场46.6%全球份额超35%,新闻,浪潮信息,2025-02-12,https://www.ieisystem.com/about/news/16779.html,浪潮信息是中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,segment_ai_server;company_inspur,产业链划分,5
+ev_076,万国数据覆盖全国逾70座数据中心机柜超19万,研报,IDC,2026-07-01,https://www.idcdaohang.com/datacenter/4584.html,万国数据是国内领先的高性能数据中心运营商，覆盖全国逾70座数据中心，机柜超19万。,segment_data_center;company_gds,企业关系,5
 ev_077,秦淮数据中国区投运及在建规模近900MW PUE达1.128,官网,秦淮数据,2026-07-01,https://www.chindatagroup.com/?lang=cn,秦淮数据是超大规模算力基础设施创新领导者，中国区投运及在建规模近900MW，PUE达1.128。,segment_data_center;company_chindata,企业关系,5
 ev_078,华为云2025年AI云市场份额13.1%中国第二,新闻,今日头条,2026-05-09,https://www.toutiao.com/article/7547955974229770762/,2025年中国AI云市场总规模567亿元，华为云市场份额13.1%位列第二。,segment_cloud_compute;company_huaweicloud,产业链划分,3
 ev_079,火山引擎2025年AI云市场份额14.8%位居第二,新闻,今日头条,2026-05-09,https://www.toutiao.com/article/7547955974229770762/,字节跳动旗下火山引擎2025年AI云市场份额14.8%，位居第二。,segment_cloud_compute;company_volcanoengine,产业链划分,3
