@@ -7,7 +7,7 @@
       </div>
       <div class="tree-panel__legend">
         <span class="value-badge level--high">利润池·高</span>
-        <span>有关系连线的产品挂在技术下、公司挂在产品下；点击环节展开，点击实体看画像</span>
+        <span>有连线的产品挂在技术下，「← 公司」为提供方；点击环节/大类展开收起，点实体看画像</span>
       </div>
     </div>
 
@@ -138,23 +138,17 @@ function buildSegmentChain(segment: SegmentGroup): TreeNode[] {
 
   const counterpartIds = (node: MapEntity) => node.relationSummary.map((item) => item.counterpartId);
 
+  // 公司不再单独占一级（会造成标签漂移互相压字），改为内联标注在产品叶子上：
+  // 「NVIDIA H100 GPU ← NVIDIA」。有连线的公司从「公司主体」保底组中剔除避免重复。
   const usedCompanies = new Set<string>();
-  const companyChildren = (product: MapEntity): TreeNode[] =>
-    counterpartIds(product)
-      .filter((id) => companyById.has(id))
-      .map((id) => {
-        usedCompanies.add(id);
-        return entityLeaf(companyById.get(id)!, '#d97706');
-      });
-
-  // 有子节点的技术/产品，标签放到节点下方：默认的“朝左”会和同层其它环节的文字互相压字。
-  const midLabel = { fontSize: 12, position: 'bottom', distance: 4 };
-
   const usedProducts = new Set<string>();
+
   const productNode = (product: MapEntity): TreeNode => {
-    const children = companyChildren(product);
+    const companyIds = counterpartIds(product).filter((id) => companyById.has(id));
+    companyIds.forEach((id) => usedCompanies.add(id));
+    const names = companyIds.map((id) => companyById.get(id)!.name);
     const leaf = entityLeaf(product, '#0ea5e9');
-    return children.length ? { ...leaf, label: midLabel, children } : leaf;
+    return names.length ? { ...leaf, name: `${product.name} ← ${names.join('、')}` } : leaf;
   };
 
   const techNodes: TreeNode[] = techs.map((tech) => {
@@ -165,7 +159,7 @@ function buildSegmentChain(segment: SegmentGroup): TreeNode[] {
         return productNode(productById.get(id)!);
       });
     const leaf = entityLeaf(tech, '#7c3aed');
-    return linkedProducts.length ? { ...leaf, label: midLabel, children: linkedProducts } : leaf;
+    return linkedProducts.length ? { ...leaf, children: linkedProducts } : leaf;
   });
 
   const restProducts = products.filter((node) => !usedProducts.has(node.id)).map(productNode);
@@ -212,6 +206,21 @@ function buildTree(expandSegment?: string): TreeNode {
     children: props.layerGroups.map((group) => {
       const color = LAYER_COLORS[group.layer] || '#475569';
       const containsExpanded = group.segments.some((segment) => segment.name === expandSegment);
+
+      const segmentNode = (segment: SegmentGroup): TreeNode => ({
+        name: segment.name,
+        nodeId: segment.segmentNodeId,
+        // 展开某环节时，兄弟环节只显示名字不带价值徽章——宽徽章会和链条叶子标签打架。
+        label:
+          !expandSegment || segment.name === expandSegment
+            ? segmentLabel(segment.name, segment.assessments)
+            : { fontSize: 13, fontWeight: 650, color: '#0f172a' },
+        itemStyle: { color, borderColor: color },
+        lineStyle: { color: '#cbd5e1' },
+        collapsed: segment.name !== expandSegment,
+        children: buildSegmentChain(segment),
+      });
+
       return {
         name: group.layer,
         label: { fontSize: 14, fontWeight: 650, color },
@@ -219,15 +228,25 @@ function buildTree(expandSegment?: string): TreeNode {
         lineStyle: { color },
         // 展开某环节时收起其它层级，把纵向空间让给拆解链，避免标签互相压字。
         collapsed: expandSegment ? !containsExpanded : false,
-        children: group.segments.map((segment) => ({
-          name: segment.name,
-          nodeId: segment.segmentNodeId,
-          label: segmentLabel(segment.name, segment.assessments),
-          itemStyle: { color, borderColor: color },
-          lineStyle: { color: '#cbd5e1' },
-          collapsed: segment.name !== expandSegment,
-          children: buildSegmentChain(segment),
-        })),
+        // 层与环节之间插入产业大类；未分组的层（支撑生态层）环节直接平铺。
+        children: group.categories.flatMap((category) => {
+          if (!category.name) {
+            return category.segments.map(segmentNode);
+          }
+          const containsExpandedSegment = category.segments.some(
+            (segment) => segment.name === expandSegment,
+          );
+          return [
+            {
+              name: category.name,
+              label: { fontSize: 13, fontWeight: 600, color: '#334155' },
+              itemStyle: { color: '#64748b' },
+              lineStyle: { color },
+              collapsed: expandSegment ? !containsExpandedSegment : false,
+              children: category.segments.map(segmentNode),
+            },
+          ];
+        }),
       };
     }),
   };

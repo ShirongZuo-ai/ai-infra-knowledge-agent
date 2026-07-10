@@ -100,11 +100,15 @@ export function useGraphWorkbench() {
       return;
     }
 
+    // 乐观渲染:用户消息立即上屏(result=null 显示"思考中"),回答到达后原位填充。
+    const entry: AgentHistoryEntry = { question: value, mode, result: null };
+    agentHistory.value.push(entry);
     asking.value = true;
     try {
       // /api/agent 两种模式（含 deepseek 失败回退）都返回富结构，result.mode 标记实际引擎。
-      const result = await askAgent(value, mode);
-      agentHistory.value.push({ question: value, mode, result });
+      entry.result = await askAgent(value, mode);
+    } catch (error) {
+      entry.error = error instanceof Error ? error.message : '请求失败，请稍后重试';
     } finally {
       asking.value = false;
     }

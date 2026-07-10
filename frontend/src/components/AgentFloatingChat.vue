@@ -23,7 +23,7 @@
         <div ref="messagesRef" class="agent-float__messages">
           <div v-if="history.length === 0" class="agent-float__empty">
             <p>问点什么吧，比如：</p>
-            <el-button v-for="item in examples" :key="item" text size="small" @click="submit(item)">
+            <el-button v-for="item in examples" :key="item" text size="small" @click="fillDraft(item)">
               {{ item }}
             </el-button>
           </div>
@@ -31,7 +31,21 @@
           <div v-for="(entry, index) in history" :key="index" class="agent-float__exchange">
             <div class="agent-float__bubble agent-float__bubble--user">{{ entry.question }}</div>
 
-            <div class="agent-float__bubble agent-float__bubble--assistant">
+            <!-- 等待中:用户消息已上屏,DeepSeek 生成中 -->
+            <div
+              v-if="!entry.result && !entry.error"
+              class="agent-float__bubble agent-float__bubble--assistant agent-float__bubble--loading"
+            >
+              DeepSeek 分析中…
+            </div>
+
+            <!-- 请求失败 -->
+            <div v-else-if="!entry.result" class="agent-float__bubble agent-float__bubble--assistant">
+              <el-tag size="small" type="danger" effect="plain">请求失败</el-tag>
+              <p class="agent-answer__text">{{ entry.error }}</p>
+            </div>
+
+            <div v-else class="agent-float__bubble agent-float__bubble--assistant">
               <div class="agent-answer__meta">
                 <el-tag size="small" type="primary" effect="plain">
                   {{ formatAnswerType(entry.result.answer_type) }}
@@ -265,9 +279,6 @@
             </div>
           </div>
 
-          <div v-if="loading" class="agent-float__bubble agent-float__bubble--assistant agent-float__bubble--loading">
-            思考中…
-          </div>
         </div>
 
         <div class="agent-float__composer">
@@ -311,20 +322,20 @@ const draft = ref('');
 // 问答统一走 DeepSeek；后端未配密钥/调用失败时自动回退规则检索，
 // 此时回答上会标注橙色「DeepSeek→规则回退」，limitations 里带具体原因。
 function engineLabel(entry: AgentHistoryEntry) {
-  if (entry.result.mode === 'deepseek') {
+  if (entry.result?.mode === 'deepseek') {
     return 'DeepSeek';
   }
-  if (entry.result.mode === 'rules_fallback') {
+  if (entry.result?.mode === 'rules_fallback') {
     return 'DeepSeek→规则回退';
   }
   return '规则版';
 }
 
 function engineTagType(entry: AgentHistoryEntry) {
-  if (entry.result.mode === 'deepseek') {
+  if (entry.result?.mode === 'deepseek') {
     return 'success';
   }
-  if (entry.result.mode === 'rules_fallback') {
+  if (entry.result?.mode === 'rules_fallback') {
     return 'warning';
   }
   return 'info';
@@ -426,18 +437,18 @@ function handleSubmit() {
   submit(draft.value);
 }
 
-// 供外部（实体画像的推荐问题）调用：打开面板并直接提问。
-// 传入的问题已带实体名，这里不再走 buildQuestion 二次拼接。
-function openAndAsk(question: string) {
-  open.value = true;
-  const value = question.trim();
-  if (!value) {
-    return;
-  }
-  emit('ask', value);
+// 点击示例/推荐问题：只填入输入框，由用户确认后再发送（避免误触直接调用 AI）。
+function fillDraft(question: string) {
+  draft.value = question;
 }
 
-defineExpose({ openAndAsk });
+// 供外部（实体画像的推荐问题）调用：打开面板并把问题填入输入框。
+function openWithDraft(question: string) {
+  open.value = true;
+  draft.value = question.trim();
+}
+
+defineExpose({ openWithDraft });
 
 function toggleDetail(index: number) {
   openDetailIndex.value = openDetailIndex.value === index ? null : index;
@@ -449,7 +460,7 @@ function isDetailOpen(index: number) {
 
 function nodesById(entry: AgentHistoryEntry): Record<string, GraphNode> {
   const map: Record<string, GraphNode> = {};
-  for (const node of entry.result.entities) {
+  for (const node of entry.result?.entities ?? []) {
     map[node.id] = node;
   }
   return map;
@@ -457,7 +468,7 @@ function nodesById(entry: AgentHistoryEntry): Record<string, GraphNode> {
 
 function evidenceById(entry: AgentHistoryEntry): Record<string, EvidenceItem> {
   const map: Record<string, EvidenceItem> = {};
-  for (const item of entry.result.evidence) {
+  for (const item of entry.result?.evidence ?? []) {
     map[item.id] = item;
   }
   return map;
@@ -468,6 +479,9 @@ function resolveNodeName(entry: AgentHistoryEntry, nodeId: string) {
 }
 
 function showGenericAssessments(entry: AgentHistoryEntry) {
+  if (!entry.result) {
+    return false;
+  }
   const {
     assessments,
     profit_pool,

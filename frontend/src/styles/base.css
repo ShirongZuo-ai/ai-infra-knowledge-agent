@@ -159,7 +159,7 @@ textarea {
 }
 
 .workspace-right {
-  height: calc(100vh - 156px);
+  height: calc(100vh - 235px);
   overflow-x: hidden;
   overflow-y: auto;
   padding-right: 6px;
@@ -167,11 +167,16 @@ textarea {
 }
 
 .workspace-right::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
+/* 滚动条滑块平时隐藏、悬停该栏时才显示:避免和聊天面板的滚动条并排杵着 */
 .workspace-right::-webkit-scrollbar-thumb {
   border-radius: 999px;
+  background: transparent;
+}
+
+.workspace-right:hover::-webkit-scrollbar-thumb {
   background: #cbd5e1;
 }
 
@@ -191,7 +196,7 @@ textarea {
 }
 
 .layer-sidebar {
-  height: calc(100vh - 156px);
+  height: calc(100vh - 235px);
   min-height: 640px;
   overflow: hidden;
 }
@@ -228,6 +233,46 @@ textarea {
   justify-content: space-between;
   padding-right: 10px;
   font-weight: 650;
+}
+
+/* 侧边栏产业大类小节标题 */
+.category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 2px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+}
+
+.category-heading small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.category-heading--toggle {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.category-heading--toggle:hover {
+  background: #e2e8f0;
+}
+
+.segment-block--in-category {
+  margin-left: 10px;
 }
 
 .segment-block {
@@ -395,7 +440,9 @@ textarea {
 }
 
 .main-card {
-  min-height: 610px;
+  /* 高度由 tabs 内容自适应(见 .main-tabs > .el-tabs__content);
+     旧的 min-height:610px 会在矮屏把卡片撑出视口,产生整页滚动条 */
+  min-height: 0;
 }
 
 .main-card > .el-card__body {
@@ -409,7 +456,9 @@ textarea {
 }
 
 .main-tabs > .el-tabs__content {
-  height: 596px;
+  /* 随视口伸缩(顶部条+指标卡+搜索+tab头约355px),写死596px会在矮屏撑出整页滚动条 */
+  height: calc(100vh - 357px);
+  min-height: 520px;
 }
 
 .main-tabs .el-tab-pane {
@@ -806,6 +855,32 @@ textarea {
 .level--mid { background: #fffbeb; color: #b45309; }
 .level--low { background: #f1f5f9; color: #64748b; }
 
+/* 产业地图:大类分组 */
+.category-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.category-block__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--blue);
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.category-block__title small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 /* 商业价值标记（产业地图/树状视图） */
 .value-badges {
   display: flex;
@@ -839,6 +914,9 @@ textarea {
 
 /* 产业拆解树 */
 .tree-panel {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--panel-bg);
@@ -853,8 +931,8 @@ textarea {
 }
 
 .tree-chart {
-  height: calc(100vh - 320px);
-  min-height: 560px;
+  flex: 1;
+  min-height: 0;
 }
 
 .assess-card p {
@@ -1335,6 +1413,20 @@ textarea {
   gap: 12px;
   overflow-y: auto;
   padding: 14px;
+  scrollbar-width: thin;
+}
+
+.agent-float__messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.agent-float__messages::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.agent-float__messages:hover::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
 }
 
 .agent-float__empty {

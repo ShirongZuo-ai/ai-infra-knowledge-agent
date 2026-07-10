@@ -16,9 +16,20 @@
             <span>{{ group.nodeCount }} 节点 / {{ group.edgeCount }} 关系</span>
           </div>
 
-          <div class="segment-grid">
+          <div class="category-flow">
+            <section
+              v-for="category in group.categories"
+              :key="`${group.layer}-${category.name || '_flat'}`"
+              class="category-block"
+            >
+              <header v-if="category.name" class="category-block__title">
+                {{ category.name }}
+                <small>{{ category.nodeCount }} 实体</small>
+              </header>
+
+              <div class="segment-grid">
             <article
-              v-for="segment in group.segments"
+              v-for="segment in category.segments"
               :key="`${group.layer}-${segment.name}`"
               class="segment-card"
             >
@@ -90,6 +101,8 @@
                 </section>
               </div>
             </article>
+              </div>
+            </section>
           </div>
         </section>
       </div>

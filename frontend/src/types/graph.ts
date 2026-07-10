@@ -215,12 +215,23 @@ export interface AgentPayload {
 export interface AgentHistoryEntry {
   question: string;
   mode: AgentMode;
-  result: AgentPayload;
+  // 乐观渲染:用户消息先上屏(result 为 null 表示等待中),回答到达后填充;失败时写 error。
+  result: AgentPayload | null;
+  error?: string;
+}
+
+// 产业大类:层与环节之间的分组(如 上游基础层→算力芯片→GPU)。
+// name 为空串表示该层不分大类(如支撑生态层),界面按平铺渲染。
+export interface CategoryGroup {
+  name: string;
+  segments: SegmentGroup[];
+  nodeCount: number;
 }
 
 export interface LayerGroup {
   layer: string;
   segments: SegmentGroup[];
+  categories: CategoryGroup[];
   nodeCount: number;
   edgeCount: number;
 }
