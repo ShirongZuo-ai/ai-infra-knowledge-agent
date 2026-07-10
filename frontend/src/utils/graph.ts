@@ -1,5 +1,6 @@
 import { LAYER_ORDER } from '@/config/app';
 import type {
+  AssessmentItem,
   EntityTypeGroup,
   GraphEdge,
   GraphNode,
@@ -12,6 +13,46 @@ import type {
 import { formatEdgeType, formatNodeType, normalizeLayer } from '@/utils/format';
 
 const ENTITY_TYPE_ORDER = ['Company', 'ProductService', 'Technology'];
+
+// 价值标记的展示优先级：越靠前越先展示（利润池/控制点是商业分析的核心）。
+const ASSESSMENT_PRIORITY = [
+  '利润池',
+  '控制点强度',
+  '进入壁垒',
+  '风险水平',
+  '市场空间',
+  '国产替代机会',
+  '合作价值',
+  '价值作用',
+];
+
+function assessmentRank(type: string) {
+  const index = ASSESSMENT_PRIORITY.indexOf(type);
+  return index === -1 ? ASSESSMENT_PRIORITY.length : index;
+}
+
+// 按优先级取前 N 条分析判断，供地图/树状视图挂价值徽章。
+export function topAssessments(items: AssessmentItem[] | undefined, limit: number) {
+  if (!items?.length) {
+    return [];
+  }
+  return [...items].sort((a, b) => assessmentRank(a.type) - assessmentRank(b.type)).slice(0, limit);
+}
+
+function buildAssessmentsByEntity(assessments: AssessmentItem[] | undefined) {
+  const map = new Map<string, AssessmentItem[]>();
+  for (const item of assessments || []) {
+    const key = item.target_entity_id;
+    if (!key) {
+      continue;
+    }
+    if (!map.has(key)) {
+      map.set(key, []);
+    }
+    map.get(key)?.push(item);
+  }
+  return map;
+}
 
 export function buildNodeMap(nodes: GraphNode[]) {
   return new Map(nodes.map((node) => [node.id, node]));
@@ -82,6 +123,7 @@ export function groupByLayer(payload: GraphPayload): LayerGroup[] {
   const nodeMap = buildNodeMap(normalizedNodes);
   const edgesByNode = buildEdgesByNode(payload.edges);
   const edgesBySegment = countEdgesBySegment(normalizedNodes, payload.edges);
+  const assessmentsByEntity = buildAssessmentsByEntity(payload.assessments);
   const layerMap = new Map<string, Map<string, GraphNode[]>>();
 
   for (const node of normalizedNodes) {
@@ -112,13 +154,19 @@ export function groupByLayer(payload: GraphPayload): LayerGroup[] {
         const entities: MapEntity[] = sortedNodes.map((node) => ({
           ...node,
           relationSummary: buildRelationSummary(node.id, edgesByNode, nodeMap),
+          assessments: assessmentsByEntity.get(node.id),
         }));
+
+        // 环节自身的分析判断挂在该环节的 IndustrySegment 节点上。
+        const segmentNode = sortedNodes.find((node) => node.type === 'IndustrySegment');
 
         return {
           name,
           nodes: sortedNodes,
           edgeCount: edgesBySegment.get(name) || 0,
           typeGroups: groupByType(entities),
+          segmentNodeId: segmentNode?.id,
+          assessments: segmentNode ? assessmentsByEntity.get(segmentNode.id) : undefined,
         };
       })
       .sort((a, b) => b.nodes.length - a.nodes.length || a.name.localeCompare(b.name, 'zh-CN'));

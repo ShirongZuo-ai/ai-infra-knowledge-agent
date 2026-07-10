@@ -12,8 +12,10 @@ export function formatEdgeType(type: string, name?: string) {
   return name || EDGE_TYPE_LABELS[type] || type || '关系';
 }
 
-export function formatScore(score: number | string | undefined) {
-  if (score === undefined || score === '') {
+export function formatScore(score: number | string | undefined | null) {
+  // CSV 里偶有 "null"/"None" 字面量，视同未评分，避免界面出现 "null/5"。
+  const text = String(score ?? '').trim().toLowerCase();
+  if (!text || text === 'null' || text === 'none') {
     return '未评分';
   }
   return `${score}/5`;

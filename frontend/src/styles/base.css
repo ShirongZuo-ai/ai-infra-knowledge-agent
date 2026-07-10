@@ -806,6 +806,57 @@ textarea {
 .level--mid { background: #fffbeb; color: #b45309; }
 .level--low { background: #f1f5f9; color: #64748b; }
 
+/* 商业价值标记（产业地图/树状视图） */
+.value-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.value-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.value-badge--mini {
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.entity-chip__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+/* 产业拆解树 */
+.tree-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+}
+
+.tree-panel__legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tree-chart {
+  height: calc(100vh - 320px);
+  min-height: 560px;
+}
+
 .assess-card p {
   margin: 6px 0 0;
   color: #334155;

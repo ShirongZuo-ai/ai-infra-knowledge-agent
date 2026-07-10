@@ -57,6 +57,8 @@ export interface GraphPayload {
   nodes: GraphNode[];
   edges: GraphEdge[];
   evidence: EvidenceItem[];
+  // /api/graph 会带上全量分析判断，用于地图/树状视图直接挂价值标记。
+  assessments?: AssessmentItem[];
 }
 
 export interface NodeDetailPayload {
@@ -176,6 +178,9 @@ export interface SegmentGroup {
   nodes: GraphNode[];
   edgeCount: number;
   typeGroups: EntityTypeGroup[];
+  // 该环节对应 IndustrySegment 节点上的分析判断（利润池/控制点等），用于价值标记。
+  segmentNodeId?: string;
+  assessments?: AssessmentItem[];
 }
 
 export interface RelationSummaryItem {
@@ -187,6 +192,7 @@ export interface RelationSummaryItem {
 
 export interface MapEntity extends GraphNode {
   relationSummary: RelationSummaryItem[];
+  assessments?: AssessmentItem[];
 }
 
 export interface EntityTypeGroup {

@@ -30,6 +30,19 @@
                 <el-tag size="small" effect="plain">{{ segment.edgeCount }} 关系</el-tag>
               </header>
 
+              <!-- 商业价值标记：环节级利润池/控制点/进入壁垒等 -->
+              <div v-if="segmentBadges(segment).length" class="value-badges">
+                <span
+                  v-for="item in segmentBadges(segment)"
+                  :key="item.id"
+                  class="value-badge"
+                  :class="levelClass(item.value_level)"
+                  :title="`${item.type}（${item.value_level}）：${item.summary}`"
+                >
+                  {{ item.type }}·{{ item.value_level || '待评' }}
+                </span>
+              </div>
+
               <div class="segment-card__groups">
                 <section
                   v-for="typeGroup in segment.typeGroups"
@@ -55,6 +68,17 @@
                       @click="$emit('selectNode', node.id)"
                     >
                       <div class="entity-chip__name">{{ node.name }}</div>
+                      <div v-if="chipBadges(node).length" class="entity-chip__values">
+                        <span
+                          v-for="item in chipBadges(node)"
+                          :key="item.id"
+                          class="value-badge value-badge--mini"
+                          :class="levelClass(item.value_level)"
+                          :title="`${item.type}（${item.value_level}）：${item.summary}`"
+                        >
+                          {{ item.type }}·{{ item.value_level || '待评' }}
+                        </span>
+                      </div>
                       <div v-if="node.relationSummary.length" class="entity-chip__relations">
                         {{ formatRelationSummary(node.relationSummary) }}
                       </div>
@@ -76,7 +100,8 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue';
 
-import type { LayerGroup, MapEntity, RelationSummaryItem } from '@/types/graph';
+import type { LayerGroup, MapEntity, RelationSummaryItem, SegmentGroup } from '@/types/graph';
+import { topAssessments } from '@/utils/graph';
 
 const props = defineProps<{
   layerGroups: LayerGroup[];
@@ -90,6 +115,25 @@ defineEmits<{
 const displayMode = ref('标准');
 const displayOptions = ['标准', '紧凑'];
 const nodeRefs = new Map<string, HTMLElement>();
+
+// 环节卡片最多亮 3 个价值标记，实体 chip 最多 2 个，避免密集恐惧。
+function segmentBadges(segment: SegmentGroup) {
+  return topAssessments(segment.assessments, 3);
+}
+
+function chipBadges(node: MapEntity) {
+  return topAssessments(node.assessments, 2);
+}
+
+function levelClass(level: string) {
+  if (['高', '强'].some((k) => level?.includes(k))) {
+    return 'level--high';
+  }
+  if (['低', '弱'].some((k) => level?.includes(k))) {
+    return 'level--low';
+  }
+  return 'level--mid';
+}
 
 function formatRelationSummary(items: RelationSummaryItem[]) {
   const shown = items.slice(0, 3).map((item) => `${item.label} ${item.counterpartName}`);

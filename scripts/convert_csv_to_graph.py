@@ -347,7 +347,11 @@ def convert(args):
     warn_empty_evidence_ids(entities, "entity_id", "entities.csv", warnings)
     warn_empty_evidence_ids(relations, "relation_id", "relations.csv", warnings)
 
-    assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
+    # 分析表兼容两个文件名：优先 assessments.csv，不存在则回退到 assessments_generated.csv。
+    assessments_path = DATA_DIR / "assessments.csv"
+    if not assessments_path.exists():
+        assessments_path = DATA_DIR / "assessments_generated.csv"
+    assessment_fields, assessments = read_csv(assessments_path)
     validate_fields(assessment_fields, "assessments.csv")
     require_unique(assessments, "assessment_id", "assessments.csv")
     if not assessments:

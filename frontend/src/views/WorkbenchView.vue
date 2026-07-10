@@ -47,6 +47,13 @@
 
           <el-card class="main-card" shadow="never">
             <el-tabs v-model="activeMainTab" class="main-tabs">
+              <el-tab-pane label="产业拆解" name="tree">
+                <IndustryTree
+                  :layer-groups="layerGroups"
+                  :active="activeMainTab === 'tree'"
+                  @select-node="selectNode"
+                />
+              </el-tab-pane>
               <el-tab-pane label="产业地图" name="map">
                 <IndustryMap
                   v-loading="loading"
@@ -102,6 +109,7 @@ import { onMounted, ref } from 'vue';
 
 import AgentFloatingChat from '@/components/AgentFloatingChat.vue';
 import IndustryMap from '@/components/IndustryMap.vue';
+import IndustryTree from '@/components/IndustryTree.vue';
 import LayerSidebar from '@/components/LayerSidebar.vue';
 import MetricCard from '@/components/MetricCard.vue';
 import NodeDetailPanel from '@/components/NodeDetailPanel.vue';
@@ -109,7 +117,8 @@ import RelationNetwork from '@/components/RelationNetwork.vue';
 import SearchCommand from '@/components/SearchCommand.vue';
 import { useGraphWorkbench } from '@/composables/useGraphWorkbench';
 
-const activeMainTab = ref('map');
+// 默认打开树状拆解：演示时先看结构，再进地图看明细。
+const activeMainTab = ref('tree');
 const chatRef = ref<InstanceType<typeof AgentFloatingChat> | null>(null);
 
 // 实体画像里点「推荐问题」→ 打开右下角问答并直接提问。
