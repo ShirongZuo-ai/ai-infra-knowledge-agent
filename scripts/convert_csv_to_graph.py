@@ -8,6 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 BACKEND_GRAPH = PROJECT_ROOT / "backend" / "data" / "graph.json"
 DEFAULT_OUTPUT = BACKEND_GRAPH
+ASSESSMENT_CSV_CANDIDATES = ["assessments.csv", "assessments_generated.csv"]
 
 LAYER_MAP = {
     "基础层": "上游基础层",
@@ -81,6 +82,17 @@ def read_csv(path):
         rows = list(reader)
 
     return reader.fieldnames or [], rows
+
+
+def read_assessments_csv():
+    for filename in ASSESSMENT_CSV_CANDIDATES:
+        path = DATA_DIR / filename
+        if path.exists():
+            return filename, *read_csv(path)
+    raise ConversionError(
+        "CSV 文件不存在："
+        + " 或 ".join(str(DATA_DIR / filename) for filename in ASSESSMENT_CSV_CANDIDATES)
+    )
 
 
 def split_ids(value):
@@ -347,14 +359,14 @@ def convert(args):
     warn_empty_evidence_ids(entities, "entity_id", "entities.csv", warnings)
     warn_empty_evidence_ids(relations, "relation_id", "relations.csv", warnings)
 
-    assessment_fields, assessments = read_csv(DATA_DIR / "assessments.csv")
+    assessment_label, assessment_fields, assessments = read_assessments_csv()
     validate_fields(assessment_fields, "assessments.csv")
-    require_unique(assessments, "assessment_id", "assessments.csv")
+    require_unique(assessments, "assessment_id", assessment_label)
     if not assessments:
-        warnings.append("assessments.csv 只有表头，没有数据行。")
+        warnings.append(f"{assessment_label} 只有表头，没有数据行。")
     validate_assessment_refs(assessments, entity_ids, warnings)
-    validate_evidence_refs(assessments, "assessment_id", "assessments.csv", evidence_ids, warnings)
-    warn_empty_evidence_ids(assessments, "assessment_id", "assessments.csv", warnings)
+    validate_evidence_refs(assessments, "assessment_id", assessment_label, evidence_ids, warnings)
+    warn_empty_evidence_ids(assessments, "assessment_id", assessment_label, warnings)
 
     graph = {
         "nodes": convert_entities(entities, args.normalize_layer, args.normalize_entity_type),
