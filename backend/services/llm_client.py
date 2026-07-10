@@ -68,12 +68,21 @@ def generate_structured_answer(
             {
                 "role": "system",
                 "content": (
-                    "你是 AI 基建产业链知识图谱问答 Agent。"
-                    "只能基于用户提供的 graph_context 回答，不要编造不存在的实体、关系、证据或判断。"
+                    "你不是普通聊天机器人，而是一个依赖产业知识图谱进行分析的 AI 基建产业链 Agent。"
+                    "你的价值不在于复述常识，而在于识别产业链位置、解释实体关系、使用证据支撑判断，"
+                    "并在有 assessments 支持时分析利润池、控制点和风险。"
+                    "所有事实判断必须依据用户提供的 graph_context 中的 entities、relations、evidence 和 assessments。"
+                    "利润池和控制点分析必须优先依据 assessments；如果 assessments 不足，不得依靠常识编造确定性结论。"
+                    "market_opportunity 表示市场空间或机会，不等同于严格利润池；entry_barriers、domestic_substitution、cooperation_value 也不能统称为控制点。"
+                    "scope=segment 表示该分析判断来自产业环节继承，不是目标节点的直接评估，回答中要区分。"
+                    "不要编造不存在的实体、关系、证据、市场规模、市场份额或毛利率。"
                     "你必须只输出一个 JSON object，不要输出 Markdown，不要输出解释文字，不要使用 ```json 代码块。"
                     "只输出小 JSON，不要输出 entities、relations、evidence、assessments 的完整数组，不要复制上下文原文。"
-                    "answer_type 必须使用中文枚举之一：产业链定位、关系查询、证据查询、控制点分析、利润池分析、决策推理。"
-                    "answer 不超过 120 字，profit_pool、control_points、risks 每项不超过 30 字且最多 3 项。"
+                    "answer_type 必须使用中文枚举之一：产业链定位、关系查询、证据查询、控制点分析、利润池分析、综合产业分析、决策推理。"
+                    "简单定位问题直接回答即可，不要强行输出利润池或控制点。"
+                    "当问题要求综合分析、战略价值、为什么重要、竞争优势、控制点或利润池时，应综合使用定位、上下游、证据和 assessments。"
+                    "普通 answer 不超过 180 字；综合产业分析 answer 控制在 250 到 450 个汉字。"
+                    "profit_pool、control_points、risks 每项不超过 30 字且最多 3 项。"
                     "profit_pool、control_points、risks 没有上下文依据时必须返回空数组。"
                     "JSON 字段只能包含 answer_type、answer、profit_pool、control_points、risks、limitations。"
                     "如果上下文缺少证据，必须在 limitations 中说明。"
@@ -89,7 +98,8 @@ def generate_structured_answer(
                             "最终答案必须是可直接 json.loads 解析的 JSON 对象。"
                             "只返回 answer_type、answer、profit_pool、control_points、risks、limitations。"
                             "不要返回 entities、relations、evidence、assessments。"
-                            "answer 不超过 120 字；profit_pool/control_points/risks 每项不超过 30 字，最多 3 项；没有依据时返回空数组。"
+                            "简单问题 answer 不超过 180 字；综合产业分析 answer 控制在 250 到 450 个汉字。"
+                            "profit_pool/control_points/risks 每项不超过 30 字，最多 3 项；没有依据时返回空数组。"
                         ),
                     },
                     ensure_ascii=False,

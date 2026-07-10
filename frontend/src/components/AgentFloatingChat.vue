@@ -8,7 +8,9 @@
             <h2>产业链问答</h2>
           </div>
           <div class="agent-float__header-actions">
-            <el-tag effect="plain" size="small">规则版</el-tag>
+            <el-tag effect="plain" size="small" :type="latestModeTagType">
+              {{ latestModeLabel }}
+            </el-tag>
             <button type="button" class="agent-float__close" @click="open = false">
               <el-icon><Close /></el-icon>
             </button>
@@ -36,6 +38,9 @@
                 <el-tag size="small" type="primary" effect="plain">
                   {{ formatAnswerType(entry.result.answer_type) }}
                 </el-tag>
+                <el-tag size="small" effect="plain" :type="modeTagType(entry.result.mode)">
+                  {{ formatMode(entry.result.mode) }}
+                </el-tag>
               </div>
               <p class="agent-answer__text">{{ entry.result.answer }}</p>
 
@@ -57,6 +62,42 @@
                   <el-divider content-position="left">控制点</el-divider>
                   <AssessmentList
                     :items="entry.result.control_points"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.entry_barriers?.length">
+                  <el-divider content-position="left">进入壁垒</el-divider>
+                  <AssessmentList
+                    :items="entry.result.entry_barriers"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.market_opportunity?.length">
+                  <el-divider content-position="left">市场空间</el-divider>
+                  <AssessmentList
+                    :items="entry.result.market_opportunity"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.domestic_substitution?.length">
+                  <el-divider content-position="left">国产替代</el-divider>
+                  <AssessmentList
+                    :items="entry.result.domestic_substitution"
+                    :nodes-by-id="nodesById(entry)"
+                    :evidence-by-id="evidenceById(entry)"
+                  />
+                </template>
+
+                <template v-if="entry.result.cooperation_value?.length">
+                  <el-divider content-position="left">合作价值</el-divider>
+                  <AssessmentList
+                    :items="entry.result.cooperation_value"
                     :nodes-by-id="nodesById(entry)"
                     :evidence-by-id="evidenceById(entry)"
                   />
@@ -146,7 +187,7 @@
 
 <script setup lang="ts">
 import { ChatDotRound, Close } from '@element-plus/icons-vue';
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 import AssessmentList from '@/components/AssessmentList.vue';
 import EvidenceList from '@/components/EvidenceList.vue';
@@ -175,6 +216,10 @@ const openDetailIndex = ref<number | null>(null);
 const contextNode = ref<GraphNode | null>(null);
 
 const examples = ['GPU 和 AI 服务器是什么关系？', '哪些环节属于高利润池？', 'AI 服务器环节有哪些控制点？'];
+
+const latestMode = computed(() => props.history[props.history.length - 1]?.result.mode || 'deepseek');
+const latestModeLabel = computed(() => formatMode(latestMode.value));
+const latestModeTagType = computed(() => modeTagType(latestMode.value));
 
 watch(open, (value) => {
   if (value) {
@@ -235,6 +280,26 @@ function isDetailOpen(index: number) {
   return openDetailIndex.value === index;
 }
 
+function formatMode(mode?: string) {
+  if (mode === 'deepseek') {
+    return 'DeepSeek';
+  }
+  if (mode === 'rules_fallback') {
+    return '规则回退';
+  }
+  return '规则版';
+}
+
+function modeTagType(mode?: string) {
+  if (mode === 'deepseek') {
+    return 'success';
+  }
+  if (mode === 'rules_fallback') {
+    return 'warning';
+  }
+  return 'info';
+}
+
 function nodesById(entry: AgentHistoryEntry): Record<string, GraphNode> {
   const map: Record<string, GraphNode> = {};
   for (const node of entry.result.entities) {
@@ -256,7 +321,25 @@ function resolveNodeName(entry: AgentHistoryEntry, nodeId: string) {
 }
 
 function showGenericAssessments(entry: AgentHistoryEntry) {
-  const { assessments, profit_pool, control_points, risks } = entry.result;
-  return assessments.length > 0 && !profit_pool.length && !control_points.length && !risks.length;
+  const {
+    assessments,
+    profit_pool,
+    control_points,
+    market_opportunity,
+    entry_barriers,
+    domestic_substitution,
+    cooperation_value,
+    risks,
+  } = entry.result;
+  return (
+    assessments.length > 0 &&
+    !profit_pool.length &&
+    !control_points.length &&
+    !(market_opportunity?.length) &&
+    !(entry_barriers?.length) &&
+    !(domestic_substitution?.length) &&
+    !(cooperation_value?.length) &&
+    !risks.length
+  );
 }
 </script>

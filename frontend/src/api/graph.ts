@@ -31,9 +31,9 @@ export function askQuestion(question: string) {
   });
 }
 
-export function askAgent(question: string) {
+export function askAgent(question: string, mode = 'deepseek') {
   return request<AgentPayload>('/api/agent', {
     method: 'POST',
-    body: JSON.stringify({ question }),
+    body: JSON.stringify({ question, mode }),
   });
 }

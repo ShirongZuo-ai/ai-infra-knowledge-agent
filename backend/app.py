@@ -97,4 +97,35 @@ def ask(request: AskRequest) -> Dict[str, Any]:
 def agent(request: AskRequest) -> Dict[str, Any]:
     if not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty")
-    return rule_agent_answer(load_graph(), request.question)
+    graph_data = load_graph()
+    mode = request.mode.strip().lower()
+    if mode in {"", "rules", "rule"}:
+        result = rule_agent_answer(graph_data, request.question)
+        result["mode"] = "rules"
+        return result
+    if mode == "deepseek":
+        try:
+            return deepseek_agent_answer(graph_data, request.question)
+        except Exception as exc:
+            fallback = rule_agent_answer(graph_data, request.question)
+            fallback["mode"] = "rules_fallback"
+            if isinstance(exc, LLMJSONParseError):
+                parse_reason = (
+                    "DeepSeek 输出被 max_tokens 截断"
+                    if exc.finish_reason == "length"
+                    else "DeepSeek 返回内容不是合法 JSON"
+                )
+                failure_reason = (
+                    f"{parse_reason}，已回退到规则版 Agent。"
+                    f"finish_reason={exc.finish_reason or 'unknown'} "
+                    f"raw_content_length={exc.raw_content_length} "
+                    f"raw_content_preview={exc.raw_content_preview_500} "
+                    f"raw_content_tail={exc.raw_content_tail_500}"
+                )
+            else:
+                failure_reason = f"DeepSeek 调用失败，已回退到规则版 Agent。失败原因：{exc}"
+            fallback["limitations"] = (
+                f"{fallback.get('limitations', '')} {failure_reason}"
+            ).strip()
+            return fallback
+    raise HTTPException(status_code=400, detail="mode must be 'rules' or 'deepseek'")

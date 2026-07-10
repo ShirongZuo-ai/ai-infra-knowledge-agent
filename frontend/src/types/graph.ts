@@ -119,6 +119,7 @@ export type AgentAnswerType =
   | 'relation_query'
   | 'evidence_query'
   | 'industry_structure'
+  | '综合产业分析'
   | 'profit_pool_analysis'
   | 'control_point_analysis'
   | 'risk_analysis'
@@ -126,6 +127,7 @@ export type AgentAnswerType =
 
 export interface AgentPayload {
   question: string;
+  mode?: 'deepseek' | 'rules' | 'rules_fallback' | string;
   answer_type: AgentAnswerType;
   answer: string;
   industry_boundary: IndustryBoundary;
@@ -135,7 +137,20 @@ export interface AgentPayload {
   assessments: AssessmentItem[];
   profit_pool: AssessmentItem[];
   control_points: AssessmentItem[];
+  market_opportunity?: AssessmentItem[];
+  entry_barriers?: AssessmentItem[];
+  domestic_substitution?: AssessmentItem[];
+  cooperation_value?: AssessmentItem[];
   risks: AssessmentItem[];
+  analysis_dimensions?: {
+    positioning: boolean;
+    upstream_downstream: boolean;
+    evidence_supported: boolean;
+    profit_pool_supported: boolean;
+    control_point_supported: boolean;
+    market_opportunity_supported?: boolean;
+    entry_barrier_supported?: boolean;
+  };
   limitations: string;
 }
 
