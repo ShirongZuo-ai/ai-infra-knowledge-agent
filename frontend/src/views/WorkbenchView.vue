@@ -122,9 +122,9 @@ import { useGraphWorkbench } from '@/composables/useGraphWorkbench';
 const activeMainTab = ref('tree');
 const chatRef = ref<InstanceType<typeof AgentFloatingChat> | null>(null);
 
-// 实体画像里点「推荐问题」→ 打开右下角问答并直接提问。
+// 实体画像里点「推荐问题」→ 打开右下角问答,把问题填入输入框由用户确认发送。
 function handleProfileAsk(question: string) {
-  chatRef.value?.openAndAsk(question);
+  chatRef.value?.openWithDraft(question);
 }
 
 const {
