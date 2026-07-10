@@ -214,7 +214,8 @@ const EVIDENCE_LIMIT = 6;
 
 const open = ref(false);
 const draft = ref('');
-const mode = ref<AgentMode>('rules');
+// 默认走 DeepSeek 智能分析；后端未配密钥/调用失败时会自动回退规则版（回答上会标注）。
+const mode = ref<AgentMode>('deepseek');
 
 const modeOptions = [
   { label: '规则版', value: 'rules' },
