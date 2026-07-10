@@ -18,7 +18,18 @@
             </div>
           </template>
 
-          <div v-for="segment in group.segments" :key="`${group.layer}-${segment.name}`" class="segment-block">
+          <template v-for="category in group.categories" :key="`${group.layer}-${category.name || '_flat'}`">
+            <div v-if="category.name" class="category-heading">
+              <span>{{ category.name }}</span>
+              <small>{{ category.nodeCount }}</small>
+            </div>
+
+            <div
+              v-for="segment in category.segments"
+              :key="`${group.layer}-${segment.name}`"
+              class="segment-block"
+              :class="{ 'segment-block--in-category': category.name }"
+            >
             <button
               type="button"
               class="segment-block__header segment-block__toggle"
@@ -74,7 +85,8 @@
                 </div>
               </div>
             </div>
-          </div>
+            </div>
+          </template>
         </el-collapse-item>
       </el-collapse>
     </el-scrollbar>

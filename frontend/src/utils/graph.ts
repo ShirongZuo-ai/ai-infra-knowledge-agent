@@ -1,6 +1,7 @@
-import { LAYER_ORDER } from '@/config/app';
+import { CATEGORY_ORDER, LAYER_ORDER, SEGMENT_CATEGORY_MAP } from '@/config/app';
 import type {
   AssessmentItem,
+  CategoryGroup,
   EntityTypeGroup,
   GraphEdge,
   GraphNode,
@@ -174,8 +175,37 @@ export function groupByLayer(payload: GraphPayload): LayerGroup[] {
     return {
       layer,
       segments,
+      categories: groupByCategory(layer, segments),
       nodeCount: segments.reduce((total, segment) => total + segment.nodes.length, 0),
       edgeCount: segments.reduce((total, segment) => total + segment.edgeCount, 0),
+    };
+  });
+}
+
+// 把层内环节按产业大类归组;未映射的环节(如支撑生态层)归入 name 为空的平铺组。
+function groupByCategory(layer: string, segments: SegmentGroup[]): CategoryGroup[] {
+  const buckets = new Map<string, SegmentGroup[]>();
+  for (const segment of segments) {
+    const category = SEGMENT_CATEGORY_MAP[segment.name] || '';
+    if (!buckets.has(category)) {
+      buckets.set(category, []);
+    }
+    buckets.get(category)?.push(segment);
+  }
+
+  const preferred = CATEGORY_ORDER[layer] || [];
+  const orderedNames = [
+    ...preferred.filter((name) => buckets.has(name)),
+    ...Array.from(buckets.keys()).filter((name) => name && !preferred.includes(name)),
+    ...(buckets.has('') ? [''] : []),
+  ];
+
+  return orderedNames.map((name) => {
+    const groupSegments = buckets.get(name) || [];
+    return {
+      name,
+      segments: groupSegments,
+      nodeCount: groupSegments.reduce((total, segment) => total + segment.nodes.length, 0),
     };
   });
 }

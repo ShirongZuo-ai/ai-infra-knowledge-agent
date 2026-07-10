@@ -212,6 +212,17 @@ function buildTree(expandSegment?: string): TreeNode {
     children: props.layerGroups.map((group) => {
       const color = LAYER_COLORS[group.layer] || '#475569';
       const containsExpanded = group.segments.some((segment) => segment.name === expandSegment);
+
+      const segmentNode = (segment: SegmentGroup): TreeNode => ({
+        name: segment.name,
+        nodeId: segment.segmentNodeId,
+        label: segmentLabel(segment.name, segment.assessments),
+        itemStyle: { color, borderColor: color },
+        lineStyle: { color: '#cbd5e1' },
+        collapsed: segment.name !== expandSegment,
+        children: buildSegmentChain(segment),
+      });
+
       return {
         name: group.layer,
         label: { fontSize: 14, fontWeight: 650, color },
@@ -219,15 +230,25 @@ function buildTree(expandSegment?: string): TreeNode {
         lineStyle: { color },
         // 展开某环节时收起其它层级，把纵向空间让给拆解链，避免标签互相压字。
         collapsed: expandSegment ? !containsExpanded : false,
-        children: group.segments.map((segment) => ({
-          name: segment.name,
-          nodeId: segment.segmentNodeId,
-          label: segmentLabel(segment.name, segment.assessments),
-          itemStyle: { color, borderColor: color },
-          lineStyle: { color: '#cbd5e1' },
-          collapsed: segment.name !== expandSegment,
-          children: buildSegmentChain(segment),
-        })),
+        // 层与环节之间插入产业大类；未分组的层（支撑生态层）环节直接平铺。
+        children: group.categories.flatMap((category) => {
+          if (!category.name) {
+            return category.segments.map(segmentNode);
+          }
+          const containsExpandedSegment = category.segments.some(
+            (segment) => segment.name === expandSegment,
+          );
+          return [
+            {
+              name: category.name,
+              label: { fontSize: 13, fontWeight: 600, color: '#334155' },
+              itemStyle: { color: '#64748b' },
+              lineStyle: { color },
+              collapsed: expandSegment ? !containsExpandedSegment : false,
+              children: category.segments.map(segmentNode),
+            },
+          ];
+        }),
       };
     }),
   };
