@@ -94,4 +94,4 @@ rel_0092,node_l2_network_access,node_l3_smartnic_device,HAS_SUBNODE,包含下级
 rel_0093,node_l2_network_access,node_l3_highspeed_cable,HAS_SUBNODE,包含下级节点,网络接入与传输包含高速线缆与连接器三级节点,4,ev_004
 rel_0094,node_l2_liquid_system,node_l3_cold_plate_liquid,HAS_SUBNODE,包含下级节点,液冷系统包含冷板式液冷三级节点,5,ev_029;ev_030;ev_083;ev_180;ev_181;ev_182
 rel_0095,node_l2_liquid_system,node_l3_cdu_system,HAS_SUBNODE,包含下级节点,液冷系统包含CDU系统三级节点,4,ev_083;ev_123;ev_124
-rel_0096,node_l2_liquid_system,node_l3_liquid_rack_solution,HAS_SUBNODE,
+rel_0096,node_l2_liquid_system,node_l3_liquid_rack_solution,HAS_SUBNODE
