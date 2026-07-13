@@ -748,4 +748,4 @@ rel_0746,node_l3_data_sharing,node_l3_training_dataset,SUPPORTS,支撑,数据共
 rel_0747,node_l3_model_governance,node_l3_api_inference_service,CONSTRAINS,约束,模型治理要求约束API推理服务运营,,
 rel_0748,node_l3_data_governance_reg,node_l3_training_dataset,CONSTRAINS,约束,数据治理要求约束训练数据集使用,,
 rel_0749,node_l3_security_standard,node_l3_idc_colocation,CONSTRAINS,约束,安全标准约束IDC托管能力建设和运营,,
-rel_0750,node_l3_dc_standard,node_l3_idc_colocation,CONSTRAINS,约束,数据中心标准约束IDC托管能力建设,
+rel_0750,node_l3_dc_standard,node_l3_idc_colocation,CONSTRAINS,约束,数据中心标准约束IDC托管能力建设,,
