@@ -1,320 +1,322 @@
 entity_id,name,entity_type,industry,layer,node_l1,node_l2,node_l3,summary,evidence_ids
-node_l1_rd_tools,研发工具与基础软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,,,AI基建产业链上游——研发工具与基础软件层级,
-node_l1_compute_chip,计算芯片与处理器,IndustryNode,AI基建,上游基础层,计算芯片与处理器,,,AI基建产业链上游——计算芯片与处理器层级,
-node_l1_storage_memory,存储与内存,IndustryNode,AI基建,上游基础层,存储与内存,,,AI基建产业链上游——存储与内存层级,
-node_l1_highspeed_network,高速互联与网络设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,,,AI基建产业链上游——高速互联与网络设备层级,
-node_l1_cooling_liquid,散热与液冷,IndustryNode,AI基建,上游基础层,散热与液冷,,,AI基建产业链上游——散热与液冷层级,
-node_l1_power_supply,电力与供配电,IndustryNode,AI基建,上游基础层,电力与供配电,,,AI基建产业链上游——电力与供配电层级,
-node_l1_server_integration,服务器与整机集成,IndustryNode,AI基建,中游设施层,服务器与整机集成,,,AI基建产业链中游——服务器与整机集成层级,
-node_l1_compute_infra,算力基础设施,IndustryNode,AI基建,中游设施层,算力基础设施,,,AI基建产业链中游——算力基础设施层级,
-node_l1_schedule_platform,算力调度与基础平台,IndustryNode,AI基建,中游设施层,算力调度与基础平台,,,AI基建产业链中游——算力调度与基础平台层级,
-node_l1_cloud_service,云算力与平台服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,,,AI基建产业链下游——云算力与平台服务层级,
-node_l1_industry_solution,行业解决方案与应用,IndustryNode,AI基建,下游服务层,行业解决方案与应用,,,AI基建产业链下游——行业解决方案与应用层级,
-node_l1_customer_scene,客户与场景,IndustryNode,AI基建,下游服务层,客户与场景,,,AI基建产业链下游——客户与场景层级,
-node_l1_policy_standard,政策与标准,IndustryNode,AI基建,支撑生态层,政策与标准,,,AI基建产业链支撑生态——政策与标准层级,
-node_l1_capital_market,资本与市场,IndustryNode,AI基建,支撑生态层,资本与市场,,,AI基建产业链支撑生态——资本与市场层级,
-node_l1_energy_resource,能源与资源保障,IndustryNode,AI基建,支撑生态层,能源与资源保障,,,AI基建产业链支撑生态——能源与资源保障层级,
-node_l1_data_security,数据与安全,IndustryNode,AI基建,支撑生态层,数据与安全,,,AI基建产业链支撑生态——数据与安全层级,
-node_l2_chip_eda,芯片研发工具,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,,AI基建上游——芯片研发工具二级节点,
-node_l2_ai_software_stack,AI计算基础软件栈,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,,AI基建上游——AI计算基础软件栈二级节点,
-node_l2_base_system_software,基础系统软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,,AI基建上游——基础系统软件二级节点,
-node_l2_ai_accelerator,AI加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,,AI基建上游——AI加速芯片二级节点,
-node_l2_gpu_dcu,GPU/DCU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,,AI基建上游——GPU/DCU二级节点,
-node_l2_cpu_dpu_smartnic,CPU/DPU/SmartNIC,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,,AI基建上游——CPU/DPU/SmartNIC二级节点,
-node_l2_chip_module,芯片模组与加速卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,,AI基建上游——芯片模组与加速卡二级节点,
-node_l2_hbm_memory,高带宽内存,IndustryNode,AI基建,上游基础层,存储与内存,高带宽内存,,AI基建上游——高带宽内存二级节点,
-node_l2_server_memory,服务器内存,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,,AI基建上游——服务器内存二级节点,
-node_l2_flash_enterprise,闪存与企业级存储,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,,AI基建上游——闪存与企业级存储二级节点,
-node_l2_storage_interface,存储接口与控制,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,,AI基建上游——存储接口与控制二级节点,
-node_l2_optical_interconnect,光互联,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,,AI基建上游——光互联二级节点,
-node_l2_switch_device,交换设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,,AI基建上游——交换设备二级节点,
-node_l2_network_access,网络接入与传输,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,,AI基建上游——网络接入与传输二级节点,
-node_l2_liquid_system,液冷系统,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,,AI基建上游——液冷系统二级节点,
-node_l2_immersion_cooling,浸没式散热,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,,AI基建上游——浸没式散热二级节点,
-node_l2_thermal_management,环境与热管理,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,,AI基建上游——环境与热管理二级节点,
-node_l2_ups_power,UPS与不间断供电,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,,AI基建上游——UPS与不间断供电二级节点,
-node_l2_distribution_system,配电系统,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,,AI基建上游——配电系统二级节点,
-node_l2_energy_storage,储能与电力管理,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,,AI基建上游——储能与电力管理二级节点,
-node_l2_ai_server,AI服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,,AI基建中游——AI服务器二级节点,
-node_l2_rack_solution,机柜与整机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,,AI基建中游——机柜与整机方案二级节点,
-node_l2_data_center,数据中心,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,,AI基建中游——数据中心二级节点,
-node_l2_intelligent_center,智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,,AI基建中游——智算中心二级节点,
-node_l2_engineering_deploy,机房工程与部署,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,,AI基建中游——机房工程与部署二级节点,
-node_l2_resource_schedule,资源调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,,AI基建中游——资源调度二级节点,
-node_l2_cluster_management,集群管理,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,,AI基建中游——集群管理二级节点,
-node_l2_ops_management,运维管理,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,,AI基建中游——运维管理二级节点,
-node_l2_cloud_compute_service,云算力服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,,AI基建下游——云算力服务二级节点,
-node_l2_training_platform,训练平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,,AI基建下游——训练平台二级节点,
-node_l2_inference_service,推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,,AI基建下游——推理服务二级节点,
-node_l2_model_platform,模型平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,,AI基建下游——模型平台二级节点,
-node_l2_general_ai_app,通用AI应用,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,,AI基建下游——通用AI应用二级节点,
-node_l2_industry_ai_solution,行业AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,,AI基建下游——行业AI方案二级节点,
-node_l2_industry_customer,行业客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,,AI基建下游——行业客户二级节点,
-node_l2_terminal_scene,终端应用场景,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,,AI基建下游——终端应用场景二级节点,
-node_l2_industry_policy,产业政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,,AI基建支撑生态——产业政策二级节点,
-node_l2_governance_regulation,治理与监管,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,,AI基建支撑生态——治理与监管二级节点,
-node_l2_standard_certification,标准与认证,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,,AI基建支撑生态——标准与认证二级节点,
-node_l2_finance_investment,融资投资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,,AI基建支撑生态——融资投资二级节点,
-node_l2_ma_integration,并购整合,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,,AI基建支撑生态——并购整合二级节点,
-node_l2_power_supply,电力保障,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,,AI基建支撑生态——电力保障二级节点,
-node_l2_green_lowcarbon,绿色低碳,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,,AI基建支撑生态——绿色低碳二级节点,
-node_l2_site_region,场地与区域布局,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,,AI基建支撑生态——场地与区域布局二级节点,
-node_l2_data_resource,数据资源,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,,AI基建支撑生态——数据资源二级节点,
-node_l2_security_compliance,安全与合规,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,,AI基建支撑生态——安全与合规二级节点,
-node_l3_frontend_eda,前端设计EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,前端设计EDA,AI芯片前端逻辑设计与RTL编写工具环节,
-node_l3_verification_sim_eda,验证/仿真EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,验证/仿真EDA,芯片功能验证与仿真测试工具环节,
-node_l3_backend_eda,后端实现EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,后端实现EDA,芯片物理设计、布局布线及版图实现工具环节,
-node_l3_ip_library,IP与接口库,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,IP与接口库,芯片设计复用IP模块和接口标准库环节,
-node_l3_chip_toolchain,芯片开发工具链,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,芯片开发工具链,芯片软件开发、调试和编译工具链环节,
-node_l3_ai_compiler,AI编译器,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,AI编译器,面向AI芯片的深度学习模型编译与优化工具,
-node_l3_operator_lib,算子库与加速库,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,算子库与加速库,AI计算核心算子实现及硬件加速数学库环节,
-node_l3_parallel_comm_framework,并行通信框架,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,并行通信框架,支持多卡/多节点分布式训练的并行通信软件框架,
-node_l3_driver_firmware,驱动与固件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,驱动与固件,AI芯片底层驱动和固件支撑环节,
-node_l3_inference_runtime,推理运行时,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,推理运行时,模型推理轻量级运行时和执行引擎环节,
-node_l3_cluster_base_software,集群调度基础软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,集群调度基础软件,大规模AI集群调度与资源管理基础软件,
-node_l3_server_os,服务器操作系统,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,面向AI服务器的企业级操作系统环节,
-node_l3_virtualization_platform,虚拟化平台,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,虚拟化平台,服务器虚拟化及算力资源抽象平台环节,
-node_l3_container_platform,容器平台,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,容器平台,AI工作负载容器化部署与编排平台环节,
-node_l3_cluster_mgmt_software,集群管理软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,服务器集群统一管理和运维软件环节,
-node_l3_storage_mgmt_software,存储管理软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,存储管理软件,分布式和企业级存储系统管理软件环节,
-node_l3_training_accelerator,训练加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,面向AI模型训练场景的高算力专用加速芯片,
-node_l3_inference_accelerator,推理加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,面向AI模型推理场景的低延迟高能效加速芯片,
-node_l3_edge_ai_chip,边缘AI芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,面向边缘计算场景的低功耗AI推理芯片,
-node_l3_training_gpu,训练GPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,面向大模型训练场景的高性能GPU产品,
-node_l3_inference_gpu,推理GPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,推理GPU,面向AI推理场景的GPU加速卡产品,
-node_l3_general_accelerator,通用加速GPU/DCU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,通用加速GPU/DCU,面向通用并行计算场景的GPU/DCU加速卡,
-node_l3_server_cpu,服务器CPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,面向AI服务器的通用计算处理器芯片,
-node_l3_dpu,数据处理器DPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,面向数据中心的数据处理与卸载加速芯片,
-node_l3_smartnic,SmartNIC/智能网卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,SmartNIC/智能网卡,面向网络卸载和加速的智能网卡产品,
-node_l3_ai_accelerator_card,AI加速卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,AI加速卡,基于AI芯片的标准化加速卡产品形态,
-node_l3_gpu_module,GPU模组,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,GPU模组,GPU芯片的模组化封装产品形态,
-node_l3_compute_board,计算板卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,计算板卡,通用计算板卡及异构计算板卡产品,
-node_l3_hbm_memory,HBM内存,IndustryNode,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,高带宽内存（HBM）产品环节,
-node_l3_ddr_memory,DDR内存,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,DDR内存,服务器DDR标准内存模组产品,
-node_l3_rdimm_lrdimm,RDIMM/LRDIMM,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,RDIMM/LRDIMM,服务器注册内存和低负载内存模组产品,
-node_l3_nand_flash,NAND Flash,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,NAND闪存存储介质产品,
-node_l3_ssd,SSD,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,SSD,固态硬盘存储产品,
-node_l3_enterprise_storage,企业级存储介质,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向企业级应用的高性能存储介质产品,
-node_l3_memory_interface,内存接口芯片,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,内存模组配套接口芯片产品（如RCD/DB）环节,
-node_l3_storage_controller,存储控制器,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,存储控制器,SSD及存储系统主控芯片产品,
-node_l3_cxl_device,CXL相关器件,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,CXL相关器件,基于CXL协议的内存扩展及池化相关器件,
-node_l3_400g_optical,400G光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,400G光模块,400G速率光收发模块产品,
-node_l3_800g_optical,800G光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,800G速率光收发模块产品,
-node_l3_1.6t_optical,1.6T光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,1.6T速率光收发模块产品,
-node_l3_ai_dc_switch,AI数据中心交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,面向AI数据中心场景的专用交换机产品,
-node_l3_ethernet_switch,以太网交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,以太网交换机,标准以太网交换机产品,
-node_l3_ib_switch,InfiniBand交换设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,InfiniBand交换设备,InfiniBand协议专用交换机产品,
-node_l3_cpo_switch,CPO交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,CPO交换机,共封装光学交换机产品,
-node_l3_highspeed_nic,高速网卡,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速网卡,高速以太网/IB网卡产品,
-node_l3_smartnic_device,SmartNIC网络卸载设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,SmartNIC网络卸载设备,具备网络卸载能力的智能网卡设备,
-node_l3_highspeed_cable,高速线缆与连接器,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速线缆与连接器,数据中心高速铜缆/光缆及连接器产品,
-node_l3_cold_plate_liquid,冷板式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,基于冷板与芯片直接接触的液冷散热方案,
-node_l3_cdu_system,CDU系统,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,CDU系统,液冷分配单元（CDU）及控制系统产品,
-node_l3_liquid_rack_solution,液冷机柜方案,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,液冷机柜方案,面向液冷服务器的整机柜液冷解决方案,
-node_l3_single_phase_immersion,单相浸没式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,基于单相冷却液的服务器浸没式散热方案,
-node_l3_two_phase_immersion,两相浸没式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,两相浸没式液冷,基于相变原理的服务器浸没式散热方案,
-node_l3_room_thermal_mgmt,机房热管理,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,机房热管理,数据中心机房整体热管理系统,
-node_l3_precision_temperature,精密温控,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,精密温控,面向高密度数据中心的精密温控设备,
-node_l3_cooling_control_system,散热控制系统,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,散热控制系统,智能化散热控制和管理系统,
-node_l3_ups_device,UPS设备,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,不间断电源（UPS）设备产品,
-node_l3_ups_system,不间断供电系统,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,不间断供电系统,数据中心综合不间断供电解决方案,
-node_l3_pdu,PDU,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,PDU,数据中心电源分配单元产品,
-node_l3_power_distribution_cabinet,配电柜,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,配电柜,数据中心配电柜及成套设备,
-node_l3_dc_power_solution,数据中心配电方案,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,数据中心配电方案,数据中心整体配电架构解决方案,
-node_l3_energy_storage_device,储能设备,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,储能设备,数据中心储能电池及储能系统设备,
-node_l3_power_mgmt_system,电源管理系统,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,电源管理系统,数据中心电源智能管理系统,
-node_l3_energy_efficiency_system,能效管理系统,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,能效管理系统,数据中心整体能效监测和优化系统,
-node_l3_training_server,训练服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,面向AI模型训练场景的专用服务器整机产品,
-node_l3_inference_server,推理服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,推理服务器,面向AI模型推理场景的服务器整机产品,
-node_l3_gpu_server_system,GPU服务器整机,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,GPU服务器整机,基于GPU加速卡的整机系统产品,
-node_l3_rack_compute_solution,机柜级算力方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,机柜级算力方案,机柜级别的一体化算力交付方案,
-node_l3_all_in_one_solution,一体机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,一体机方案,面向特定场景的AI一体机产品方案,
-node_l3_cluster_solution,集群整机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,集群整机方案,大规模集群级别的整机交付方案,
-node_l3_highpower_room,高功率机房,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,高功率机房,面向高密度AI服务器的高功率机房设施,
-node_l3_liquid_cooled_room,液冷机房,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,液冷机房,面向液冷部署的专用机房设施,
-node_l3_idc_colocation,IDC托管能力,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,数据中心服务器托管和运维服务能力,
-node_l3_training_center,训练型智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,训练型智算中心,面向AI训练场景的专用智算中心设施,
-node_l3_inference_center,推理型智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,推理型智算中心,面向AI推理场景的专用智算中心设施,
-node_l3_hybrid_compute_center,混合算力中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,混合算力中心,兼顾训练和推理的混合算力中心设施,
-node_l3_rack_deployment,机柜部署,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,机柜部署,数据中心机柜部署和布线工程能力,
-node_l3_power_cooling_engineering,供电制冷工程,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,供电制冷工程,数据中心供配电和制冷系统工程能力,
-node_l3_cluster_deploy_capability,集群部署能力,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,集群部署能力,大规模AI集群部署和调测工程能力,
-node_l3_gpu_scheduler,GPU调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,GPU调度,面向GPU算力资源的调度系统,
-node_l3_hetero_scheduler,异构算力调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,面向CPU/GPU/DPU等异构算力的统一调度系统,
-node_l3_resource_orchestration,资源编排,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,资源编排,AI算力资源的编排和自动化管理能力,
-node_l3_cluster_mgmt_platform,集群管理平台,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,集群管理平台,AI算力集群统一管理平台产品,
-node_l3_job_scheduler,作业调度系统,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,作业调度系统,AI训练和推理作业的调度管理系统,
-node_l3_utilization_optimization,利用率优化系统,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,利用率优化系统,集群资源利用率的优化和分析系统,
-node_l3_monitoring_alerts,监控告警,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,监控告警,AI基础设施的监控和告警系统,
-node_l3_automated_ops,自动化运维,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,自动化运维,AI基础设施的自动化运维工具平台,
-node_l3_aiops,智能运维AIOps,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,智能运维AIOps,基于AI技术的智能运维分析和管理平台,
-node_l3_gpu_cloud_host,GPU云主机,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,基于云平台的GPU算力虚拟主机服务,
-node_l3_compute_lease,算力租赁,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,GPU算力资源的租赁和按需使用服务,
-node_l3_baremetal_service,裸金属算力服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,裸金属GPU服务器的租用和管理服务,
-node_l3_model_training_platform,模型训练平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,面向AI模型训练的云上平台服务,
-node_l3_finetuning_platform,微调平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,微调平台,面向大模型微调的训练平台服务,
-node_l3_distributed_training_service,分布式训练服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,分布式训练服务,基于分布式架构的AI模型训练服务,
-node_l3_managed_inference,托管推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,托管推理服务,模型托管和推理服务一体化平台,
-node_l3_api_inference_service,API推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,基于API接口的模型推理调用服务,
-node_l3_inference_deploy_service,推理部署服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,推理部署服务,模型推理环境的部署和优化服务,
-node_l3_model_mgmt_platform,模型管理平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型管理平台,AI模型全生命周期管理平台,
-node_l3_model_deploy_platform,模型部署平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型部署平台,模型生产环境部署和发布平台,
-node_l3_model_dev_tools,模型开发工具平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,AI模型开发和实验管理工具平台,
-node_l3_office_content_gen,办公与内容生成,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,办公与内容生成,面向办公和内容创作场景的AI应用,
-node_l3_ai_assistant,智能助手,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,AI智能助手及对话式应用,
-node_l3_ai_customer_service,智能客服,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能客服,AI驱动的智能客服解决方案,
-node_l3_finance_ai_solution,金融AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,金融AI方案,面向金融行业的AI解决方案,
-node_l3_manufacturing_ai_solution,制造AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,面向制造业的AI解决方案,
-node_l3_healthcare_ai_solution,医疗AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,医疗AI方案,面向医疗行业的AI解决方案,
-node_l3_education_ai_solution,教育AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,教育AI方案,面向教育行业的AI解决方案,
-node_l3_government_ai_solution,政务AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,面向政务行业的AI解决方案,
-node_l3_internet_customer,互联网客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,互联网客户,互联网行业AI算力需求客户群体,
-node_l3_finance_customer,金融客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,金融客户,金融行业AI算力需求客户群体,
-node_l3_manufacturing_customer,制造客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,制造客户,制造业AI算力需求客户群体,
-node_l3_healthcare_customer,医疗客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,医疗客户,医疗行业AI算力需求客户群体,
-node_l3_education_customer,教育客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,教育客户,教育行业AI算力需求客户群体,
-node_l3_government_customer,政务客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,政务客户,政务行业AI算力需求客户群体,
-node_l3_automotive_customer,汽车客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,汽车客户,汽车行业AI算力需求客户群体,
-node_l3_llm_training_scene,大模型训练,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,大模型训练,大模型预训练和微调终端应用场景,
-node_l3_industrial_quality_scene,工业质检,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,工业质检,AI视觉检测工业质检终端应用场景,
-node_l3_customer_service_scene,智能客服,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,智能客服,AI对话式智能客服终端应用场景,
-node_l3_content_generation_scene,内容生成,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,内容生成,AI内容生成终端应用场景,
-node_l3_automation_office_scene,自动化办公,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,自动化办公,AI自动化办公终端应用场景,
-node_l3_compute_infra_policy,算力基础设施政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,算力基础设施政策,国家和地方算力基础设施建设相关政策,
-node_l3_data_center_policy,数据中心政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,数据中心政策,数据中心建设和运营相关政策,
-node_l3_ai_industry_policy,AI产业扶持政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,AI产业扶持政策,AI产业扶持和激励政策,
-node_l3_data_governance_reg,数据治理要求,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,数据治理要求,数据治理和合规监管要求,
-node_l3_energy_constraint,能耗约束,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,能耗约束,数据中心能耗管控政策约束,
-node_l3_model_governance,模型治理要求,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,模型治理要求,大模型治理和监管要求,
-node_l3_dc_standard,数据中心标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,数据中心标准,数据中心建设和运营标准规范,
-node_l3_security_standard,安全标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,安全标准,AI基础设施安全标准规范,
-node_l3_interconnect_standard,互联互通标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,互联互通标准,AI基础设施互联互通标准规范,
-node_l3_equity_financing,股权融资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,股权融资,AI基建企业股权融资活动,
-node_l3_industry_investment,产业投资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,产业投资,产业资本对AI基建的战略投资,
-node_l3_fund_support,基金支持,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,基金支持,政府及产业基金对AI基建的支持,
-node_l3_strategic_ma,战略并购,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,战略并购,AI基建领域战略并购活动,
-node_l3_ecosystem_investment,生态投资,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,生态投资,产业链生态投资和布局,
-node_l3_power_supply_energy,电力供应,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,电力供应,数据中心电力供应和电网接入,
-node_l3_power_quota,供电指标,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,供电指标,数据中心电力容量和供电指标,
-node_l3_green_power,绿电,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,绿电,数据中心绿色电力采购和应用,
-node_l3_pue_optimization,PUE优化,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,PUE优化,数据中心PUE能效优化技术和实践,
-node_l3_energy_conservation,节能减碳,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,节能减碳,数据中心节能减碳技术和措施,
-node_l3_park_resource,园区资源,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,园区资源,数据中心园区土地和配套设施资源,
-node_l3_region_hub_layout,区域枢纽布局,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,区域枢纽布局,数据中心区域枢纽和节点布局,
-node_l3_land_room_resource,土地与机房资源,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,土地与机房资源,数据中心土地和机房建筑资源,
-node_l3_training_dataset,训练数据集,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI模型训练用数据集资源,
-node_l3_data_governance,数据治理,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,数据治理,数据资产管理、治理和质量控制,
-node_l3_data_sharing,数据共享,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,数据共享,数据共享机制和平台建设,
-node_l3_cybersecurity,网络安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,网络安全,AI基础设施网络安全防护,
-node_l3_data_security,数据安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,数据安全,AI数据全生命周期安全保障,
-node_l3_model_security,模型安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,模型安全,AI模型安全和对抗防护,
-node_l3_compliance_governance,合规治理,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,合规治理,AI基础设施合规和治理体系,
-company_nvidia,NVIDIA,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,全球GPU与AI加速芯片龙头，提供H100、Blackwell等旗舰产品，数据中心GPU市占率超80%。,ev_001;ev_002;ev_003
-company_amd,AMD,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,全球领先的GPU和CPU供应商，Instinct MI系列加速器对标NVIDIA，在AI训练领域快速追赶。,ev_013;ev_014
-company_intel,Intel,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,全球CPU龙头，提供至强处理器和Gaudi AI加速器，在通用计算和AI推理领域具备强大实力。,ev_018;ev_019
-company_huawei,华为,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,全栈自研昇腾芯片，CloudMatrix 384系统集成910C芯片达384颗，超高速互联性能超英伟达GB200 NVL72。,ev_072
-company_inspur,浪潮信息,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,ev_037;ev_075
-company_h3c,新华三,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商，与浪潮、联想占据近50%市场份额。,ev_037;ev_118
-company_lenovo,联想,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场销售额前三厂商，占据近50%市场份额。,ev_037
+node_l1_rd_tools,研发工具与基础软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,,,AI基建产业链上游——研发工具与基础软件层级,ev_018;ev_019;ev_044;ev_098;ev_099
+node_l1_compute_chip,计算芯片与处理器,IndustryNode,AI基建,上游基础层,计算芯片与处理器,,,AI基建产业链上游——计算芯片与处理器层级,ev_001;ev_002;ev_006;ev_008;ev_013;ev_018;ev_073;ev_085;ev_087;ev_088;ev_103;ev_105;ev_121;ev_146;ev_147;ev_148;ev_149;ev_150
+node_l1_storage_memory,存储与内存,IndustryNode,AI基建,上游基础层,存储与内存,,,AI基建产业链上游——存储与内存层级,ev_009;ev_021;ev_022;ev_023;ev_024;ev_089;ev_090;ev_091;ev_114;ev_115;ev_116;ev_117;ev_160;ev_161;ev_162;ev_163;ev_164;ev_165;ev_166;ev_167
+node_l1_highspeed_network,高速互联与网络设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,,,AI基建产业链上游——高速互联与网络设备层级,ev_004;ev_020;ev_025;ev_027;ev_092;ev_093;ev_118;ev_119;ev_120;ev_168;ev_169;ev_170;ev_171;ev_172;ev_173;ev_174;ev_175;ev_176;ev_177;ev_178;ev_179
+node_l1_cooling_liquid,散热与液冷,IndustryNode,AI基建,上游基础层,散热与液冷,,,AI基建产业链上游——散热与液冷层级,ev_029;ev_030;ev_031;ev_032;ev_083;ev_084;ev_122;ev_123;ev_124;ev_125;ev_180;ev_181;ev_182;ev_183;ev_184;ev_185;ev_186;ev_187
+node_l1_power_supply,电力与供配电,IndustryNode,AI基建,上游基础层,电力与供配电,,,AI基建产业链上游——电力与供配电层级,ev_033;ev_034;ev_039;ev_094;ev_095;ev_126;ev_127;ev_128;ev_129
+node_l1_server_integration,服务器与整机集成,IndustryNode,AI基建,中游设施层,服务器与整机集成,,,AI基建产业链中游——服务器与整机集成层级,ev_035;ev_036;ev_037;ev_075;ev_130;ev_131;ev_132;ev_188;ev_189;ev_190;ev_191;ev_192;ev_193;ev_194;ev_195;ev_196;ev_197
+node_l1_compute_infra,算力基础设施,IndustryNode,AI基建,中游设施层,算力基础设施,,,AI基建产业链中游——算力基础设施层级,ev_038;ev_041;ev_042;ev_076;ev_077;ev_133;ev_134;ev_135;ev_136;ev_198;ev_199;ev_200;ev_201;ev_202;ev_203;ev_204;ev_205;ev_206;ev_207
+node_l1_schedule_platform,算力调度与基础平台,IndustryNode,AI基建,中游设施层,算力调度与基础平台,,,AI基建产业链中游——算力调度与基础平台层级,ev_096;ev_097;ev_138;ev_139;ev_140;ev_141
+node_l1_cloud_service,云算力与平台服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,,,AI基建产业链下游——云算力与平台服务层级,ev_040;ev_043;ev_045;ev_049;ev_050;ev_078;ev_079;ev_080;ev_208;ev_209;ev_210;ev_211;ev_212;ev_213;ev_214;ev_215;ev_216;ev_217;ev_218;ev_219;ev_220
+node_l1_industry_solution,行业解决方案与应用,IndustryNode,AI基建,下游服务层,行业解决方案与应用,,,AI基建产业链下游——行业解决方案与应用层级,ev_048;ev_051;ev_052;ev_053;ev_233;ev_234;ev_235;ev_236;ev_237;ev_238;ev_239;ev_240
+node_l1_customer_scene,客户与场景,IndustryNode,AI基建,下游服务层,客户与场景,,,AI基建产业链下游——客户与场景层级,ev_047;ev_051;ev_071;ev_222;ev_237
+node_l1_policy_standard,政策与标准,IndustryNode,AI基建,支撑生态层,政策与标准,,,AI基建产业链支撑生态——政策与标准层级,ev_054;ev_055;ev_056;ev_057;ev_058;ev_059;ev_060;ev_068;ev_223;ev_224;ev_225;ev_226;ev_227;ev_228;ev_229
+node_l1_capital_market,资本与市场,IndustryNode,AI基建,支撑生态层,资本与市场,,,AI基建产业链支撑生态——资本与市场层级,ev_110;ev_203;ev_208
+node_l1_energy_resource,能源与资源保障,IndustryNode,AI基建,支撑生态层,能源与资源保障,,,AI基建产业链支撑生态——能源与资源保障层级,ev_033;ev_034;ev_061;ev_062;ev_182;ev_183;ev_184;ev_185
+node_l1_data_security,数据与安全,IndustryNode,AI基建,支撑生态层,数据与安全,,,AI基建产业链支撑生态——数据与安全层级,ev_056;ev_063;ev_064;ev_065;ev_066;ev_067;ev_068;ev_069;ev_070
+node_l2_chip_eda,芯片研发工具,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,,AI基建上游——芯片研发工具二级节点,ev_018
+node_l2_ai_software_stack,AI计算基础软件栈,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,,AI基建上游——AI计算基础软件栈二级节点,ev_044;ev_098;ev_099
+node_l2_base_system_software,基础系统软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,,AI基建上游——基础系统软件二级节点,ev_019
+node_l2_ai_accelerator,AI加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,,AI基建上游——AI加速芯片二级节点,ev_006;ev_008;ev_072;ev_087;ev_110;ev_111;ev_121;ev_148;ev_149;ev_150
+node_l2_gpu_dcu,GPU/DCU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,,AI基建上游——GPU/DCU二级节点,ev_001;ev_002;ev_003;ev_005;ev_010;ev_013;ev_016;ev_073;ev_086;ev_088;ev_101;ev_102;ev_103;ev_104;ev_105;ev_106;ev_107;ev_112;ev_147
+node_l2_cpu_dpu_smartnic,CPU/DPU/SmartNIC,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,,AI基建上游——CPU/DPU/SmartNIC二级节点,ev_014;ev_017;ev_018;ev_019;ev_113;ev_151;ev_152;ev_153;ev_154;ev_155;ev_156;ev_157;ev_158;ev_159
+node_l2_chip_module,芯片模组与加速卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,,AI基建上游——芯片模组与加速卡二级节点,ev_010;ev_011;ev_015;ev_016
+node_l2_hbm_memory,高带宽内存,IndustryNode,AI基建,上游基础层,存储与内存,高带宽内存,,AI基建上游——高带宽内存二级节点,ev_009;ev_021;ev_022;ev_023;ev_162;ev_164;ev_165;ev_167
+node_l2_server_memory,服务器内存,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,,AI基建上游——服务器内存二级节点,ev_024;ev_161
+node_l2_flash_enterprise,闪存与企业级存储,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,,AI基建上游——闪存与企业级存储二级节点,ev_089;ev_090;ev_114;ev_115;ev_116
+node_l2_storage_interface,存储接口与控制,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,,AI基建上游——存储接口与控制二级节点,ev_091;ev_117
+node_l2_optical_interconnect,光互联,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,,AI基建上游——光互联二级节点,ev_025;ev_026;ev_027;ev_120;ev_122;ev_168;ev_169;ev_170;ev_171;ev_172;ev_173;ev_174;ev_175;ev_176;ev_177;ev_178;ev_179
+node_l2_switch_device,交换设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,,AI基建上游——交换设备二级节点,ev_004;ev_020;ev_092;ev_093;ev_118;ev_119
+node_l2_network_access,网络接入与传输,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,,AI基建上游——网络接入与传输二级节点,ev_004;ev_020
+node_l2_liquid_system,液冷系统,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,,AI基建上游——液冷系统二级节点,ev_029;ev_030;ev_031;ev_032;ev_083;ev_084;ev_122;ev_123;ev_124;ev_125;ev_180;ev_181;ev_182;ev_183;ev_184;ev_185;ev_186;ev_187
+node_l2_immersion_cooling,浸没式散热,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,,AI基建上游——浸没式散热二级节点,ev_031;ev_084;ev_183;ev_184
+node_l2_thermal_management,环境与热管理,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,,AI基建上游——环境与热管理二级节点,ev_032;ev_180;ev_181
+node_l2_ups_power,UPS与不间断供电,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,,AI基建上游——UPS与不间断供电二级节点,ev_033;ev_094;ev_095;ev_126;ev_127
+node_l2_distribution_system,配电系统,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,,AI基建上游——配电系统二级节点,ev_034;ev_128;ev_129
+node_l2_energy_storage,储能与电力管理,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,,AI基建上游——储能与电力管理二级节点,ev_033;ev_034
+node_l2_ai_server,AI服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,,AI基建中游——AI服务器二级节点,ev_035;ev_036;ev_037;ev_075;ev_130;ev_131;ev_132;ev_188;ev_189;ev_190;ev_191;ev_192;ev_193;ev_194;ev_195;ev_196;ev_197
+node_l2_rack_solution,机柜与整机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,,AI基建中游——机柜与整机方案二级节点,ev_035;ev_188;ev_195;ev_196
+node_l2_data_center,数据中心,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,,AI基建中游——数据中心二级节点,ev_038;ev_041;ev_042;ev_076;ev_077;ev_133;ev_134;ev_135;ev_136;ev_198;ev_199;ev_205
+node_l2_intelligent_center,智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,,AI基建中游——智算中心二级节点,ev_200;ev_201;ev_202;ev_203;ev_206
+node_l2_engineering_deploy,机房工程与部署,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,,AI基建中游——机房工程与部署二级节点,ev_076;ev_077
+node_l2_resource_schedule,资源调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,,AI基建中游——资源调度二级节点,ev_096;ev_097
+node_l2_cluster_management,集群管理,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,,AI基建中游——集群管理二级节点,ev_096;ev_097
+node_l2_ops_management,运维管理,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,,AI基建中游——运维管理二级节点,ev_137;ev_138;ev_139;ev_140;ev_141
+node_l2_cloud_compute_service,云算力服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,,AI基建下游——云算力服务二级节点,ev_040;ev_043;ev_078;ev_079;ev_080;ev_208;ev_209;ev_213;ev_215;ev_217;ev_220
+node_l2_training_platform,训练平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,,AI基建下游——训练平台二级节点,ev_044;ev_045
+node_l2_inference_service,推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,,AI基建下游——推理服务二级节点,ev_050;ev_209;ev_210;ev_232
+node_l2_model_platform,模型平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,,AI基建下游——模型平台二级节点,ev_044;ev_045;ev_049
+node_l2_general_ai_app,通用AI应用,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,,AI基建下游——通用AI应用二级节点,ev_048;ev_050;ev_051;ev_238;ev_239
+node_l2_industry_ai_solution,行业AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,,AI基建下游——行业AI方案二级节点,ev_048;ev_051;ev_052;ev_053;ev_233;ev_234;ev_235;ev_237
+node_l2_industry_customer,行业客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,,AI基建下游——行业客户二级节点,ev_047;ev_071;ev_222
+node_l2_terminal_scene,终端应用场景,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,,AI基建下游——终端应用场景二级节点,ev_047;ev_071;ev_222
+node_l2_industry_policy,产业政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,,AI基建支撑生态——产业政策二级节点,ev_054;ev_055;ev_057;ev_058;ev_059;ev_223;ev_224;ev_225;ev_226;ev_227;ev_228;ev_229
+node_l2_governance_regulation,治理与监管,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,,AI基建支撑生态——治理与监管二级节点,ev_056;ev_068
+node_l2_standard_certification,标准与认证,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,,AI基建支撑生态——标准与认证二级节点,ev_060
+node_l2_finance_investment,融资投资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,,AI基建支撑生态——融资投资二级节点,ev_110;ev_203;ev_208
+node_l2_ma_integration,并购整合,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,,AI基建支撑生态——并购整合二级节点,ev_110;ev_203
+node_l2_power_supply,电力保障,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,,AI基建支撑生态——电力保障二级节点,ev_033
+node_l2_green_lowcarbon,绿色低碳,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,,AI基建支撑生态——绿色低碳二级节点,ev_034;ev_061;ev_062
+node_l2_site_region,场地与区域布局,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,,AI基建支撑生态——场地与区域布局二级节点,ev_200;ev_201;ev_204
+node_l2_data_resource,数据资源,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,,AI基建支撑生态——数据资源二级节点,ev_058;ev_063;ev_064;ev_065;ev_066;ev_067
+node_l2_security_compliance,安全与合规,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,,AI基建支撑生态——安全与合规二级节点,ev_056;ev_068;ev_069;ev_070
+node_l3_frontend_eda,前端设计EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,前端设计EDA,AI芯片前端逻辑设计与RTL编写工具环节,ev_018
+node_l3_verification_sim_eda,验证/仿真EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,验证/仿真EDA,芯片功能验证与仿真测试工具环节,ev_018
+node_l3_backend_eda,后端实现EDA,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,后端实现EDA,芯片物理设计、布局布线及版图实现工具环节,ev_018
+node_l3_ip_library,IP与接口库,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,IP与接口库,芯片设计复用IP模块和接口标准库环节,ev_018
+node_l3_chip_toolchain,芯片开发工具链,IndustryNode,AI基建,上游基础层,研发工具与基础软件,芯片研发工具,芯片开发工具链,芯片软件开发、调试和编译工具链环节,ev_018
+node_l3_ai_compiler,AI编译器,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,AI编译器,面向AI芯片的深度学习模型编译与优化工具,ev_044
+node_l3_operator_lib,算子库与加速库,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,算子库与加速库,AI计算核心算子实现及硬件加速数学库环节,ev_044;ev_098;ev_099
+node_l3_parallel_comm_framework,并行通信框架,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,并行通信框架,支持多卡/多节点分布式训练的并行通信软件框架,ev_044
+node_l3_driver_firmware,驱动与固件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,驱动与固件,AI芯片底层驱动和固件支撑环节,ev_044
+node_l3_inference_runtime,推理运行时,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,推理运行时,模型推理轻量级运行时和执行引擎环节,ev_044
+node_l3_cluster_base_software,集群调度基础软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,AI计算基础软件栈,集群调度基础软件,大规模AI集群调度与资源管理基础软件,ev_096;ev_097
+node_l3_server_os,服务器操作系统,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,面向AI服务器的企业级操作系统环节,ev_019
+node_l3_virtualization_platform,虚拟化平台,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,虚拟化平台,服务器虚拟化及算力资源抽象平台环节,ev_019
+node_l3_container_platform,容器平台,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,容器平台,AI工作负载容器化部署与编排平台环节,ev_096
+node_l3_cluster_mgmt_software,集群管理软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,服务器集群统一管理和运维软件环节,ev_096;ev_097
+node_l3_storage_mgmt_software,存储管理软件,IndustryNode,AI基建,上游基础层,研发工具与基础软件,基础系统软件,存储管理软件,分布式和企业级存储系统管理软件环节,ev_096
+node_l3_training_accelerator,训练加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,面向AI模型训练场景的高算力专用加速芯片,ev_006;ev_008;ev_072;ev_121
+node_l3_inference_accelerator,推理加速芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,面向AI模型推理场景的低延迟高能效加速芯片,ev_087;ev_108;ev_109;ev_110;ev_111
+node_l3_edge_ai_chip,边缘AI芯片,IndustryNode,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,面向边缘计算场景的低功耗AI推理芯片,ev_087;ev_142;ev_143
+node_l3_training_gpu,训练GPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,面向大模型训练场景的高性能GPU产品,ev_001;ev_002;ev_005;ev_008;ev_010;ev_013;ev_073;ev_085;ev_086;ev_088;ev_101;ev_102;ev_103;ev_104;ev_105;ev_106;ev_107
+node_l3_inference_gpu,推理GPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,推理GPU,面向AI推理场景的GPU加速卡产品,ev_010;ev_011;ev_012
+node_l3_general_accelerator,通用加速GPU/DCU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,通用加速GPU/DCU,面向通用并行计算场景的GPU/DCU加速卡,ev_013;ev_014;ev_015;ev_016;ev_085;ev_101;ev_147
+node_l3_server_cpu,服务器CPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,面向AI服务器的通用计算处理器芯片,ev_017;ev_018;ev_019;ev_113;ev_151;ev_152;ev_153;ev_154;ev_155;ev_156;ev_157;ev_158;ev_159
+node_l3_dpu,数据处理器DPU,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,面向数据中心的数据处理与卸载加速芯片,ev_014
+node_l3_smartnic,SmartNIC/智能网卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,SmartNIC/智能网卡,面向网络卸载和加速的智能网卡产品,ev_020
+node_l3_ai_accelerator_card,AI加速卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,AI加速卡,基于AI芯片的标准化加速卡产品形态,ev_010;ev_011
+node_l3_gpu_module,GPU模组,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,GPU模组,GPU芯片的模组化封装产品形态,ev_010;ev_011
+node_l3_compute_board,计算板卡,IndustryNode,AI基建,上游基础层,计算芯片与处理器,芯片模组与加速卡,计算板卡,通用计算板卡及异构计算板卡产品,ev_010;ev_011
+node_l3_hbm_memory,HBM内存,IndustryNode,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,高带宽内存（HBM）产品环节,ev_009;ev_021;ev_022;ev_023;ev_162;ev_164;ev_165;ev_167
+node_l3_ddr_memory,DDR内存,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,DDR内存,服务器DDR标准内存模组产品,ev_024;ev_161
+node_l3_rdimm_lrdimm,RDIMM/LRDIMM,IndustryNode,AI基建,上游基础层,存储与内存,服务器内存,RDIMM/LRDIMM,服务器注册内存和低负载内存模组产品,ev_024;ev_161
+node_l3_nand_flash,NAND Flash,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,NAND闪存存储介质产品,ev_089;ev_114
+node_l3_ssd,SSD,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,SSD,固态硬盘存储产品,ev_090;ev_115
+node_l3_enterprise_storage,企业级存储介质,IndustryNode,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向企业级应用的高性能存储介质产品,ev_116
+node_l3_memory_interface,内存接口芯片,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,内存模组配套接口芯片产品（如RCD/DB）环节,ev_091;ev_117
+node_l3_storage_controller,存储控制器,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,存储控制器,SSD及存储系统主控芯片产品,ev_091
+node_l3_cxl_device,CXL相关器件,IndustryNode,AI基建,上游基础层,存储与内存,存储接口与控制,CXL相关器件,基于CXL协议的内存扩展及池化相关器件,ev_091
+node_l3_400g_optical,400G光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,400G光模块,400G速率光收发模块产品,ev_025;ev_027
+node_l3_800g_optical,800G光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,800G速率光收发模块产品,ev_025;ev_026;ev_027;ev_168;ev_169;ev_170;ev_171;ev_172;ev_173
+node_l3_1.6t_optical,1.6T光模块,IndustryNode,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,1.6T速率光收发模块产品,ev_025;ev_122;ev_174;ev_175;ev_176;ev_177
+node_l3_ai_dc_switch,AI数据中心交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,面向AI数据中心场景的专用交换机产品,ev_004;ev_092;ev_093;ev_118;ev_119
+node_l3_ethernet_switch,以太网交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,以太网交换机,标准以太网交换机产品,ev_092;ev_118
+node_l3_ib_switch,InfiniBand交换设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,InfiniBand交换设备,InfiniBand协议专用交换机产品,ev_004
+node_l3_cpo_switch,CPO交换机,IndustryNode,AI基建,上游基础层,高速互联与网络设备,交换设备,CPO交换机,共封装光学交换机产品,ev_092
+node_l3_highspeed_nic,高速网卡,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速网卡,高速以太网/IB网卡产品,ev_020
+node_l3_smartnic_device,SmartNIC网络卸载设备,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,SmartNIC网络卸载设备,具备网络卸载能力的智能网卡设备,ev_020
+node_l3_highspeed_cable,高速线缆与连接器,IndustryNode,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速线缆与连接器,数据中心高速铜缆/光缆及连接器产品,ev_004
+node_l3_cold_plate_liquid,冷板式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,基于冷板与芯片直接接触的液冷散热方案,ev_029;ev_030;ev_031;ev_083;ev_084;ev_180;ev_181;ev_182
+node_l3_cdu_system,CDU系统,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,CDU系统,液冷分配单元（CDU）及控制系统产品,ev_083;ev_123;ev_124
+node_l3_liquid_rack_solution,液冷机柜方案,IndustryNode,AI基建,上游基础层,散热与液冷,液冷系统,液冷机柜方案,面向液冷服务器的整机柜液冷解决方案,ev_125
+node_l3_single_phase_immersion,单相浸没式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,基于单相冷却液的服务器浸没式散热方案,ev_031;ev_084;ev_183;ev_184
+node_l3_two_phase_immersion,两相浸没式液冷,IndustryNode,AI基建,上游基础层,散热与液冷,浸没式散热,两相浸没式液冷,基于相变原理的服务器浸没式散热方案,ev_031;ev_184
+node_l3_room_thermal_mgmt,机房热管理,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,机房热管理,数据中心机房整体热管理系统,ev_032;ev_180
+node_l3_precision_temperature,精密温控,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,精密温控,面向高密度数据中心的精密温控设备,ev_032
+node_l3_cooling_control_system,散热控制系统,IndustryNode,AI基建,上游基础层,散热与液冷,环境与热管理,散热控制系统,智能化散热控制和管理系统,ev_032
+node_l3_ups_device,UPS设备,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,不间断电源（UPS）设备产品,ev_033;ev_094;ev_095;ev_126;ev_127
+node_l3_ups_system,不间断供电系统,IndustryNode,AI基建,上游基础层,电力与供配电,UPS与不间断供电,不间断供电系统,数据中心综合不间断供电解决方案,ev_033;ev_094;ev_126
+node_l3_pdu,PDU,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,PDU,数据中心电源分配单元产品,ev_034;ev_128
+node_l3_power_distribution_cabinet,配电柜,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,配电柜,数据中心配电柜及成套设备,ev_034
+node_l3_dc_power_solution,数据中心配电方案,IndustryNode,AI基建,上游基础层,电力与供配电,配电系统,数据中心配电方案,数据中心整体配电架构解决方案,ev_034
+node_l3_energy_storage_device,储能设备,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,储能设备,数据中心储能电池及储能系统设备,ev_033
+node_l3_power_mgmt_system,电源管理系统,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,电源管理系统,数据中心电源智能管理系统,ev_033
+node_l3_energy_efficiency_system,能效管理系统,IndustryNode,AI基建,上游基础层,电力与供配电,储能与电力管理,能效管理系统,数据中心整体能效监测和优化系统,ev_034;ev_061
+node_l3_training_server,训练服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,面向AI模型训练场景的专用服务器整机产品,ev_035;ev_036;ev_037;ev_075;ev_130;ev_131;ev_188;ev_189;ev_190;ev_191;ev_192;ev_193;ev_194
+node_l3_inference_server,推理服务器,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,推理服务器,面向AI模型推理场景的服务器整机产品,ev_035;ev_036;ev_037;ev_192
+node_l3_gpu_server_system,GPU服务器整机,IndustryNode,AI基建,中游设施层,服务器与整机集成,AI服务器,GPU服务器整机,基于GPU加速卡的整机系统产品,ev_035;ev_036;ev_037;ev_075;ev_130;ev_131;ev_132
+node_l3_rack_compute_solution,机柜级算力方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,机柜级算力方案,机柜级别的一体化算力交付方案,ev_035;ev_188
+node_l3_all_in_one_solution,一体机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,一体机方案,面向特定场景的AI一体机产品方案,ev_035
+node_l3_cluster_solution,集群整机方案,IndustryNode,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,集群整机方案,大规模集群级别的整机交付方案,ev_035;ev_188;ev_195;ev_196
+node_l3_highpower_room,高功率机房,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,高功率机房,面向高密度AI服务器的高功率机房设施,ev_076;ev_133;ev_134;ev_135;ev_198;ev_199;ev_205
+node_l3_liquid_cooled_room,液冷机房,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,液冷机房,面向液冷部署的专用机房设施,ev_076;ev_133;ev_134;ev_205
+node_l3_idc_colocation,IDC托管能力,IndustryNode,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,数据中心服务器托管和运维服务能力,ev_076;ev_077;ev_133;ev_134;ev_135;ev_136;ev_198;ev_199
+node_l3_training_center,训练型智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,训练型智算中心,面向AI训练场景的专用智算中心设施,ev_200;ev_201;ev_202;ev_203;ev_206
+node_l3_inference_center,推理型智算中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,推理型智算中心,面向AI推理场景的专用智算中心设施,ev_200;ev_201;ev_203
+node_l3_hybrid_compute_center,混合算力中心,IndustryNode,AI基建,中游设施层,算力基础设施,智算中心,混合算力中心,兼顾训练和推理的混合算力中心设施,ev_200;ev_201;ev_203
+node_l3_rack_deployment,机柜部署,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,机柜部署,数据中心机柜部署和布线工程能力,ev_076
+node_l3_power_cooling_engineering,供电制冷工程,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,供电制冷工程,数据中心供配电和制冷系统工程能力,ev_034;ev_076
+node_l3_cluster_deploy_capability,集群部署能力,IndustryNode,AI基建,中游设施层,算力基础设施,机房工程与部署,集群部署能力,大规模AI集群部署和调测工程能力,ev_076
+node_l3_gpu_scheduler,GPU调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,GPU调度,面向GPU算力资源的调度系统,ev_096;ev_097
+node_l3_hetero_scheduler,异构算力调度,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,面向CPU/GPU/DPU等异构算力的统一调度系统,ev_096;ev_097
+node_l3_resource_orchestration,资源编排,IndustryNode,AI基建,中游设施层,算力调度与基础平台,资源调度,资源编排,AI算力资源的编排和自动化管理能力,ev_096
+node_l3_cluster_mgmt_platform,集群管理平台,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,集群管理平台,AI算力集群统一管理平台产品,ev_096
+node_l3_job_scheduler,作业调度系统,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,作业调度系统,AI训练和推理作业的调度管理系统,ev_096;ev_097
+node_l3_utilization_optimization,利用率优化系统,IndustryNode,AI基建,中游设施层,算力调度与基础平台,集群管理,利用率优化系统,集群资源利用率的优化和分析系统,ev_096
+node_l3_monitoring_alerts,监控告警,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,监控告警,AI基础设施的监控和告警系统,ev_137;ev_138;ev_139;ev_140;ev_141
+node_l3_automated_ops,自动化运维,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,自动化运维,AI基础设施的自动化运维工具平台,ev_137;ev_139
+node_l3_aiops,智能运维AIOps,IndustryNode,AI基建,中游设施层,算力调度与基础平台,运维管理,智能运维AIOps,基于AI技术的智能运维分析和管理平台,ev_137
+node_l3_gpu_cloud_host,GPU云主机,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,基于云平台的GPU算力虚拟主机服务,ev_040;ev_043;ev_078;ev_079;ev_080;ev_208;ev_209;ev_213;ev_215;ev_217;ev_220
+node_l3_compute_lease,算力租赁,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,GPU算力资源的租赁和按需使用服务,ev_040;ev_208;ev_215
+node_l3_baremetal_service,裸金属算力服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,裸金属GPU服务器的租用和管理服务,ev_040
+node_l3_model_training_platform,模型训练平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,面向AI模型训练的云上平台服务,ev_044;ev_045
+node_l3_finetuning_platform,微调平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,微调平台,面向大模型微调的训练平台服务,ev_044;ev_045
+node_l3_distributed_training_service,分布式训练服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,训练平台,分布式训练服务,基于分布式架构的AI模型训练服务,ev_044;ev_045
+node_l3_managed_inference,托管推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,托管推理服务,模型托管和推理服务一体化平台,ev_050;ev_232
+node_l3_api_inference_service,API推理服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,基于API接口的模型推理调用服务,ev_050;ev_209;ev_210;ev_232
+node_l3_inference_deploy_service,推理部署服务,IndustryNode,AI基建,下游服务层,云算力与平台服务,推理服务,推理部署服务,模型推理环境的部署和优化服务,ev_050
+node_l3_model_mgmt_platform,模型管理平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型管理平台,AI模型全生命周期管理平台,ev_044;ev_049
+node_l3_model_deploy_platform,模型部署平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型部署平台,模型生产环境部署和发布平台,ev_044
+node_l3_model_dev_tools,模型开发工具平台,IndustryNode,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,AI模型开发和实验管理工具平台,ev_044;ev_049
+node_l3_office_content_gen,办公与内容生成,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,办公与内容生成,面向办公和内容创作场景的AI应用,ev_048;ev_238
+node_l3_ai_assistant,智能助手,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,AI智能助手及对话式应用,ev_048;ev_238
+node_l3_ai_customer_service,智能客服,IndustryNode,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能客服,AI驱动的智能客服解决方案,ev_048;ev_238
+node_l3_finance_ai_solution,金融AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,金融AI方案,面向金融行业的AI解决方案,ev_048;ev_051;ev_234
+node_l3_manufacturing_ai_solution,制造AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,面向制造业的AI解决方案,ev_048;ev_051;ev_237
+node_l3_healthcare_ai_solution,医疗AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,医疗AI方案,面向医疗行业的AI解决方案,ev_051
+node_l3_education_ai_solution,教育AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,教育AI方案,面向教育行业的AI解决方案,ev_051
+node_l3_government_ai_solution,政务AI方案,IndustryNode,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,面向政务行业的AI解决方案,ev_052;ev_233
+node_l3_internet_customer,互联网客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,互联网客户,互联网行业AI算力需求客户群体,ev_047
+node_l3_finance_customer,金融客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,金融客户,金融行业AI算力需求客户群体,ev_047
+node_l3_manufacturing_customer,制造客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,制造客户,制造业AI算力需求客户群体,ev_047;ev_071
+node_l3_healthcare_customer,医疗客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,医疗客户,医疗行业AI算力需求客户群体,ev_071
+node_l3_education_customer,教育客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,教育客户,教育行业AI算力需求客户群体,ev_071
+node_l3_government_customer,政务客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,政务客户,政务行业AI算力需求客户群体,ev_071
+node_l3_automotive_customer,汽车客户,IndustryNode,AI基建,下游服务层,客户与场景,行业客户,汽车客户,汽车行业AI算力需求客户群体,ev_071
+node_l3_llm_training_scene,大模型训练,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,大模型训练,大模型预训练和微调终端应用场景,ev_047;ev_222
+node_l3_industrial_quality_scene,工业质检,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,工业质检,AI视觉检测工业质检终端应用场景,ev_237
+node_l3_customer_service_scene,智能客服,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,智能客服,AI对话式智能客服终端应用场景,ev_238
+node_l3_content_generation_scene,内容生成,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,内容生成,AI内容生成终端应用场景,ev_238
+node_l3_automation_office_scene,自动化办公,IndustryNode,AI基建,下游服务层,客户与场景,终端应用场景,自动化办公,AI自动化办公终端应用场景,ev_238
+node_l3_compute_infra_policy,算力基础设施政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,算力基础设施政策,国家和地方算力基础设施建设相关政策,ev_054;ev_055;ev_057;ev_059;ev_224;ev_225;ev_226;ev_227;ev_228;ev_229
+node_l3_data_center_policy,数据中心政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,数据中心政策,数据中心建设和运营相关政策,ev_054;ev_055;ev_059;ev_224
+node_l3_ai_industry_policy,AI产业扶持政策,IndustryNode,AI基建,支撑生态层,政策与标准,产业政策,AI产业扶持政策,AI产业扶持和激励政策,ev_054;ev_055;ev_057;ev_223;ev_225
+node_l3_data_governance_reg,数据治理要求,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,数据治理要求,数据治理和合规监管要求,ev_056;ev_068
+node_l3_energy_constraint,能耗约束,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,能耗约束,数据中心能耗管控政策约束,ev_033;ev_034
+node_l3_model_governance,模型治理要求,IndustryNode,AI基建,支撑生态层,政策与标准,治理与监管,模型治理要求,大模型治理和监管要求,ev_056;ev_068
+node_l3_dc_standard,数据中心标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,数据中心标准,数据中心建设和运营标准规范,ev_060
+node_l3_security_standard,安全标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,安全标准,AI基础设施安全标准规范,ev_060
+node_l3_interconnect_standard,互联互通标准,IndustryNode,AI基建,支撑生态层,政策与标准,标准与认证,互联互通标准,AI基础设施互联互通标准规范,ev_060
+node_l3_equity_financing,股权融资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,股权融资,AI基建企业股权融资活动,ev_110;ev_203
+node_l3_industry_investment,产业投资,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,产业投资,产业资本对AI基建的战略投资,ev_110;ev_203
+node_l3_fund_support,基金支持,IndustryNode,AI基建,支撑生态层,资本与市场,融资投资,基金支持,政府及产业基金对AI基建的支持,ev_110;ev_203
+node_l3_strategic_ma,战略并购,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,战略并购,AI基建领域战略并购活动,ev_203
+node_l3_ecosystem_investment,生态投资,IndustryNode,AI基建,支撑生态层,资本与市场,并购整合,生态投资,产业链生态投资和布局,ev_110
+node_l3_power_supply_energy,电力供应,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,电力供应,数据中心电力供应和电网接入,ev_033
+node_l3_power_quota,供电指标,IndustryNode,AI基建,支撑生态层,能源与资源保障,电力保障,供电指标,数据中心电力容量和供电指标,ev_033
+node_l3_green_power,绿电,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,绿电,数据中心绿色电力采购和应用,ev_062
+node_l3_pue_optimization,PUE优化,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,PUE优化,数据中心PUE能效优化技术和实践,ev_061;ev_062
+node_l3_energy_conservation,节能减碳,IndustryNode,AI基建,支撑生态层,能源与资源保障,绿色低碳,节能减碳,数据中心节能减碳技术和措施,ev_034;ev_061;ev_062
+node_l3_park_resource,园区资源,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,园区资源,数据中心园区土地和配套设施资源,ev_200;ev_201
+node_l3_region_hub_layout,区域枢纽布局,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,区域枢纽布局,数据中心区域枢纽和节点布局,ev_200;ev_201;ev_204
+node_l3_land_room_resource,土地与机房资源,IndustryNode,AI基建,支撑生态层,能源与资源保障,场地与区域布局,土地与机房资源,数据中心土地和机房建筑资源,ev_200
+node_l3_training_dataset,训练数据集,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI模型训练用数据集资源,ev_058;ev_063;ev_064;ev_066
+node_l3_data_governance,数据治理,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,数据治理,数据资产管理、治理和质量控制,ev_065;ev_066
+node_l3_data_sharing,数据共享,IndustryNode,AI基建,支撑生态层,数据与安全,数据资源,数据共享,数据共享机制和平台建设,ev_065;ev_067
+node_l3_cybersecurity,网络安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,网络安全,AI基础设施网络安全防护,ev_056;ev_068;ev_069;ev_070
+node_l3_data_security,数据安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,数据安全,AI数据全生命周期安全保障,ev_056;ev_068;ev_069
+node_l3_model_security,模型安全,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,模型安全,AI模型安全和对抗防护,ev_056;ev_068
+node_l3_compliance_governance,合规治理,IndustryNode,AI基建,支撑生态层,数据与安全,安全与合规,合规治理,AI基础设施合规和治理体系,ev_056;ev_068
+company_nvidia,NVIDIA,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,全球GPU与AI加速芯片龙头，提供H100、Blackwell等旗舰产品，数据中心GPU市占率超80%。,ev_001;ev_002;ev_003;ev_004;ev_005;ev_006;ev_007;ev_008;ev_009;ev_010;ev_011;ev_012;ev_156
+company_amd,AMD,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,全球领先的GPU和CPU供应商，Instinct MI系列加速器对标NVIDIA，在AI训练领域快速追赶。,ev_013;ev_014;ev_015;ev_016;ev_017;ev_153;ev_154;ev_158
+company_intel,Intel,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,全球CPU龙头，提供至强处理器和Gaudi AI加速器，在通用计算和AI推理领域具备强大实力。,ev_018;ev_019;ev_020;ev_154;ev_155
+company_huawei,华为,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,全栈自研昇腾芯片，CloudMatrix 384系统集成910C芯片达384颗，超高速互联性能超英伟达GB200 NVL72。,ev_072;ev_085
+company_inspur,浪潮信息,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场龙头，占中国AI服务器市场46.6%份额，全球AI服务器份额超35%。,ev_037;ev_075;ev_191
+company_h3c,新华三,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商，与浪潮、联想占据近50%市场份额。,ev_037;ev_092;ev_118;ev_191
+company_lenovo,联想,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场销售额前三厂商，占据近50%市场份额。,ev_037;ev_191;ev_195;ev_196
 company_dell,戴尔,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,全球领先的IT解决方案提供商，PowerEdge系列AI服务器市场知名。,ev_036
 company_hpe,HPE,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,全球企业级IT巨头，提供Cray系列AI超级计算机和服务器。,ev_036
 company_supermicro,超微电脑,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,全球高性能服务器和存储系统领导者，GPU服务器市场重要玩家。,ev_036
 company_gds,万国数据,Company,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,国内领先的高性能数据中心运营商，覆盖全国逾70座数据中心，机柜超19万。,ev_076
 company_21vianet,世纪互联,Company,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,中国头部数据中心运营商，与万国数据稳居头部阵营。,ev_076
 company_chindata,秦淮数据,Company,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,超大规模算力基础设施创新领导者，中国区投运及在建规模近900MW，PUE达1.128。,ev_077
-company_huaweicloud,华为云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,中国第二大云服务商，2025年AI云市场份额13.1%。,ev_043;ev_078
-company_tencentcloud,腾讯云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,国内首个支持跨卡型GPU调度的Serverless平台，2025年AI云市场份额7%。,ev_043;ev_080
-company_volcanoengine,火山引擎,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,字节跳动旗下云平台，2025年AI云市场份额14.8%，位居第二。,ev_043;ev_079
-company_alicloud,阿里云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,中国AI云市场第一，2025年AI云市场份额38.1%，自研神龙交换机支撑双11流量峰值。,ev_043
+company_huaweicloud,华为云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,中国第二大云服务商，2025年AI云市场份额13.1%。,ev_043;ev_078;ev_220
+company_tencentcloud,腾讯云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,国内首个支持跨卡型GPU调度的Serverless平台，2025年AI云市场份额7%。,ev_043;ev_080;ev_220
+company_volcanoengine,火山引擎,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,字节跳动旗下云平台，2025年AI云市场份额14.8%，位居第二。,ev_043;ev_079;ev_220;ev_229
+company_alicloud,阿里云,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,中国AI云市场第一，2025年AI云市场份额38.1%，自研神龙交换机支撑双11流量峰值。,ev_043;ev_209;ev_213;ev_215;ev_217
 company_zhipuai,智谱AI,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,中国大模型头部厂商，按2024年收入位列中国大模型厂商第二。,ev_081
 company_deepseek,深度求索,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,中国大模型20强企业，以DeepSeek系列模型著称。,ev_082
-company_alibaba,阿里巴巴,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,通义千问多模态生成，PAI平台提供模型训练、部署和推理能力，三年投入3800亿元建设云和AI硬件基础设施。,ev_044;ev_100
+company_alibaba,阿里巴巴,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,通义千问多模态生成，PAI平台提供模型训练、部署和推理能力，三年投入3800亿元建设云和AI硬件基础设施。,ev_044;ev_100;ev_232
 company_baidu,百度,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,文心大模型知识增强，中文处理能力强，昆仑芯+文心大模型巩固算力与生态优势。,ev_098
 company_tencent,腾讯,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,混元大模型驱动广告业务持续快速增长，Angel机器学习平台是混元的技术底座。,ev_099
 company_hygon,海光信息,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,国产x86架构CPU/DCU双龙头，K100系列算力达A100的60%，兼容主流服务器生态，金融/政务信创替代核心供应商。,ev_085;ev_101
 company_biren,壁仞科技,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,国产GPU第一梯队，BR100芯片FP32算力128TFLOPS逼近A100，海玄服务器全栈方案覆盖训练推理。,ev_086;ev_102;ev_103;ev_104
 company_iluvatar,天数智芯,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,国内首家实现训练与推理通用GPU量产的企业，天垓系列聚焦训练场景，覆盖AI计算全场景。,ev_088;ev_105;ev_106;ev_107
-company_jingjia,景嘉微,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,国产GPU领军者，JM9系列支持4K图形渲染与AI计算，军工安防领域国产化率超90%。,ev_086;ev_112
+company_jingjia,景嘉微,Company,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,国产GPU领军者，JM9系列支持4K图形渲染与AI计算，军工安防领域国产化率超90%。,ev_112
 company_enflame,燧原科技,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,国产GPU四小龙之一，软硬一体方案降低AI落地门槛，云燧S60推理卡支持千万级视频实时分析，腾讯生态赋能。,ev_087;ev_108;ev_109
 company_kunlunxin,昆仑芯,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,百度旗下AI芯片企业，已完成股改并开启IPO征程。,ev_087;ev_110;ev_111
 company_cambricon,寒武纪,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,专注于AI核心处理器芯片研发，2025年上半年营收28.8亿元，主导或参与45项国际及国内技术标准制定。,ev_073
-company_horizon,地平线,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,国内领先的自动驾驶AI芯片企业，征程系列芯片广泛应用于智能汽车。,ev_087;ev_141
-company_blacksesame,黑芝麻,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,国产智能驾驶计算平台提供商，华山系列芯片对标国际主流。,ev_087;ev_142
-company_loongson,龙芯中科,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产CPU龙头企业，龙芯系列处理器广泛应用于信创领域。,ev_018;ev_113
-company_phytium,天津飞腾,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产CPU核心企业，飞腾系列处理器在政务和信创领域占据重要份额。,ev_018
-company_skhynix,SK海力士,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球第二大DRAM厂商，HBM产品在AI服务器中广泛应用。,ev_021;ev_022;ev_023
-company_samsung,三星,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球领先的半导体企业，在HBM、DRAM和NAND领域占据重要份额。,ev_024
-company_micron,美光,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球存储芯片巨头，提供DRAM和NAND解决方案，在数据中心领域有深度布局。,ev_021
+company_horizon,地平线,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,国内领先的自动驾驶AI芯片企业，征程系列芯片广泛应用于智能汽车。,ev_142
+company_blacksesame,黑芝麻,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,国产智能驾驶计算平台提供商，华山系列芯片对标国际主流。,ev_143
+company_loongson,龙芯中科,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产CPU龙头企业，龙芯系列处理器广泛应用于信创领域。,ev_113
+company_phytium,天津飞腾,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产CPU核心企业，飞腾系列处理器在政务和信创领域占据重要份额。,ev_113
+company_skhynix,SK海力士,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球第二大DRAM厂商，HBM产品在AI服务器中广泛应用。,ev_009;ev_021;ev_022;ev_023;ev_164
+company_samsung,三星,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球领先的半导体企业，在HBM、DRAM和NAND领域占据重要份额。,ev_024;ev_161;ev_165;ev_167
+company_micron,美光,Company,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,全球存储芯片巨头，提供DRAM和NAND解决方案，在数据中心领域有深度布局。,ev_164
 company_ymtc,长江存储,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,国产NAND Flash龙头，自主研发Xtacking架构实现高存储密度，全球估值最高的半导体独角兽之一。,ev_089;ev_114
 company_cxmt,长鑫存储,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,SSD,国产DRAM龙头，产品良率行业领先，先进制程研发顺利，已通过多项国际认证。,ev_090;ev_115
 company_montage,澜起科技,Company,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,DDR5内存接口芯片全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_091;ev_117
-company_gigadevice,兆易创新,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,NOR Flash全球前三，在多个存储产品领域保持领先地位，市场渗透率持续提高。,ev_089;ev_116
-company_eoptolink,新易盛,Company,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,2025年全球光模块厂商排名第二，反超美国Coherent。,ev_025;ev_026
+company_gigadevice,兆易创新,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,NOR Flash全球前三，在多个存储产品领域保持领先地位，市场渗透率持续提高。,ev_116
+company_eoptolink,新易盛,Company,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,2025年全球光模块厂商排名第二，反超美国Coherent。,ev_026;ev_170;ev_176;ev_177
 company_accelink,光迅科技,Company,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,2025年全球光模块厂商排名第四，国家队背景，全产业链布局。,ev_027
-company_tfc,天孚通信,Company,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,光器件及光引擎领域头部企业，深度绑定光模块供应链。,ev_025;ev_120;ev_121
+company_tfc,天孚通信,Company,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,光器件及光引擎领域头部企业，深度绑定光模块供应链。,ev_120;ev_122
 company_unis,紫光股份,Company,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,新华三母公司，SDN软件市占率第一，AI算力调度系统覆盖200+城市。,ev_092;ev_118
 company_zte,中兴通讯,Company,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,OSC全光交换机商用，中标三大运营商集采项目，研发投入占比18%。,ev_093;ev_119
-company_broadcom,Broadcom,Company,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,全球领先的半导体和基础设施软件提供商，以太网交换芯片市占率领先。,ev_020
-company_envicool,英维克,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,液冷领域代表性企业，提供从冷板快速接头到冷却液的全链条液冷解决方案，腾讯/字节跳动核心供应商。,ev_083
+company_broadcom,Broadcom,Company,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,全球领先的半导体和基础设施软件提供商，以太网交换芯片市占率领先。,ev_004;ev_020
+company_envicool,英维克,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,液冷领域代表性企业，提供从冷板快速接头到冷却液的全链条液冷解决方案，腾讯/字节跳动核心供应商。,ev_083;ev_186;ev_187
 company_gaolan,高澜股份,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,国内唯一覆盖冷板式/浸没式/集装箱式三大液冷方案，字节跳动浸没式模组独家供应商。,ev_084
-company_shenling,申菱环境,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,液冷领域核心企业，与英维克、高澜股份等40多家行业领先企业建立合作关系。,ev_083;ev_122;ev_123
-company_kehua,科华数据,Company,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,国内UPS电源龙头，数据中心关键基础设施整体解决方案提供商，近三年扣非净利润复合增长7.39%。,ev_094;ev_125
-company_kstar,科士达,Company,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,国内领先的UPS电源、数据中心关键基础设施整体解决方案提供商，年产能130万台UPS。,ev_095;ev_126
-company_chaofusion,超聚变,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商，2025中国AI服务器Top20排名第三。,ev_037;ev_129
-company_huakun,华鲲振宇,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场重要厂商，2025中国AI服务器Top20排名第五。,ev_037;ev_130
-company_sugon,中科曙光,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,超算领域绝对领导者，参建国家东数西算工程，液冷技术降耗40%。,ev_035;ev_131
+company_shenling,申菱环境,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,液冷领域核心企业，与英维克、高澜股份等40多家行业领先企业建立合作关系。,ev_123;ev_124
+company_kehua,科华数据,Company,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,国内UPS电源龙头，数据中心关键基础设施整体解决方案提供商，近三年扣非净利润复合增长7.39%。,ev_094;ev_126
+company_kstar,科士达,Company,AI基建,上游基础层,电力与供配电,UPS与不间断供电,UPS设备,国内领先的UPS电源、数据中心关键基础设施整体解决方案提供商，年产能130万台UPS。,ev_095;ev_127
+company_chaofusion,超聚变,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商，2025中国AI服务器Top20排名第三。,ev_130
+company_huakun,华鲲振宇,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场重要厂商，2025中国AI服务器Top20排名第五。,ev_131
+company_sugon,中科曙光,Company,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,超算领域绝对领导者，参建国家东数西算工程，液冷技术降耗40%。,ev_132
 company_qingcloud,青云科技,Company,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,算力调度龙头，AI智算平台以算力调度与管理为核心，纳管多元异构算力，支持GPU池化与切分。,ev_096
 company_capitalonline,首都在线,Company,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,算力调度龙头，提供云算力解决方案，可广泛应用于AIGC的文字、图像、音频、游戏和代码业务场景。,ev_097
 company_hengwei,恒为科技,Company,AI基建,中游设施层,算力调度与基础平台,运维管理,自动化运维,算力调度龙头，2025年第三季度净利润同比增长224.01%。,ev_139
 company_zhizhen,直真科技,Company,AI基建,中游设施层,算力调度与基础平台,运维管理,监控告警,算力调度龙头，2025年第三季度营收同比增长38.1%。,ev_138
-company_iflytek,科大讯飞,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,AI行业应用龙头企业，2025年AI落地合同金额达328亿元。,ev_052
-company_sensetime,商汤科技,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,金融AI方案,AI大模型商业化收入2025年达87亿元，同比增长150%。,ev_053
-company_hikvision,海康威视,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,智能物联生态龙头，深耕AI视觉与安防领域。,ev_048;ev_069
+company_iflytek,科大讯飞,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,AI行业应用龙头企业，2025年AI落地合同金额达328亿元。,ev_052;ev_233
+company_sensetime,商汤科技,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,金融AI方案,AI大模型商业化收入2025年达87亿元，同比增长150%。,ev_053;ev_234;ev_235;ev_240
+company_hikvision,海康威视,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,智能物联生态龙头，深耕AI视觉与安防领域。,ev_069;ev_235
 company_4paradigm,第四范式,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI平台厂商，聚焦企业级AI标准化革命。,ev_048
 company_moonshot,月之暗面,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,国内大模型创业公司，Kimi智能助手广受关注。,ev_081
 company_baichuan,百川智能,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,国内头部大模型企业，拥有百川系列模型。,ev_082
 company_minimax,MiniMax,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,国内大模型独角兽，提供文本、语音和视觉多模态AI。,ev_082
-company_cerebras,Cerebras Systems,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,晶圆级AI芯片厂商，CS-3系统面向大模型训练场景。,
-company_groq,Groq,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,LPU架构AI芯片厂商，面向超低延迟推理场景。,
-company_tenstorrent,Tenstorrent,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Jim Keller领导的RISC-V AI芯片企业。,
-company_graphcore,Graphcore,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,英国AI芯片独角兽，IPU架构面向训练和推理。,
-company_habana,Habana Labs,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Intel旗下AI训练芯片厂商，Gaudi系列产品。,
-company_pensando,Pensando,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,AMD旗下DPU厂商，面向数据中心网络卸载。,
-company_lightmatter,Lightmatter,Company,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,硅光计算互联技术厂商，面向AI集群光互连。,
-company_ayarlabs,Ayar Labs,Company,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,光I/O芯片技术厂商，面向芯片级光互连。,
-company_submer,Submer,Company,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,西班牙浸没式液冷解决方案提供商。,
-company_jetcool,JetCool,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,微对流液冷技术厂商，面向高功率芯片散热。,
-company_zutacore,ZutaCore,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,两相直接芯片冷却技术厂商。,
-company_coreweave,CoreWeave,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,英伟达核心云合作伙伴，GPU云服务提供商。,
-company_lambdalabs,Lambda Labs,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,面向开发者的GPU云平台。,
-company_togetherai,Together AI,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,开源模型API推理平台。,
-company_huggingface,Hugging Face,Company,AI基建,下游服务层,云算力与平台服务,模型平台,模型管理平台,全球最大的AI模型社区和托管平台。,
-company_cohere,Cohere,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,面向企业级的大模型服务提供商。,
-company_mistral,Mistral AI,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,欧洲开源大模型厂商。,
-company_scaleai,Scale AI,Company,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,全球领先的AI数据标注和治理平台。,
-company_labelbox,Labelbox,Company,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和管理平台。,
-company_snorkel,Snorkel AI,Company,AI基建,支撑生态层,数据与安全,数据资源,数据治理,程序化数据标注平台。,
-company_weightsbiases,Weights & Biases,Company,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,全球领先的MLOps实验管理平台。,
-company_dataiku,Dataiku,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI平台，面向制造和金融行业。,
-company_c3ai,C3.ai,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI应用软件提供商。,
-company_palantir,Palantir,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,政府和企业数据AI平台。,
-company_databricks,Databricks,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,数据湖和AI平台提供商。,
-company_snowflake,Snowflake,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,数据云和AI算力平台。,
-company_netapp,NetApp,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级存储解决方案提供商。,
-company_purestorage,Pure Storage,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,全闪存存储解决方案提供商。,
-company_vastdata,VAST Data,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和数据密集型工作负载的存储平台。,
-company_ddn,DDN,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和高性能计算的并行存储系统提供商。,
-company_nutanix,Nutanix,Company,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,超融合基础设施和集群管理软件提供商。,
-company_suse,SUSE,Company,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,企业级Linux操作系统提供商。,
-company_hanban,瀚博半导体,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,国产AI推理芯片厂商，面向云端推理场景。,
-company_fungible,Fungible,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,数据处理器（DPU）厂商，已被微软收购。,
-company_scaleway,Scaleway,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,欧洲云算力服务商，提供裸金属GPU服务。,
-company_replicate,Replicate,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,云模型托管与推理服务商。,
-company_ai21,AI21 Labs,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,以色列大模型厂商，面向企业级应用。,
-company_ionq,IonQ,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算AI应用探索企业。,
-company_rigetti,Rigetti,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算硬件和AI应用企业。,
-company_kaodata,Kao Data,Company,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,英国高性能数据中心运营商。,
-product_blackwell,NVIDIA Blackwell GPU,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA下一代AI训练GPU架构，Blackwell+Rubin至2026年底合计出货2000万颗。,ev_005;ev_006;ev_008
+company_cerebras,Cerebras Systems,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,晶圆级AI芯片厂商，CS-3系统面向大模型训练场景。,ev_006
+company_groq,Groq,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,LPU架构AI芯片厂商，面向超低延迟推理场景。,ev_087
+company_tenstorrent,Tenstorrent,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Jim Keller领导的RISC-V AI芯片企业。,ev_006
+company_graphcore,Graphcore,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,英国AI芯片独角兽，IPU架构面向训练和推理。,ev_006
+company_habana,Habana Labs,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Intel旗下AI训练芯片厂商，Gaudi系列产品。,ev_006
+company_pensando,Pensando,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,AMD旗下DPU厂商，面向数据中心网络卸载。,ev_014
+company_lightmatter,Lightmatter,Company,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,硅光计算互联技术厂商，面向AI集群光互连。,ev_122
+company_ayarlabs,Ayar Labs,Company,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,光I/O芯片技术厂商，面向芯片级光互连。,ev_122
+company_submer,Submer,Company,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,西班牙浸没式液冷解决方案提供商。,ev_084
+company_jetcool,JetCool,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,微对流液冷技术厂商，面向高功率芯片散热。,ev_083
+company_zutacore,ZutaCore,Company,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,两相直接芯片冷却技术厂商。,ev_083
+company_coreweave,CoreWeave,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,英伟达核心云合作伙伴，GPU云服务提供商。,ev_040
+company_lambdalabs,Lambda Labs,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,面向开发者的GPU云平台。,ev_040
+company_togetherai,Together AI,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,开源模型API推理平台。,ev_050
+company_huggingface,Hugging Face,Company,AI基建,下游服务层,云算力与平台服务,模型平台,模型管理平台,全球最大的AI模型社区和托管平台。,ev_049
+company_cohere,Cohere,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,面向企业级的大模型服务提供商。,ev_050
+company_mistral,Mistral AI,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,欧洲开源大模型厂商。,ev_082
+company_scaleai,Scale AI,Company,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,全球领先的AI数据标注和治理平台。,ev_066
+company_labelbox,Labelbox,Company,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和管理平台。,ev_066
+company_snorkel,Snorkel AI,Company,AI基建,支撑生态层,数据与安全,数据资源,数据治理,程序化数据标注平台。,ev_065
+company_weightsbiases,Weights & Biases,Company,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,全球领先的MLOps实验管理平台。,ev_049
+company_dataiku,Dataiku,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI平台，面向制造和金融行业。,ev_048
+company_c3ai,C3.ai,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI应用软件提供商。,ev_048
+company_palantir,Palantir,Company,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,政府和企业数据AI平台。,ev_052
+company_databricks,Databricks,Company,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,数据湖和AI平台提供商。,ev_044
+company_snowflake,Snowflake,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,数据云和AI算力平台。,ev_040
+company_netapp,NetApp,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级存储解决方案提供商。,ev_116
+company_purestorage,Pure Storage,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,全闪存存储解决方案提供商。,ev_116
+company_vastdata,VAST Data,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和数据密集型工作负载的存储平台。,ev_116
+company_ddn,DDN,Company,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和高性能计算的并行存储系统提供商。,ev_116
+company_nutanix,Nutanix,Company,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,超融合基础设施和集群管理软件提供商。,ev_096
+company_suse,SUSE,Company,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,企业级Linux操作系统提供商。,ev_019
+company_hanban,瀚博半导体,Company,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,国产AI推理芯片厂商，面向云端推理场景。,ev_087
+company_fungible,Fungible,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,数据处理器（DPU）厂商，已被微软收购。,ev_014
+company_scaleway,Scaleway,Company,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,欧洲云算力服务商，提供裸金属GPU服务。,ev_040
+company_replicate,Replicate,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,云模型托管与推理服务商。,ev_050
+company_ai21,AI21 Labs,Company,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,以色列大模型厂商，面向企业级应用。,ev_050
+company_ionq,IonQ,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算AI应用探索企业。,ev_048
+company_rigetti,Rigetti,Company,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算硬件和AI应用企业。,ev_048
+company_kaodata,Kao Data,Company,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,英国高性能数据中心运营商。,ev_076
+company_hongjunwei,鸿钧微,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产ARM服务器CPU开发商，致力于高性能计算芯片。,ev_144
+company_siliconmotion,芯动科技,Company,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,国产半导体IP和芯片设计企业，在GPU和CPU领域有自主技术。,ev_145
+product_blackwell,NVIDIA Blackwell GPU,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA下一代AI训练GPU架构，Blackwell+Rubin至2026年底合计出货2000万颗。,ev_005;ev_006;ev_007;ev_008
 product_h100,NVIDIA H100 GPU,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA Hopper架构旗舰AI训练GPU，广泛用于大模型训练。,ev_002
 product_h200,NVIDIA H200 GPU,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA Hopper架构升级版，配备更大容量HBM3e内存，推理性能较H100提升近2倍。,ev_010;ev_011;ev_012
 product_mi300x,AMD Instinct MI300X,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,AMD CDNA3架构旗舰AI加速器，单卡192GB HBM3内存，面向大模型训练。,ev_015;ev_016
@@ -326,25 +328,25 @@ product_br100,壁仞BR100芯片,ProductService,AI基建,上游基础层,计算�
 product_yunsui_s60,燧原云燧S60推理卡,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,支持千万级视频实时分析，泛互联网领域商业化规模居首。,ev_087;ev_108;ev_109
 product_tiangui,天数智芯天垓系列,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,聚焦训练场景，覆盖AI计算全场景。,ev_088;ev_105;ev_106;ev_107
 product_xiyun_c600,沐曦曦云C600 GPU,ProductService,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,实现设计-制造-封测全国产化，MXMACA软件栈兼容PyTorch/TensorFlow。,ev_074
-product_zhengcheng6,地平线征程6芯片,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,地平线第六代智能驾驶芯片，算力达到数百TOPS，支持高阶自动驾驶。,ev_141
-product_huashan_a1000,黑芝麻华山A1000,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,黑芝麻智能驾驶芯片，支持L2+到L4级自动驾驶场景。,ev_142
-product_gaudi3,Intel Gaudi 3加速器,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Intel新一代AI训练芯片，性价比突出，用于大规模分布式训练。,ev_019
-product_sk_hbm3e,SK海力士HBM3e内存,ProductService,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,SK海力士更高带宽HBM3e内存，广泛应用于NVIDIA和AMD产品。,ev_021;ev_022
-product_samsung_hbm3,三星HBM3内存,ProductService,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,三星新一代高带宽内存，用于高端AI加速器。,ev_024
+product_zhengcheng6,地平线征程6芯片,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,地平线第六代智能驾驶芯片，算力达到数百TOPS，支持高阶自动驾驶。,ev_142
+product_huashan_a1000,黑芝麻华山A1000,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,边缘AI芯片,黑芝麻智能驾驶芯片，支持L2+到L4级自动驾驶场景。,ev_143
+product_gaudi3,Intel Gaudi 3加速器,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Intel新一代AI训练芯片，性价比突出，用于大规模分布式训练。,ev_018;ev_019
+product_sk_hbm3e,SK海力士HBM3e内存,ProductService,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,SK海力士更高带宽HBM3e内存，广泛应用于NVIDIA和AMD产品。,ev_021;ev_022;ev_023;ev_164
+product_samsung_hbm3,三星HBM3内存,ProductService,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,三星新一代高带宽内存，用于高端AI加速器。,ev_024;ev_165;ev_167
 product_xtacking,长江存储Xtacking架构,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,长江存储自主研发的3D NAND架构，实现高存储密度，技术实力获国际认可。,ev_089;ev_114
 product_ddr5,澜起科技DDR5内存接口芯片,ProductService,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,全球市占超40%，CXL控制器技术领先，绑定英特尔/AMD生态。,ev_091;ev_117
-product_800g_optical,中际旭创800G光模块,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,全球800G市占率超40%，驱动净利润预增300%。,ev_025;ev_026
-product_1.6t_optical,中际旭创1.6T光模块,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,硅光模块已量产，英伟达核心供应商，2026年Q1收入同比增长207%。,ev_025
+product_800g_optical,中际旭创800G光模块,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,全球800G市占率超40%，驱动净利润预增300%。,ev_025;ev_168;ev_169;ev_171
+product_1.6t_optical,中际旭创1.6T光模块,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,硅光模块已量产，英伟达核心供应商，2026年Q1收入同比增长207%。,ev_025;ev_174;ev_175
 product_h3c_switch,新华三800G CPO硅光交换机,ProductService,AI基建,上游基础层,高速互联与网络设备,交换设备,CPO交换机,全球市占率超25%，深度绑定阿里云、腾讯数据中心。,ev_092;ev_118
 product_ruijie_switch,锐捷网络25.6Tbps CPO交换机,ProductService,AI基建,上游基础层,高速互联与网络设备,交换设备,CPO交换机,字节跳动订单占比超30%，教育行业市占率第一。,ev_092
-product_broadcom_thor,Broadcom Thor交换机,ProductService,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,Broadcom基于Tomahawk 5系列的大规模数据中心交换芯片，支持800G/1.6T。,ev_020
+product_broadcom_thor,Broadcom Thor交换机,ProductService,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,Broadcom基于Tomahawk 5系列的大规模数据中心交换芯片，支持800G/1.6T。,ev_004;ev_020
 product_vertiv_cdu,维谛液冷CDU解决方案,ProductService,AI基建,上游基础层,散热与液冷,液冷系统,CDU系统,维谛技术提供的液冷分配单元和热管理解决方案。,ev_083
 product_atlas_900,华为Atlas 900 AI集群,ProductService,AI基建,中游设施层,服务器与整机集成,机柜与整机方案,集群整机方案,华为AI计算集群，峰值性能达256万亿次/秒，支持多模态AI技术。,ev_072
-product_inspur_server,浪潮AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,国内AI服务器市占率60%+，液冷方案降低PUE至1.1以下，BAT等巨头核心合作伙伴。,ev_037;ev_075
-product_chaofusion_server,超聚变AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商。,ev_037;ev_129
-product_sugon_server,中科曙光AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,超算领域领导者，参建国家东数西算工程，液冷技术降耗40%。,ev_035;ev_131
-product_h3c_server,新华三AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商。,ev_037;ev_118
-product_lenovo_server,联想AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场销售额前三厂商。,ev_037
+product_inspur_server,浪潮AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,国内AI服务器市占率60%+，液冷方案降低PUE至1.1以下，BAT等巨头核心合作伙伴。,ev_037;ev_075;ev_191
+product_chaofusion_server,超聚变AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商。,ev_130
+product_sugon_server,中科曙光AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,超算领域领导者，参建国家东数西算工程，液冷技术降耗40%。,ev_132
+product_h3c_server,新华三AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场前三厂商。,ev_037;ev_092;ev_118
+product_lenovo_server,联想AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场销售额前三厂商。,ev_037;ev_195;ev_196
 product_ningchang_server,宁畅AI服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,中国AI服务器市场出货量前三厂商。,ev_037
 product_poweredge_xe9680,戴尔PowerEdge XE9680,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,戴尔面向AI工作负载的机架式服务器，支持多达8块GPU。,ev_036
 product_hpe_cray_xd,HPE Cray XD服务器,ProductService,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,惠普企业级AI超级计算机系列，支持大规模集群部署。,ev_036
@@ -355,115 +357,115 @@ product_chindata_idc,秦淮数据IDC服务,ProductService,AI基建,中游设施�
 product_sinnet_idc,光环新网IDC服务,ProductService,AI基建,中游设施层,算力基础设施,数据中心,IDC托管能力,中国头部数据中心运营商。,ev_076
 product_qingcloud_platform,青云AI智算平台,ProductService,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,以算力调度与管理为核心，纳管多元异构算力，支持GPU池化与切分。,ev_096
 product_capitalonline_cloud,首都在线云算力解决方案,ProductService,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,可广泛应用于AIGC的文字、图像、音频、游戏和代码业务场景，加速AI推理内容生成。,ev_097
-product_tongyi_qianwen,通义千问大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,阿里旗下多模态大模型，全面融入电商、钉钉等核心业务，2025年双11助力500万商家效率提升1.5倍。,ev_044;ev_100
+product_tongyi_qianwen,通义千问大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,阿里旗下多模态大模型，全面融入电商、钉钉等核心业务，2025年双11助力500万商家效率提升1.5倍。,ev_044;ev_100;ev_232
 product_wenxin,文心一言大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,百度旗下知识增强大模型，中文处理能力强，适合文学创作、商业文案。,ev_098
 product_hunyuan,腾讯混元大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,腾讯旗下多模态大模型，驱动广告业务持续快速增长。,ev_099
 product_doubao,豆包大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,字节跳动旗下大模型，企业级Agent平台覆盖广，日均调用量巨大。,ev_079
-product_pai,阿里云PAI,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,阿里云机器学习平台，提供模型训练、部署、在线推理和弹性扩缩容能力。,ev_044
+product_pai,阿里云PAI,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,阿里云机器学习平台，提供模型训练、部署、在线推理和弹性扩缩容能力。,ev_044;ev_232
 product_angel,腾讯Angel机器学习平台,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,腾讯机器学习平台，支撑混元大模型训练和部署。,ev_099
 product_paddlepaddle,百度飞桨,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,百度深度学习平台，支撑文心大模型开发与部署。,ev_098
 product_kimi,Kimi大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,月之暗面推出的长上下文大模型，支持200万字上下文。,ev_081
 product_glm,智谱GLM大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,智谱AI旗下大模型，中国大模型头部产品。,ev_081
 product_deepseek,DeepSeek大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,深度求索旗下大模型，中国大模型20强。,ev_082
 product_baichuan_llm,百川大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,百川智能推出的可商用大模型系列，涵盖开源和闭源版本。,ev_082
-product_cs3,Cerebras CS-3 AI系统,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,晶圆级AI训练系统，面向大模型超大规模训练。,
-product_groq_api,Groq LPU推理API,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,基于LPU架构的超低延迟推理API服务。,
-product_coreweave_cloud,CoreWeave GPU云,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,英伟达核心云伙伴，大规模GPU集群云服务。,
-product_lambda_gpu,Lambda GPU云,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,面向开发者的高性能GPU云平台。,
-product_together_inference,Together推理引擎,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,开源模型推理和微调平台。,
-product_hf_endpoints,Hugging Face推理端点,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,托管推理服务,Hugging Face模型托管和推理服务。,
-product_cohere_platform,Cohere企业大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,面向企业级RAG和生成式AI的大模型平台。,
-product_mistral_large,Mistral Large模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,欧洲开源大模型旗舰版本。,
-product_scale_dataengine,Scale AI数据引擎,ProductService,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和治理一体化平台。,
-product_labelbox_platform,Labelbox数据标注平台,ProductService,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和管理平台。,
-product_wandb,Weights & Biases MLOps,ProductService,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,全球领先的MLOps实验管理和模型训练追踪平台。,
-product_dataiku_ai,Dataiku AI平台,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI平台，覆盖数据准备到模型部署全链路。,
-product_c3_genai,C3.ai生成式AI套件,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,面向企业的生成式AI应用套件。,
-product_palantir_aip,Palantir AIP,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,面向政府和企业数据决策的AI平台。,
-product_databricks_dbrx,Databricks DBRX模型,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,开源大模型，面向企业级AI应用。,
-product_snowflake_cortex,Snowflake Cortex,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,数据云上的AI算力和模型服务。,
-product_vast_universal,VAST DataStore,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和数据分析的统一存储平台。,
-product_ddn_aion,DDN AION AI存储,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI训练和推理的高性能并行存储系统。,
-product_submer_immersion,Submer浸没式液冷方案,ProductService,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,面向数据中心的单相浸没式液冷解决方案。,
-product_jetcool_microconvection,JetCool微对流液冷,ProductService,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,面向高功率芯片的微对流液冷散热方案。,
-product_lightmatter_passive,Lightmatter光学互联方案,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,面向AI集群的硅光计算互联方案。,
-product_ayarlabs_tera,Ayar Labs TeraPHY,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,芯片级光I/O互联方案。,
-product_netapp_asa,NetApp ASA存储,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级全闪存存储系统。,
-product_pure_flash,Pure FlashArray,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级全闪存存储阵列。,
-product_nutanix_hci,Nutanix超融合集群,ProductService,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,超融合基础设施和集群管理平台。,
-product_suse_linux,SUSE Linux Enterprise,ProductService,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,企业级Linux操作系统。,
-product_scaleway_baremetal,Scaleway裸金属算力,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,欧洲云服务商的裸金属GPU算力服务。,
-product_pensando_elba,Pensando Elba DPU,ProductService,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,AMD旗下DPU产品，面向数据中心网络卸载。,
-product_replicate_api,Replicate模型API,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,云模型托管与推理API服务。,
-product_tenstorrent_wormhole,Tenstorrent Wormhole,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,RISC-V架构AI训练芯片。,
-product_bow_ipu,Graphcore Bow IPU,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Graphcore第三代IPU产品。,
-product_snorkel_flow,Snorkel Flow,ProductService,AI基建,支撑生态层,数据与安全,数据资源,数据治理,程序化数据标注和AI数据开发平台。,
-product_ionq_forte,IonQ Forte量子计算机,ProductService,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算硬件平台。,
-tech_cuda,NVIDIA CUDA,Technology,AI基建,,,,,NVIDIA并行计算平台与编程模型，GPU生态核心软件壁垒。,ev_002
-tech_rocm,AMD ROCm,Technology,AI基建,,,,,AMD开源GPU计算平台，对标CUDA。,ev_013
-tech_oneapi,Intel oneAPI,Technology,AI基建,,,,,Intel统一编程模型，支持跨架构图形计算。,ev_018
-tech_hbm,HBM高带宽内存,Technology,AI基建,,,,,高带宽内存技术，AI训练和推理关键性能支撑。,ev_021;ev_022
-tech_infiniband,InfiniBand,Technology,AI基建,,,,,高性能数据中心互联技术，广泛应用于AI集群。,ev_004
-tech_yehuan_vacuum_cdu,液环式真空CDU技术,Technology,AI基建,,,,,英维克全球首创，漏液检测精度达0.1mL/min，适配英伟达GB300高压循环系统。,ev_083
-tech_moe,MoE混合专家架构,Technology,AI基建,,,,,大模型高效推理架构，显著降低推理成本。,ev_049
-tech_ascend_cann,华为昇腾CANN,Technology,AI基建,,,,,华为昇腾AI异构计算架构，对标CUDA，支撑昇腾芯片全栈软件生态。,ev_072
-tech_musa,摩尔线程MUSA,Technology,AI基建,,,,,摩尔线程自研GPU计算平台，对标CUDA，构建国产GPU软件生态。,ev_074
-tech_mxmaca,沐曦MXMACA,Technology,AI基建,,,,,沐曦自研软件栈，兼容PyTorch/TensorFlow，阶跃星辰大模型软硬协同效率提升3倍。,ev_074
-tech_chiplet,Chiplet芯粒技术,Technology,AI基建,,,,,通过多颗小芯片封装实现高性能计算，寒武纪思元370全球首款Chiplet技术AI芯片。,ev_073
-tech_xtacking,Xtacking 3D NAND架构,Technology,AI基建,,,,,长江存储自主研发的3D NAND闪存架构，实现高存储密度和性能。,ev_089;ev_114
-tech_cxl,CXL高速互联协议,Technology,AI基建,,,,,Compute Express Link高速缓存一致性互联协议，澜起科技CXL控制器技术领先。,ev_091
-tech_cpo,CPO共封装光学,Technology,AI基建,,,,,将光引擎与交换芯片共封装，降低功耗和延迟，新华三800G CPO硅光交换机已量产。,ev_092;ev_118
-tech_lpo,线性驱动可插拔光学LPO,Technology,AI基建,,,,,低功耗光模块技术，新易盛已推出1.6T LPO/CPO方案。,ev_026
-tech_cold_plate_liquid,冷板式液冷,Technology,AI基建,,,,,通过冷板与芯片直接接触带走热量，是当前数据中心液冷主流方案。,ev_083;ev_084
-tech_immersion_liquid,浸没式液冷,Technology,AI基建,,,,,将服务器直接浸入冷却液中，散热效率更高，字节跳动浸没式模组独家供应商为高澜股份。,ev_084
-tech_distributed_training,分布式AI训练架构,Technology,AI基建,,,,,将大模型训练任务分布到数千乃至数万张GPU上并行计算，是万卡/十万卡集群的核心技术。,ev_036
-tech_gpu_pooling,GPU池化与切分技术,Technology,AI基建,,,,,将物理GPU虚拟化为可动态切分的算力资源，提升利用率，青云AI智算平台已支持。,ev_096
-tech_sft,监督微调,Technology,AI基建,,,,,Supervised Fine-Tuning，在预训练模型基础上用标注数据微调，使模型适应特定任务。,ev_044
-tech_rlhf,基于人类反馈的强化学习,Technology,AI基建,,,,,Reinforcement Learning from Human Feedback，通过人类偏好对齐模型输出，提升大模型实用性和安全性。,ev_044
-tech_silicon_photonics,硅光集成技术,Technology,AI基建,,,,,利用硅基材料实现光电子集成，提高光模块性能和降低功耗。,ev_026
-tech_two_phase_liquid,两相浸没式液冷,Technology,AI基建,,,,,利用相变原理的浸没式液冷技术，散热效率远超单相液冷。,ev_084
-tech_distributed_storage_engine,分布式存储引擎,Technology,AI基建,,,,,为大规模AI数据训练提供高吞吐、低延迟的分布式文件系统。,ev_089
-tech_aiops,智能运维AIOps,Technology,AI基建,,,,,利用AI技术实现基础设施智能监控、故障预测和自动化修复。,ev_136
-tech_model_quantization,模型量化压缩,Technology,AI基建,,,,,通过降低模型精度减少计算和存储需求，提升推理效率。,ev_049
-tech_rag,检索增强生成RAG,Technology,AI基建,,,,,结合外部知识库的检索和生成，提高大模型回答准确性。,ev_049
-tech_container_scheduling,容器化编排调度,Technology,AI基建,,,,,基于Kubernetes等容器编排工具实现AI工作负载的自动化部署和管理。,ev_096
-tech_high_speed_interconnect,高速互联总线,Technology,AI基建,,,,,用于GPU间通信的高速互连技术，如NVLink、Infinity Fabric等。,ev_007
-tech_heterogeneous_memory_pool,异构内存池化,Technology,AI基建,,,,,将不同类型内存（HBM、DRAM、NVM）池化，提升内存利用效率。,ev_091
-tech_advanced_packaging,先进封装技术,Technology,AI基建,,,,,如Chiplet、3D封装等，提升芯片集成度和性能。,ev_073
-tech_sdn,软件定义网络SDN,Technology,AI基建,,,,,通过软件集中控制网络，实现灵活流量调度和自动化运维。,ev_092
-tech_carbon_neutral,碳中和管理技术,Technology,AI基建,,,,,利用碳核算、绿电交易等手段助力数据中心实现碳中和。,ev_062
-tech_federated_learning,联邦学习,Technology,AI基建,,,,,在保护数据隐私前提下，实现多方协同建模。,ev_049
-tech_edge_framework,边缘计算框架,Technology,AI基建,,,,,为边缘端AI推理提供轻量化部署和运行环境。,ev_048
-tech_auto_annotation,自动化数据标注,Technology,AI基建,,,,,利用AI辅助或自动生成训练数据标注，降低人工成本。,ev_067
-tech_model_alignment,模型安全对齐,Technology,AI基建,,,,,确保大模型输出符合人类价值观和法律法规的技术。,ev_068
-tech_parallel_filesystem,并行文件系统,Technology,AI基建,,,,,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,ev_089
-tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,,,,,根据工作负载自动调整计算资源，实现成本优化。,ev_096
-tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,,,,,将物理GPU划分为多个虚拟GPU，支持多租户共享。,ev_096
-tech_nvlink_c2c,NVLink-C2C互联,Technology,AI基建,,,,,NVIDIA芯片间高速互连技术，支撑多GPU协同计算。,
-tech_infinity_fabric,AMD Infinity Fabric,Technology,AI基建,,,,,AMD芯片间高速互连技术，支撑多GPU/CPU协同。,
-tech_cxl_30,CXL 3.0协议,Technology,AI基建,,,,,Compute Express Link 3.0高速缓存一致性互联协议。,
-tech_pcie_60,PCIe 6.0,Technology,AI基建,,,,,PCIe 6.0高速互连标准，支撑AI加速卡数据传输。,
-tech_ualink,UALink开放加速器互联,Technology,AI基建,,,,,开放标准的高速加速器互联技术。,
-tech_ultra_ethernet,Ultra Ethernet,Technology,AI基建,,,,,面向AI工作负载的下一代以太网技术。,
-tech_risc_v_ai,RISC-V AI指令集扩展,Technology,AI基建,,,,,面向AI计算的RISC-V指令集扩展。,
-tech_quantum_ml,量子机器学习算法,Technology,AI基建,,,,,量子计算在机器学习领域的算法探索。,
-tech_fpga_shell,FPGA异构加速Shell,Technology,AI基建,,,,,面向AI推理的FPGA异构加速框架。,
-tech_3d_dram,3D DRAM堆叠技术,Technology,AI基建,,,,,通过3D堆叠提升DRAM密度和带宽。,
-tech_compute_express_link,Compute Express Link,Technology,AI基建,,,,,CXL缓存一致性互联协议，支持内存池化。,
-tech_npu_direct,NPU直连存储架构,Technology,AI基建,,,,,NPU与存储直接通信的架构技术。,
-tech_software_defined_fabric,软件定义光互连,Technology,AI基建,,,,,通过软件控制光互连网络。,
-tech_dual_phase_immersion,两相蒸发浸没式液冷,Technology,AI基建,,,,,利用蒸发相变原理的高效浸没式液冷技术。,
-tech_microchannel_cooling,微通道液冷技术,Technology,AI基建,,,,,通过微通道结构增强液冷散热效率。,
-tech_gravitational_water_cooling,重力驱动水冷循环,Technology,AI基建,,,,,利用重力驱动的无泵水冷循环技术。,
-tech_hbm_pim,HBM-PIM近存计算,Technology,AI基建,,,,,在HBM内部集成处理单元的近存计算技术。,
-tech_hybrid_bonding,混合键合先进封装,Technology,AI基建,,,,,实现芯片间高密度互联的先进封装技术。,
-tech_federated_learning_secure,联邦学习隐私增强,Technology,AI基建,,,,,联邦学习中的隐私保护和安全性增强技术。,
-tech_zero_trust_security,AI基础设施零信任架构,Technology,AI基建,,,,,面向AI基础设施的零信任安全架构。,
-tech_ai_driven_autoscaling,AI驱动自动扩缩容,Technology,AI基建,,,,,基于AI预测的工作负载自动扩缩容技术。,
-tech_rdma_over_ethernet,RoCEv2,Technology,AI基建,,,,,基于以太网的RDMA高性能网络协议。,
-tech_nvme_over_fabrics,NVMe-oF,Technology,AI基建,,,,,NVMe over Fabrics存储网络协议。,
-tech_telemetry_aiops,遥测AIOps预测引擎,Technology,AI基建,,,,,基于遥测数据的AIOps智能运维引擎。,
-tech_blockchain_data_provenance,区块链数据溯源治理,Technology,AI基建,,,,,利用区块链技术实现AI数据溯源和治理。,
-scenario_llm_training,大模型训练,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,大模型训练,大模型预训练和微调场景，是AI基建下游算力需求的最大来源。,ev_040;ev_044
-scenario_industrial_quality,工业质检,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,工业质检,基于AI视觉检测的工业质量检测场景，在制造行业渗透率快速提升。,ev_051;ev_090
-scenario_intelligent_customer_service,智能客服,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,智能客服,基于大模型和NLP技术的智能客服与对话场景，已形成可复用落地范式。,ev_051;ev_091
+product_cs3,Cerebras CS-3 AI系统,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,晶圆级AI训练系统，面向大模型超大规模训练。,ev_006
+product_groq_api,Groq LPU推理API,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,基于LPU架构的超低延迟推理API服务。,ev_087
+product_coreweave_cloud,CoreWeave GPU云,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,英伟达核心云伙伴，大规模GPU集群云服务。,ev_040
+product_lambda_gpu,Lambda GPU云,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,GPU云主机,面向开发者的高性能GPU云平台。,ev_040
+product_together_inference,Together推理引擎,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,开源模型推理和微调平台。,ev_050
+product_hf_endpoints,Hugging Face推理端点,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,托管推理服务,Hugging Face模型托管和推理服务。,ev_049
+product_cohere_platform,Cohere企业大模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,面向企业级RAG和生成式AI的大模型平台。,ev_050
+product_mistral_large,Mistral Large模型,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,欧洲开源大模型旗舰版本。,ev_082
+product_scale_dataengine,Scale AI数据引擎,ProductService,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和治理一体化平台。,ev_066
+product_labelbox_platform,Labelbox数据标注平台,ProductService,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,AI数据标注和管理平台。,ev_066
+product_wandb,Weights & Biases MLOps,ProductService,AI基建,下游服务层,云算力与平台服务,模型平台,模型开发工具平台,全球领先的MLOps实验管理和模型训练追踪平台。,ev_049
+product_dataiku_ai,Dataiku AI平台,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,企业级AI平台，覆盖数据准备到模型部署全链路。,ev_048
+product_c3_genai,C3.ai生成式AI套件,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,制造AI方案,面向企业的生成式AI应用套件。,ev_048
+product_palantir_aip,Palantir AIP,ProductService,AI基建,下游服务层,行业解决方案与应用,行业AI方案,政务AI方案,面向政府和企业数据决策的AI平台。,ev_052
+product_databricks_dbrx,Databricks DBRX模型,ProductService,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,开源大模型，面向企业级AI应用。,ev_044
+product_snowflake_cortex,Snowflake Cortex,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,算力租赁,数据云上的AI算力和模型服务。,ev_040
+product_vast_universal,VAST DataStore,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI和数据分析的统一存储平台。,ev_116
+product_ddn_aion,DDN AION AI存储,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,面向AI训练和推理的高性能并行存储系统。,ev_116
+product_submer_immersion,Submer浸没式液冷方案,ProductService,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,面向数据中心的单相浸没式液冷解决方案。,ev_084
+product_jetcool_microconvection,JetCool微对流液冷,ProductService,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,面向高功率芯片的微对流液冷散热方案。,ev_083
+product_lightmatter_passive,Lightmatter光学互联方案,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,面向AI集群的硅光计算互联方案。,ev_122
+product_ayarlabs_tera,Ayar Labs TeraPHY,ProductService,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,芯片级光I/O互联方案。,ev_122
+product_netapp_asa,NetApp ASA存储,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级全闪存存储系统。,ev_116
+product_pure_flash,Pure FlashArray,ProductService,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,企业级全闪存存储阵列。,ev_116
+product_nutanix_hci,Nutanix超融合集群,ProductService,AI基建,上游基础层,研发工具与基础软件,基础系统软件,集群管理软件,超融合基础设施和集群管理平台。,ev_096
+product_suse_linux,SUSE Linux Enterprise,ProductService,AI基建,上游基础层,研发工具与基础软件,基础系统软件,服务器操作系统,企业级Linux操作系统。,ev_019
+product_scaleway_baremetal,Scaleway裸金属算力,ProductService,AI基建,下游服务层,云算力与平台服务,云算力服务,裸金属算力服务,欧洲云服务商的裸金属GPU算力服务。,ev_040
+product_pensando_elba,Pensando Elba DPU,ProductService,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,数据处理器DPU,AMD旗下DPU产品，面向数据中心网络卸载。,ev_014
+product_replicate_api,Replicate模型API,ProductService,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,云模型托管与推理API服务。,ev_050
+product_tenstorrent_wormhole,Tenstorrent Wormhole,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,RISC-V架构AI训练芯片。,ev_006
+product_bow_ipu,Graphcore Bow IPU,ProductService,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,Graphcore第三代IPU产品。,ev_006
+product_snorkel_flow,Snorkel Flow,ProductService,AI基建,支撑生态层,数据与安全,数据资源,数据治理,程序化数据标注和AI数据开发平台。,ev_065
+product_ionq_forte,IonQ Forte量子计算机,ProductService,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算硬件平台。,ev_048
+tech_cuda,NVIDIA CUDA,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA并行计算平台与编程模型，GPU生态核心软件壁垒。,ev_001;ev_002
+tech_rocm,AMD ROCm,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,AMD开源GPU计算平台，对标CUDA。,ev_013;ev_014
+tech_oneapi,Intel oneAPI,Technology,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,Intel统一编程模型，支持跨架构图形计算。,ev_018
+tech_hbm,HBM高带宽内存,Technology,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,高带宽内存技术，AI训练和推理关键性能支撑。,ev_009;ev_021;ev_022;ev_023;ev_162;ev_164
+tech_infiniband,InfiniBand,Technology,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,高性能数据中心互联技术，广泛应用于AI集群。,ev_004
+tech_yehuan_vacuum_cdu,液环式真空CDU技术,Technology,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,英维克全球首创，漏液检测精度达0.1mL/min，适配英伟达GB300高压循环系统。,ev_083
+tech_moe,MoE混合专家架构,Technology,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,大模型高效推理架构，显著降低推理成本。,ev_049
+tech_ascend_cann,华为昇腾CANN,Technology,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,华为昇腾AI异构计算架构，对标CUDA，支撑昇腾芯片全栈软件生态。,ev_072
+tech_musa,摩尔线程MUSA,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,摩尔线程自研GPU计算平台，对标CUDA，构建国产GPU软件生态。,ev_074
+tech_mxmaca,沐曦MXMACA,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,沐曦自研软件栈，兼容PyTorch/TensorFlow，阶跃星辰大模型软硬协同效率提升3倍。,ev_074
+tech_chiplet,Chiplet芯粒技术,Technology,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,通过多颗小芯片封装实现高性能计算，寒武纪思元370全球首款Chiplet技术AI芯片。,ev_073
+tech_xtacking,Xtacking 3D NAND架构,Technology,AI基建,上游基础层,存储与内存,闪存与企业级存储,NAND Flash,长江存储自主研发的3D NAND闪存架构，实现高存储密度和性能。,ev_089;ev_114
+tech_cxl,CXL高速互联协议,Technology,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,Compute Express Link高速缓存一致性互联协议，澜起科技CXL控制器技术领先。,ev_091
+tech_cpo,CPO共封装光学,Technology,AI基建,上游基础层,高速互联与网络设备,交换设备,CPO交换机,将光引擎与交换芯片共封装，降低功耗和延迟，新华三800G CPO硅光交换机已量产。,ev_092
+tech_lpo,线性驱动可插拔光学LPO,Technology,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,低功耗光模块技术，新易盛已推出1.6T LPO/CPO方案。,ev_026;ev_170
+tech_cold_plate_liquid,冷板式液冷,Technology,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,通过冷板与芯片直接接触带走热量，是当前数据中心液冷主流方案。,ev_029;ev_030;ev_083;ev_084
+tech_immersion_liquid,浸没式液冷,Technology,AI基建,上游基础层,散热与液冷,浸没式散热,单相浸没式液冷,将服务器直接浸入冷却液中，散热效率更高，字节跳动浸没式模组独家供应商为高澜股份。,ev_031;ev_084;ev_183;ev_184
+tech_distributed_training,分布式AI训练架构,Technology,AI基建,中游设施层,服务器与整机集成,AI服务器,训练服务器,将大模型训练任务分布到数千乃至数万张GPU上并行计算，是万卡/十万卡集群的核心技术。,ev_044
+tech_gpu_pooling,GPU池化与切分技术,Technology,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,将物理GPU虚拟化为可动态切分的算力资源，提升利用率，青云AI智算平台已支持。,ev_096
+tech_sft,监督微调,Technology,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,Supervised Fine-Tuning，在预训练模型基础上用标注数据微调，使模型适应特定任务。,ev_044
+tech_rlhf,基于人类反馈的强化学习,Technology,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,Reinforcement Learning from Human Feedback，通过人类偏好对齐模型输出，提升大模型实用性和安全性。,ev_044
+tech_silicon_photonics,硅光集成技术,Technology,AI基建,上游基础层,高速互联与网络设备,光互联,800G光模块,利用硅基材料实现光电子集成，提高光模块性能和降低功耗。,ev_026
+tech_two_phase_liquid,两相浸没式液冷,Technology,AI基建,上游基础层,散热与液冷,浸没式散热,两相浸没式液冷,利用相变原理的浸没式液冷技术，散热效率远超单相液冷。,ev_031;ev_184
+tech_distributed_storage_engine,分布式存储引擎,Technology,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,为大规模AI数据训练提供高吞吐、低延迟的分布式文件系统。,ev_116
+tech_aiops,智能运维AIOps,Technology,AI基建,中游设施层,算力调度与基础平台,运维管理,智能运维AIOps,利用AI技术实现基础设施智能监控、故障预测和自动化修复。,ev_137
+tech_model_quantization,模型量化压缩,Technology,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,通过降低模型精度减少计算和存储需求，提升推理效率。,ev_049
+tech_rag,检索增强生成RAG,Technology,AI基建,下游服务层,云算力与平台服务,推理服务,API推理服务,结合外部知识库的检索和生成，提高大模型回答准确性。,ev_049
+tech_container_scheduling,容器化编排调度,Technology,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,基于Kubernetes等容器编排工具实现AI工作负载的自动化部署和管理。,ev_096
+tech_high_speed_interconnect,高速互联总线,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,用于GPU间通信的高速互连技术，如NVLink、Infinity Fabric等。,ev_007
+tech_heterogeneous_memory_pool,异构内存池化,Technology,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,将不同类型内存（HBM、DRAM、NVM）池化，提升内存利用效率。,ev_091
+tech_advanced_packaging,先进封装技术,Technology,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,如Chiplet、3D封装等，提升芯片集成度和性能。,ev_073
+tech_sdn,软件定义网络SDN,Technology,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,通过软件集中控制网络，实现灵活流量调度和自动化运维。,ev_092
+tech_carbon_neutral,碳中和管理技术,Technology,AI基建,支撑生态层,能源与资源保障,绿色低碳,绿电,利用碳核算、绿电交易等手段助力数据中心实现碳中和。,ev_062
+tech_federated_learning,联邦学习,Technology,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,在保护数据隐私前提下，实现多方协同建模。,ev_049
+tech_edge_framework,边缘计算框架,Technology,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,为边缘端AI推理提供轻量化部署和运行环境。,ev_048
+tech_auto_annotation,自动化数据标注,Technology,AI基建,支撑生态层,数据与安全,数据资源,训练数据集,利用AI辅助或自动生成训练数据标注，降低人工成本。,ev_066
+tech_model_alignment,模型安全对齐,Technology,AI基建,支撑生态层,数据与安全,安全与合规,模型安全,确保大模型输出符合人类价值观和法律法规的技术。,ev_056;ev_068
+tech_parallel_filesystem,并行文件系统,Technology,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,为高性能计算和AI训练提供高并发、低延迟的数据访问能力。,ev_116
+tech_elastic_scaling,资源弹性伸缩,Technology,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,根据工作负载自动调整计算资源，实现成本优化。,ev_096
+tech_gpu_virtualization,GPU虚拟化切分,Technology,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,将物理GPU划分为多个虚拟GPU，支持多租户共享。,ev_096
+tech_nvlink_c2c,NVLink-C2C互联,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,NVIDIA芯片间高速互连技术，支撑多GPU协同计算。,ev_007
+tech_infinity_fabric,AMD Infinity Fabric,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,AMD芯片间高速互连技术，支撑多GPU/CPU协同。,ev_007
+tech_cxl_30,CXL 3.0协议,Technology,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,Compute Express Link 3.0高速缓存一致性互联协议。,ev_091
+tech_pcie_60,PCIe 6.0,Technology,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速网卡,PCIe 6.0高速互连标准，支撑AI加速卡数据传输。,ev_020
+tech_ualink,UALink开放加速器互联,Technology,AI基建,上游基础层,计算芯片与处理器,GPU/DCU,训练GPU,开放标准的高速加速器互联技术。,ev_007
+tech_ultra_ethernet,Ultra Ethernet,Technology,AI基建,上游基础层,高速互联与网络设备,交换设备,AI数据中心交换机,面向AI工作负载的下一代以太网技术。,ev_004
+tech_risc_v_ai,RISC-V AI指令集扩展,Technology,AI基建,上游基础层,计算芯片与处理器,CPU/DPU/SmartNIC,服务器CPU,面向AI计算的RISC-V指令集扩展。,ev_144
+tech_quantum_ml,量子机器学习算法,Technology,AI基建,下游服务层,行业解决方案与应用,通用AI应用,智能助手,量子计算在机器学习领域的算法探索。,ev_048
+tech_fpga_shell,FPGA异构加速Shell,Technology,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,推理加速芯片,面向AI推理的FPGA异构加速框架。,ev_087
+tech_3d_dram,3D DRAM堆叠技术,Technology,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,通过3D堆叠提升DRAM密度和带宽。,ev_009
+tech_compute_express_link,Compute Express Link,Technology,AI基建,上游基础层,存储与内存,存储接口与控制,内存接口芯片,CXL缓存一致性互联协议，支持内存池化。,ev_091
+tech_npu_direct,NPU直连存储架构,Technology,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,NPU与存储直接通信的架构技术。,ev_116
+tech_software_defined_fabric,软件定义光互连,Technology,AI基建,上游基础层,高速互联与网络设备,光互联,1.6T光模块,通过软件控制光互连网络。,ev_122
+tech_dual_phase_immersion,两相蒸发浸没式液冷,Technology,AI基建,上游基础层,散热与液冷,浸没式散热,两相浸没式液冷,利用蒸发相变原理的高效浸没式液冷技术。,ev_031;ev_184
+tech_microchannel_cooling,微通道液冷技术,Technology,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,通过微通道结构增强液冷散热效率。,ev_083
+tech_gravitational_water_cooling,重力驱动水冷循环,Technology,AI基建,上游基础层,散热与液冷,液冷系统,冷板式液冷,利用重力驱动的无泵水冷循环技术。,ev_083
+tech_hbm_pim,HBM-PIM近存计算,Technology,AI基建,上游基础层,存储与内存,高带宽内存,HBM内存,在HBM内部集成处理单元的近存计算技术。,ev_023
+tech_hybrid_bonding,混合键合先进封装,Technology,AI基建,上游基础层,计算芯片与处理器,AI加速芯片,训练加速芯片,实现芯片间高密度互联的先进封装技术。,ev_073
+tech_federated_learning_secure,联邦学习隐私增强,Technology,AI基建,下游服务层,云算力与平台服务,训练平台,模型训练平台,联邦学习中的隐私保护和安全性增强技术。,ev_049
+tech_zero_trust_security,AI基础设施零信任架构,Technology,AI基建,支撑生态层,数据与安全,安全与合规,网络安全,面向AI基础设施的零信任安全架构。,ev_056
+tech_ai_driven_autoscaling,AI驱动自动扩缩容,Technology,AI基建,中游设施层,算力调度与基础平台,资源调度,异构算力调度,基于AI预测的工作负载自动扩缩容技术。,ev_096
+tech_rdma_over_ethernet,RoCEv2,Technology,AI基建,上游基础层,高速互联与网络设备,网络接入与传输,高速网卡,基于以太网的RDMA高性能网络协议。,ev_004
+tech_nvme_over_fabrics,NVMe-oF,Technology,AI基建,上游基础层,存储与内存,闪存与企业级存储,企业级存储介质,NVMe over Fabrics存储网络协议。,ev_116
+tech_telemetry_aiops,遥测AIOps预测引擎,Technology,AI基建,中游设施层,算力调度与基础平台,运维管理,智能运维AIOps,基于遥测数据的AIOps智能运维引擎。,ev_137
+tech_blockchain_data_provenance,区块链数据溯源治理,Technology,AI基建,支撑生态层,数据与安全,数据资源,数据治理,利用区块链技术实现AI数据溯源和治理。,ev_065
+scenario_llm_training,大模型训练,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,大模型训练,大模型预训练和微调场景，是AI基建下游算力需求的最大来源。,ev_047;ev_222
+scenario_industrial_quality,工业质检,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,工业质检,基于AI视觉检测的工业质量检测场景，在制造行业渗透率快速提升。,ev_237
+scenario_intelligent_customer_service,智能客服,ApplicationScenario,AI基建,下游服务层,客户与场景,终端应用场景,智能客服,基于大模型和NLP技术的智能客服与对话场景，已形成可复用落地范式。,ev_238
