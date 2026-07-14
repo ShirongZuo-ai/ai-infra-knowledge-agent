@@ -10,7 +10,7 @@ import type {
   NodeDetailPayload,
   SearchPayload,
 } from '@/types/graph';
-import { groupByLayer } from '@/utils/graph';
+import { buildIndustryMap, buildTaxonomy } from '@/utils/graph';
 
 const EMPTY_GRAPH: GraphPayload = {
   nodes: [],
@@ -31,7 +31,10 @@ export function useGraphWorkbench() {
   const searchResult = ref<SearchPayload | null>(null);
   const agentHistory = ref<AgentHistoryEntry[]>([]);
 
-  const layerGroups = computed(() => groupByLayer(graph.value));
+  // v3 产业地图:层→L1→L2→实体卡片。
+  const mapLayers = computed(() => buildIndustryMap(graph.value));
+  // v3 主链路分组:层→L1→L2→L3→叶子,供拆解树/目录使用。
+  const taxonomy = computed(() => buildTaxonomy(graph.value));
 
   const selectedNode = computed(() => {
     if (nodeDetail.value?.node) {
@@ -44,7 +47,7 @@ export function useGraphWorkbench() {
     nodes: graph.value.nodes.length,
     edges: graph.value.edges.length,
     evidence: graph.value.evidence.length,
-    layers: layerGroups.value.length,
+    layers: mapLayers.value.length,
   }));
 
   async function initialize() {
@@ -131,7 +134,8 @@ export function useGraphWorkbench() {
     searchQuery,
     searchResult,
     agentHistory,
-    layerGroups,
+    mapLayers,
+    taxonomy,
     metrics,
     initialize,
     selectNode,

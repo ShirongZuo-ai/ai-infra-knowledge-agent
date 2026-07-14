@@ -30,7 +30,10 @@ REQUIRED_FIELDS = {
         "entity_type",
         "industry",
         "layer",
-        "segment",
+        # v3 主链路:segment 拆成 node_l1/l2/l3 三级(层→L1→L2→L3→产品→企业)。
+        "node_l1",
+        "node_l2",
+        "node_l3",
         "summary",
         "evidence_ids",
     ],
@@ -50,7 +53,8 @@ REQUIRED_FIELDS = {
         "source_type",
         "source_org",
         "publish_date",
-        "url_or_page",
+        # v3 schema 用 url;旧数据是 url_or_page,读取时两者兼容。
+        "url",
         "quote_or_summary",
         "related_entity_ids",
         "evidence_target",
@@ -240,6 +244,9 @@ def convert_entities(rows, normalize_layer, normalize_entity_type):
             entity_type = ENTITY_TYPE_MAP.get(entity_type, entity_type)
 
         summary = (row.get("summary") or "").strip()
+        node_l1 = (row.get("node_l1") or "").strip()
+        node_l2 = (row.get("node_l2") or "").strip()
+        node_l3 = (row.get("node_l3") or "").strip()
 
         nodes.append(
             {
@@ -250,7 +257,12 @@ def convert_entities(rows, normalize_layer, normalize_entity_type):
                 "entity_type": entity_type,
                 "industry": (row.get("industry") or "").strip(),
                 "layer": layer,
-                "segment": (row.get("segment") or "").strip(),
+                # v3 三级产业节点字段,前端主树 层→L1→L2→L3 靠这三个分组
+                "node_l1": node_l1,
+                "node_l2": node_l2,
+                "node_l3": node_l3,
+                # segment 兼容旧代码:优先旧列,没有则用 node_l2 兜底
+                "segment": (row.get("segment") or node_l2 or "").strip(),
                 "summary": summary,
                 "description": summary,
                 "evidence_ids": split_ids(row.get("evidence_ids", "")),
@@ -298,7 +310,8 @@ def convert_evidence(rows):
                 "source_type": (row.get("source_type") or "").strip(),
                 "source_org": (row.get("source_org") or "").strip(),
                 "publish_date": (row.get("publish_date") or "").strip(),
-                "url_or_page": (row.get("url_or_page") or "").strip(),
+                # v3 用 url,旧数据用 url_or_page;输出仍叫 url_or_page,前端字段不用改。
+                "url_or_page": (row.get("url") or row.get("url_or_page") or "").strip(),
                 "summary": summary,
                 "description": summary,
                 "related_node_ids": split_ids(row.get("related_entity_ids", "")),
@@ -368,9 +381,19 @@ def convert(args):
     validate_evidence_refs(assessments, "assessment_id", assessment_label, evidence_ids, warnings)
     warn_empty_evidence_ids(assessments, "assessment_id", assessment_label, warnings)
 
+    nodes = convert_entities(entities, args.normalize_layer, args.normalize_entity_type)
+    edges = convert_relations(relations)
+
+    # 过滤悬空边:两端必须都是已存在的实体,否则前端渲染会出现断裂/报错。
+    valid_node_ids = {node["id"] for node in nodes}
+    kept_edges = [e for e in edges if e["source"] in valid_node_ids and e["target"] in valid_node_ids]
+    dropped = len(edges) - len(kept_edges)
+    if dropped:
+        warnings.append(f"已过滤 {dropped} 条悬空边(端点实体不存在)。")
+
     graph = {
-        "nodes": convert_entities(entities, args.normalize_layer, args.normalize_entity_type),
-        "edges": convert_relations(relations),
+        "nodes": nodes,
+        "edges": kept_edges,
         "evidence": convert_evidence(evidence_rows),
         "assessments": convert_assessments(assessments),
     }

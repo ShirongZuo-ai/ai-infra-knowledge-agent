@@ -10,97 +10,108 @@
 
     <el-scrollbar class="industry-map__scroll">
       <div class="layer-board">
-        <section v-for="group in layerGroups" :key="group.layer" class="layer-row">
+        <section v-for="row in layers" :key="row.layer" class="layer-row">
           <div class="layer-row__label">
-            <strong>{{ group.layer }}</strong>
-            <span>{{ group.nodeCount }} 节点 / {{ group.edgeCount }} 关系</span>
+            <strong>{{ row.layer }}</strong>
+            <span>{{ row.entityCount }} 个实体</span>
           </div>
 
           <div class="category-flow">
-            <section
-              v-for="category in group.categories"
-              :key="`${group.layer}-${category.name || '_flat'}`"
-              class="category-block"
-            >
-              <header v-if="category.name" class="category-block__title">
-                {{ category.name }}
-                <small>{{ category.nodeCount }} 实体</small>
+            <!-- L1 分区 -->
+            <section v-for="group in row.groups" :key="group.key" class="category-block">
+              <header class="category-block__title">
+                <button
+                  v-if="group.nodeId"
+                  type="button"
+                  class="map-node-link"
+                  :class="{ 'is-active': group.nodeId === selectedNodeId }"
+                  @click="$emit('selectNode', group.nodeId)"
+                >
+                  {{ group.name }}
+                </button>
+                <template v-else>{{ group.name }}</template>
+                <small>{{ group.entityCount }} 实体</small>
               </header>
 
               <div class="segment-grid">
-            <article
-              v-for="segment in category.segments"
-              :key="`${group.layer}-${segment.name}`"
-              class="segment-card"
-            >
-              <header>
-                <div>
-                  <strong>{{ segment.name }}</strong>
-                  <span>{{ segment.nodes.length }} 个实体</span>
-                </div>
-                <el-tag size="small" effect="plain">{{ segment.edgeCount }} 关系</el-tag>
-              </header>
-
-              <!-- 商业价值标记：环节级利润池/控制点/进入壁垒等 -->
-              <div v-if="segmentBadges(segment).length" class="value-badges">
-                <span
-                  v-for="item in segmentBadges(segment)"
-                  :key="item.id"
-                  class="value-badge"
-                  :class="levelClass(item.value_level)"
-                  :title="`${item.type}（${item.value_level}）：${item.summary}`"
-                >
-                  {{ item.type }}·{{ item.value_level || '待评' }}
-                </span>
-              </div>
-
-              <div class="segment-card__groups">
-                <section
-                  v-for="typeGroup in segment.typeGroups"
-                  :key="`${segment.name}-${typeGroup.type}`"
-                  class="entity-type-group"
-                >
-                  <header class="entity-type-group__header">
-                    <span>{{ typeGroup.label }}</span>
-                    <small>{{ typeGroup.nodes.length }}</small>
+                <!-- L2 卡片 -->
+                <article v-for="card in group.cards" :key="card.key" class="segment-card">
+                  <header>
+                    <div>
+                      <button
+                        v-if="card.nodeId"
+                        type="button"
+                        class="map-node-link map-node-link--strong"
+                        :class="{ 'is-active': card.nodeId === selectedNodeId }"
+                        @click="$emit('selectNode', card.nodeId)"
+                      >
+                        {{ card.name }}
+                      </button>
+                      <strong v-else>{{ card.name }}</strong>
+                      <span>{{ card.entityCount }} 个实体</span>
+                    </div>
                   </header>
 
-                  <div
-                    class="entity-type-group__chips"
-                    :class="{ 'is-compact': displayMode === '紧凑' }"
-                  >
-                    <button
-                      v-for="node in visibleNodes(typeGroup.nodes)"
-                      :key="node.id"
-                      :ref="(element) => setNodeRef(node.id, element)"
-                      class="entity-chip"
-                      :class="{ 'is-active': node.id === selectedNodeId, 'is-unlinked': node.relationSummary.length === 0 }"
-                      type="button"
-                      @click="$emit('selectNode', node.id)"
+                  <!-- 商业价值标记:环节级利润池/控制点/进入壁垒等 -->
+                  <div v-if="cardBadges(card).length" class="value-badges">
+                    <span
+                      v-for="item in cardBadges(card)"
+                      :key="item.id"
+                      class="value-badge"
+                      :class="levelClass(item.value_level)"
+                      :title="`${item.type}（${item.value_level}）：${item.summary}`"
                     >
-                      <div class="entity-chip__name">{{ node.name }}</div>
-                      <div v-if="chipBadges(node).length" class="entity-chip__values">
-                        <span
-                          v-for="item in chipBadges(node)"
-                          :key="item.id"
-                          class="value-badge value-badge--mini"
-                          :class="levelClass(item.value_level)"
-                          :title="`${item.type}（${item.value_level}）：${item.summary}`"
-                        >
-                          {{ item.type }}·{{ item.value_level || '待评' }}
-                        </span>
-                      </div>
-                      <div v-if="node.relationSummary.length" class="entity-chip__relations">
-                        {{ formatRelationSummary(node.relationSummary) }}
-                      </div>
-                      <div v-else class="entity-chip__relations entity-chip__relations--empty">
-                        暂无关联
-                      </div>
-                    </button>
+                      {{ item.type }}·{{ item.value_level || '待评' }}
+                    </span>
                   </div>
-                </section>
-              </div>
-            </article>
+
+                  <div class="segment-card__groups">
+                    <section
+                      v-for="typeGroup in card.typeGroups"
+                      :key="`${card.key}-${typeGroup.type}`"
+                      class="entity-type-group"
+                    >
+                      <header class="entity-type-group__header">
+                        <span>{{ typeGroup.label }}</span>
+                        <small>{{ typeGroup.nodes.length }}</small>
+                      </header>
+
+                      <div
+                        class="entity-type-group__chips"
+                        :class="{ 'is-compact': displayMode === '紧凑' }"
+                      >
+                        <button
+                          v-for="node in visibleNodes(typeGroup.nodes)"
+                          :key="node.id"
+                          :ref="(element) => setNodeRef(node.id, element)"
+                          class="entity-chip"
+                          :class="{ 'is-active': node.id === selectedNodeId, 'is-unlinked': node.relationSummary.length === 0 }"
+                          type="button"
+                          @click="$emit('selectNode', node.id)"
+                        >
+                          <div class="entity-chip__name">{{ node.name }}</div>
+                          <div v-if="chipBadges(node).length" class="entity-chip__values">
+                            <span
+                              v-for="item in chipBadges(node)"
+                              :key="item.id"
+                              class="value-badge value-badge--mini"
+                              :class="levelClass(item.value_level)"
+                              :title="`${item.type}（${item.value_level}）：${item.summary}`"
+                            >
+                              {{ item.type }}·{{ item.value_level || '待评' }}
+                            </span>
+                          </div>
+                          <div v-if="node.relationSummary.length" class="entity-chip__relations">
+                            {{ formatRelationSummary(node.relationSummary) }}
+                          </div>
+                          <div v-else class="entity-chip__relations entity-chip__relations--empty">
+                            暂无关联
+                          </div>
+                        </button>
+                      </div>
+                    </section>
+                  </div>
+                </article>
               </div>
             </section>
           </div>
@@ -113,11 +124,11 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue';
 
-import type { LayerGroup, MapEntity, RelationSummaryItem, SegmentGroup } from '@/types/graph';
+import type { MapEntity, MapL2Card, MapLayerRow, RelationSummaryItem } from '@/types/graph';
 import { topAssessments } from '@/utils/graph';
 
 const props = defineProps<{
-  layerGroups: LayerGroup[];
+  layers: MapLayerRow[];
   selectedNodeId: string;
 }>();
 
@@ -130,8 +141,8 @@ const displayOptions = ['标准', '紧凑'];
 const nodeRefs = new Map<string, HTMLElement>();
 
 // 环节卡片最多亮 3 个价值标记，实体 chip 最多 2 个，避免密集恐惧。
-function segmentBadges(segment: SegmentGroup) {
-  return topAssessments(segment.assessments, 3);
+function cardBadges(card: MapL2Card) {
+  return topAssessments(card.assessments, 3);
 }
 
 function chipBadges(node: MapEntity) {

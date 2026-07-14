@@ -20,6 +20,10 @@ export interface GraphNode {
   type: EntityType;
   layer: LayerName;
   segment: string;
+  // v3 主链路三级产业节点(层→node_l1→node_l2→node_l3→产品→企业)
+  node_l1?: string;
+  node_l2?: string;
+  node_l3?: string;
   summary: string;
   description: string;
   evidence_ids: string[];
@@ -220,30 +224,47 @@ export interface AgentHistoryEntry {
   error?: string;
 }
 
-// 产业大类:层与环节之间的分组(如 上游基础层→算力芯片→GPU)。
-// name 为空串表示该层不分大类(如支撑生态层),界面按平铺渲染。
-export interface CategoryGroup {
-  name: string;
-  segments: SegmentGroup[];
-  nodeCount: number;
+// ===== v3 主链路分组:层 → L1 → L2 → L3 → 叶子(产品/企业) =====
+// 递归结构,固定四级(layer/l1/l2/l3);叶子实体只挂在 l3 层。
+export type TaxonomyLevel = 'layer' | 'l1' | 'l2' | 'l3';
+
+// L3 叶子:一个产品/服务,以及生产它的企业(企业挂在产品下,对应文档 L3→产品→企业)。
+export interface TaxonomyLeaf {
+  node: GraphNode; // 产品/服务,或未挂到产品的企业
+  companies: GraphNode[]; // 生产该产品的企业(node 本身是企业时为空)
 }
 
-export interface LayerGroup {
-  layer: string;
-  segments: SegmentGroup[];
-  categories: CategoryGroup[];
-  nodeCount: number;
-  edgeCount: number;
+export interface TaxonomyGroup {
+  key: string; // 唯一路径 key,如 "上游基础层/计算芯片/GPU"
+  name: string;
+  level: TaxonomyLevel;
+  children: TaxonomyGroup[]; // 下一级分组(l3 为空)
+  leaves: TaxonomyLeaf[]; // L3 叶子:产品(带旗下企业)+ 未挂产品的散装企业,仅 l3 有
+  nodeCount: number; // 该子树下实体总数(产品+企业)
 }
 
-export interface SegmentGroup {
+// ===== v3 产业地图:层 → L1 分区 → L2 卡片 → 实体(按类型分组) =====
+export interface MapL2Card {
+  key: string;
   name: string;
-  nodes: GraphNode[];
-  edgeCount: number;
+  nodeId?: string; // 对应 L2 IndustryNode,点击可查看环节画像
+  assessments?: AssessmentItem[]; // 环节级价值标记(利润池/控制点等)
   typeGroups: EntityTypeGroup[];
-  // 该环节对应 IndustrySegment 节点上的分析判断（利润池/控制点等），用于价值标记。
-  segmentNodeId?: string;
-  assessments?: AssessmentItem[];
+  entityCount: number;
+}
+
+export interface MapL1Group {
+  key: string;
+  name: string;
+  nodeId?: string;
+  cards: MapL2Card[];
+  entityCount: number;
+}
+
+export interface MapLayerRow {
+  layer: string;
+  groups: MapL1Group[];
+  entityCount: number;
 }
 
 export interface RelationSummaryItem {

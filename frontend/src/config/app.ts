@@ -2,40 +2,6 @@ export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export const LAYER_ORDER = ['上游基础层', '中游设施层', '下游服务层', '支撑生态层'];
 
-// ============ 产业大类(层与环节之间的分组) ============
-// 命名对齐前瞻产业研究院 AI 算力产业链全景图谱与信通院「算力生产-聚合-调度-释放」框架。
-// 注意:这本质是数据,临时放前端配置;后续应由数据组挪入 entities.csv(加 category 列)。
-// 支撑生态层数据尚薄(多环节 0~1 实体),暂不分大类,保持平铺。
-export const SEGMENT_CATEGORY_MAP: Record<string, string> = {
-  // 上游基础层
-  GPU: '算力芯片',
-  AI芯片: '算力芯片',
-  CPU: '算力芯片',
-  存储: '存储器件',
-  光模块: '网络与光通信',
-  交换机: '网络与光通信',
-  液冷: '温控与电源',
-  电力设备: '温控与电源',
-  // 中游设施层
-  AI服务器: '整机系统',
-  数据中心: '算力设施',
-  智算中心: '算力设施',
-  算力调度平台: '算力网络与调度',
-  // 下游服务层
-  云算力: '算力服务',
-  大模型平台: '模型与应用',
-  AI应用企业: '模型与应用',
-  终端应用场景: '模型与应用',
-  行业客户: '行业客户',
-};
-
-// 每层内大类的展示顺序(按价值流方向)。
-export const CATEGORY_ORDER: Record<string, string[]> = {
-  上游基础层: ['算力芯片', '存储器件', '网络与光通信', '温控与电源'],
-  中游设施层: ['整机系统', '算力设施', '算力网络与调度'],
-  下游服务层: ['算力服务', '模型与应用', '行业客户'],
-};
-
 export const LAYER_LABEL_MAP: Record<string, string> = {
   基础层: '上游基础层',
   设施层: '中游设施层',
@@ -49,6 +15,7 @@ export const NODE_TYPE_LABELS: Record<string, string> = {
   ProductService: '产品/服务',
   Technology: '技术',
   Industry: '产业',
+  IndustryNode: '产业环节',
   IndustrySegment: '产业环节',
   ApplicationScenario: '应用场景',
   PolicyStandard: '政策/标准',
@@ -61,7 +28,22 @@ export const NODE_TYPE_LABELS: Record<string, string> = {
 };
 
 export const EDGE_TYPE_LABELS: Record<string, string> = {
+  // v3 结构关系
+  HAS_SUBNODE: '包含下级环节',
+  PART_OF_NODE: '属于环节',
+  HAS_PRODUCT: '对应产品',
+  HAS_COMPANY: '对应企业',
+  // v3 业务/技术关系
   PRODUCES: '生产/提供',
+  PROVIDES_PRODUCT: '提供产品',
+  USES_TECHNOLOGY: '采用技术',
+  R_AND_D: '研发',
+  R_AND_D_TECHNOLOGY: '研发技术',
+  SELLS_TO: '销售给',
+  USES: '使用',
+  DISTRIBUTES_FOR: '分销/代理',
+  SUPPORTS_NODE: '支撑环节',
+  SUPPORTS_PRODUCT: '支撑产品',
   SUPPLIES_TO: '供应给',
   DEPENDS_ON: '依赖',
   APPLIES_TO: '应用于',

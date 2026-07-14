@@ -275,6 +275,123 @@ textarea {
   margin-left: 10px;
 }
 
+/* ===== v3 分层目录:层 → L1 → L2 → L3 → 实体 ===== */
+.tax-group__head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  border-radius: 6px;
+  padding: 5px 6px;
+}
+
+.tax-group__head:hover {
+  background: #f1f5f9;
+}
+
+.tax-group__head small {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tax-caret {
+  font-size: 11px;
+}
+
+.tax-group--l1 > .tax-group__head {
+  font-weight: 650;
+}
+
+.tax-group--l1 {
+  margin: 4px 0;
+  padding: 2px 0 2px 6px;
+  border-left: 2px solid #cbd5e1;
+}
+
+.tax-group--l2 {
+  margin-left: 8px;
+  padding-left: 6px;
+  border-left: 2px solid #e2e8f0;
+}
+
+.tax-group--l2 > .tax-group__head {
+  color: #334155;
+  font-size: 13px;
+}
+
+.tax-group--l3 {
+  margin-left: 8px;
+  padding-left: 6px;
+  border-left: 2px solid #eef2f7;
+}
+
+.tax-group--l3 > .tax-group__head {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tax-group__body {
+  padding-top: 2px;
+}
+
+.tax-group__leaves {
+  padding: 2px 0 2px 6px;
+}
+
+/* 一个叶子 = 产品行 + 它旗下企业 */
+.tax-leaf {
+  margin: 4px 0;
+}
+
+/* 生产该产品的企业:琥珀连接线下挂胶囊,明确"隶属上方产品" */
+.tax-leaf__companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 3px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 2px dashed #e3b869;
+}
+
+.company-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid #f0d8a8;
+  border-radius: 999px;
+  background: #fff8ec;
+  color: #92600c;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.company-chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #d97706;
+}
+
+.company-chip:hover,
+.company-chip.is-active {
+  border-color: #d97706;
+  background: #fde9c8;
+}
+
 .segment-block {
   padding: 8px 0 12px 8px;
   border-top: 1px solid #eef2f7;
@@ -467,9 +584,30 @@ textarea {
 
 .industry-map,
 .network-panel {
+  display: flex;
   height: 100%;
+  flex-direction: column;
   overflow: hidden;
   border: 0;
+}
+
+.network-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.network-panel__hint {
+  margin: 0;
+  padding: 6px 14px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.network-panel .network-chart {
+  flex: 1;
+  min-height: 0;
+  height: auto;
 }
 
 .industry-map__scroll {
@@ -879,6 +1017,30 @@ textarea {
 .category-block__title small {
   color: var(--muted);
   font-weight: 500;
+}
+
+/* 地图上可点击的环节名(L1/L2 → 选中该 IndustryNode 看环节画像) */
+.map-node-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-node-link--strong {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.map-node-link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.map-node-link.is-active {
+  color: var(--blue);
 }
 
 /* 商业价值标记（产业地图/树状视图） */

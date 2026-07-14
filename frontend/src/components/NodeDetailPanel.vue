@@ -2,7 +2,7 @@
   <aside class="detail-panel">
     <div class="panel-title">
       <div>
-        <span class="eyebrow">实体画像</span>
+        <span class="eyebrow">{{ isIndustryNode ? '产业环节' : '实体画像' }}</span>
         <h2>{{ node?.name || '未选择实体' }}</h2>
       </div>
       <el-tag
@@ -23,14 +23,33 @@
         {{ compactText(detail.node.summary || detail.node.description) }}
       </p>
 
-      <div class="meta-grid">
+      <!-- 环节:显示节点路径与下辖规模;实体:显示所在环节与上下游 -->
+      <div v-if="isIndustryNode" class="meta-grid">
         <div>
           <span>层级</span>
           <strong>{{ detail.node.layer || '未标注' }}</strong>
         </div>
         <div>
-          <span>环节</span>
-          <strong>{{ detail.node.segment || '未标注' }}</strong>
+          <span>节点路径</span>
+          <strong>{{ nodePath }}</strong>
+        </div>
+        <div>
+          <span>下级环节</span>
+          <strong>{{ subNodeCount }}</strong>
+        </div>
+        <div>
+          <span>产品·企业</span>
+          <strong>{{ productCompanyCount }}</strong>
+        </div>
+      </div>
+      <div v-else class="meta-grid">
+        <div>
+          <span>层级</span>
+          <strong>{{ detail.node.layer || '未标注' }}</strong>
+        </div>
+        <div>
+          <span>所在环节</span>
+          <strong>{{ entitySegment }}</strong>
         </div>
         <div>
           <span>上游</span>
@@ -140,12 +159,13 @@ import { ChatLineRound, Right } from '@element-plus/icons-vue';
 import { computed, ref, watch } from 'vue';
 
 import EvidenceList from '@/components/EvidenceList.vue';
-import type { AssessmentItem, GraphNode, NodeDetailPayload } from '@/types/graph';
+import type { AssessmentItem, GraphNode, GraphPayload, NodeDetailPayload } from '@/types/graph';
 import { compactText, entitySubject, formatEdgeType, formatNodeType } from '@/utils/format';
 
 const props = defineProps<{
   node: GraphNode | null;
   detail: NodeDetailPayload | null;
+  graph: GraphPayload;
   loading: boolean;
 }>();
 
@@ -170,9 +190,81 @@ const TYPE_COLORS: Record<string, string> = {
   Technology: '#7c3aed',
   ProductService: '#2563eb',
   Product: '#2563eb',
+  IndustryNode: '#475569',
   IndustrySegment: '#059669',
   PolicyStandard: '#dc2626',
 };
+
+// 点环节(IndustryNode)与点实体走不同画像:环节看结构与下辖,实体看关系与上下游。
+const isIndustryNode = computed(() => props.node?.type === 'IndustryNode');
+
+// 环节的节点路径:L1 › L2 › L3,取到它自身所在的一级为止。
+const nodePath = computed(() => {
+  const node = props.detail?.node;
+  if (!node) {
+    return '未标注';
+  }
+  const parts = [node.node_l1, node.node_l2, node.node_l3]
+    .map((part) => (part || '').trim())
+    .filter(Boolean);
+  return parts.length ? parts.join(' › ') : '未标注';
+});
+
+// 实体的所在环节:最细一级优先。
+const entitySegment = computed(() => {
+  const node = props.detail?.node;
+  const segment = [node?.node_l3, node?.node_l2, node?.node_l1, node?.segment]
+    .map((part) => (part || '').trim())
+    .find(Boolean);
+  return segment || '未标注';
+});
+
+// 环节下辖规模:沿结构边(HAS_SUBNODE/HAS_PRODUCT/HAS_COMPANY)统计整棵子树,
+// 与产业地图上的"N 个实体"口径一致(产品/企业多挂在 L3,只数直接子级会显示 0 造成困惑)。
+const STRUCTURE_EDGE_TYPES = new Set(['HAS_SUBNODE', 'HAS_PRODUCT', 'HAS_COMPANY']);
+
+const industryNodeStats = computed(() => {
+  const rootId = props.detail?.node.id;
+  if (!rootId || !isIndustryNode.value) {
+    return { subNodes: 0, entities: 0 };
+  }
+  const typeById = new Map(props.graph.nodes.map((item) => [item.id, item.type]));
+  const children = new Map<string, string[]>();
+  for (const edge of props.graph.edges) {
+    if (!STRUCTURE_EDGE_TYPES.has(edge.type)) {
+      continue;
+    }
+    if (!children.has(edge.source)) {
+      children.set(edge.source, []);
+    }
+    children.get(edge.source)!.push(edge.target);
+  }
+
+  let subNodes = 0;
+  let entities = 0;
+  const seen = new Set<string>([rootId]);
+  const queue = [rootId];
+  let index = 0;
+  while (index < queue.length) {
+    for (const childId of children.get(queue[index++]) || []) {
+      if (seen.has(childId)) {
+        continue;
+      }
+      seen.add(childId);
+      queue.push(childId);
+      const type = typeById.get(childId);
+      if (type === 'IndustryNode') {
+        subNodes += 1;
+      } else if (type === 'ProductService' || type === 'Company') {
+        entities += 1;
+      }
+    }
+  }
+  return { subNodes, entities };
+});
+
+const subNodeCount = computed(() => industryNodeStats.value.subNodes);
+const productCompanyCount = computed(() => industryNodeStats.value.entities);
 
 function typeColor(type: string) {
   return TYPE_COLORS[type] || '#475569';
@@ -234,7 +326,7 @@ const neighborGroups = computed<NeighborGroup[]>(() => {
       bucket = groups.tech;
     } else if (otherNode.type === 'ProductService' || otherNode.type === 'Product') {
       bucket = groups.product;
-    } else if (otherNode.type === 'IndustrySegment') {
+    } else if (otherNode.type === 'IndustrySegment' || otherNode.type === 'IndustryNode') {
       bucket = groups.segment;
     } else if (otherNode.type === 'Company') {
       bucket = groups.company;
@@ -272,8 +364,8 @@ const recommendedQuestions = computed<Recommended[]>(() => {
   const relLabel =
     node.type === 'Company'
       ? '它和哪些技术、产品有关？'
-      : node.type === 'IndustrySegment'
-        ? '这个环节有哪些企业和技术？'
+      : node.type === 'IndustrySegment' || node.type === 'IndustryNode'
+        ? '这个环节有哪些产品和企业？'
         : '它和哪些实体有关？';
   return [
     {

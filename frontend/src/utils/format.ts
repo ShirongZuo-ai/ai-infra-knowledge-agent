@@ -40,6 +40,7 @@ export function entitySubject(type: string) {
     case 'Product':
     case 'ProductService':
       return '这个产品';
+    case 'IndustryNode':
     case 'IndustrySegment':
       return '这个环节';
     case 'PolicyStandard':

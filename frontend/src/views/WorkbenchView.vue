@@ -30,7 +30,7 @@
 
       <section class="workspace-grid">
         <LayerSidebar
-          :layer-groups="layerGroups"
+          :taxonomy="taxonomy"
           :selected-node-id="selectedNodeId"
           @select-node="selectNode"
         />
@@ -49,16 +49,15 @@
             <el-tabs v-model="activeMainTab" class="main-tabs">
               <el-tab-pane label="产业拆解" name="tree">
                 <IndustryTree
-                  :layer-groups="layerGroups"
+                  :taxonomy="taxonomy"
                   :active="activeMainTab === 'tree'"
-                  :selected-segment="selectedNode?.segment"
                   @select-node="selectNode"
                 />
               </el-tab-pane>
               <el-tab-pane label="产业地图" name="map">
                 <IndustryMap
                   v-loading="loading"
-                  :layer-groups="layerGroups"
+                  :layers="mapLayers"
                   :selected-node-id="selectedNodeId"
                   @select-node="selectNode"
                 />
@@ -79,6 +78,7 @@
           <NodeDetailPanel
             :node="selectedNode"
             :detail="nodeDetail"
+            :graph="graph"
             :loading="detailLoading"
             @ask="handleProfileAsk"
             @select-node="selectNode"
@@ -140,7 +140,8 @@ const {
   searchQuery,
   searchResult,
   agentHistory,
-  layerGroups,
+  mapLayers,
+  taxonomy,
   metrics,
   initialize,
   selectNode,

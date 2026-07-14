@@ -1,19 +1,143 @@
-import { CATEGORY_ORDER, LAYER_ORDER, SEGMENT_CATEGORY_MAP } from '@/config/app';
+import { LAYER_ORDER } from '@/config/app';
 import type {
   AssessmentItem,
-  CategoryGroup,
   EntityTypeGroup,
   GraphEdge,
   GraphNode,
   GraphPayload,
-  LayerGroup,
   MapEntity,
+  MapL1Group,
+  MapL2Card,
+  MapLayerRow,
   RelationSummaryItem,
-  SegmentGroup,
+  TaxonomyGroup,
+  TaxonomyLeaf,
 } from '@/types/graph';
 import { formatEdgeType, formatNodeType, normalizeLayer } from '@/utils/format';
 
 const ENTITY_TYPE_ORDER = ['Company', 'ProductService', 'Technology'];
+
+const PRODUCT_TYPES = new Set(['ProductService', 'Product']);
+// 企业"生产/提供"产品的关系类型(v3 中文名"生产/提供",英文枚举 PRODUCES）。
+const PRODUCE_EDGE_TYPES = new Set(['PRODUCES', 'PROVIDES_PRODUCT']);
+
+// ===== v3:按 layer → node_l1 → node_l2 → node_l3 → 产品 → 企业 构建主链路 =====
+export function buildTaxonomy(payload: GraphPayload): TaxonomyGroup[] {
+  const nodeById = new Map(payload.nodes.map((node) => [node.id, node]));
+
+  // 企业 → 它生产的产品id集合;产品 → 生产它的企业列表。
+  const companiesByProduct = new Map<string, GraphNode[]>();
+  const companyProducedSomething = new Set<string>();
+  for (const edge of payload.edges) {
+    if (!PRODUCE_EDGE_TYPES.has(edge.type)) {
+      continue;
+    }
+    const source = nodeById.get(edge.source);
+    const target = nodeById.get(edge.target);
+    if (!source || !target) {
+      continue;
+    }
+    // 方向:企业 → 产品
+    const [company, product] =
+      source.type === 'Company' && PRODUCT_TYPES.has(target.type)
+        ? [source, target]
+        : PRODUCT_TYPES.has(source.type) && target.type === 'Company'
+          ? [target, source]
+          : [null, null];
+    if (!company || !product) {
+      continue;
+    }
+    if (!companiesByProduct.has(product.id)) {
+      companiesByProduct.set(product.id, []);
+    }
+    companiesByProduct.get(product.id)!.push(company);
+    companyProducedSomething.add(company.id);
+  }
+
+  const layerMap = new Map<string, TaxonomyGroup>();
+
+  const addLeaf = (node: GraphNode, leaf: TaxonomyLeaf) => {
+    const layer = normalizeLayer(node.layer) || '未标注层级';
+    const l1 = (node.node_l1 || '').trim() || '未标注';
+    const l2 = (node.node_l2 || '').trim() || '未标注';
+    const l3 = (node.node_l3 || '').trim() || '未标注';
+    const layerGroup = ensureChild(layerMap, layer, layer, 'layer');
+    const l1Group = ensureChildIn(layerGroup, l1, `${layer}/${l1}`, 'l1');
+    const l2Group = ensureChildIn(l1Group, l2, `${layer}/${l1}/${l2}`, 'l2');
+    const l3Group = ensureChildIn(l2Group, l3, `${layer}/${l1}/${l2}/${l3}`, 'l3');
+    l3Group.leaves.push(leaf);
+  };
+
+  // 产品作为一级叶子,生产它的企业挂在它下面。
+  for (const node of payload.nodes) {
+    if (PRODUCT_TYPES.has(node.type)) {
+      addLeaf(node, { node, companies: companiesByProduct.get(node.id) || [] });
+    }
+  }
+  // 没有生产任何产品的"散装企业"(纯集成商/服务商)直接挂到 L3。
+  for (const node of payload.nodes) {
+    if (node.type === 'Company' && !companyProducedSomething.has(node.id)) {
+      addLeaf(node, { node, companies: [] });
+    }
+  }
+
+  const layers = [...layerMap.values()];
+  layers.sort((a, b) => layerRank(a.name) - layerRank(b.name));
+  layers.forEach(sortTaxonomy);
+  layers.forEach(countTaxonomy);
+  return layers;
+}
+
+function ensureChild(
+  map: Map<string, TaxonomyGroup>,
+  name: string,
+  key: string,
+  level: TaxonomyGroup['level'],
+): TaxonomyGroup {
+  let group = map.get(name);
+  if (!group) {
+    group = { key, name, level, children: [], leaves: [], nodeCount: 0 };
+    map.set(name, group);
+  }
+  return group;
+}
+
+function ensureChildIn(
+  parent: TaxonomyGroup,
+  name: string,
+  key: string,
+  level: TaxonomyGroup['level'],
+): TaxonomyGroup {
+  let group = parent.children.find((child) => child.name === name);
+  if (!group) {
+    group = { key, name, level, children: [], leaves: [], nodeCount: 0 };
+    parent.children.push(group);
+  }
+  return group;
+}
+
+function layerRank(layer: string) {
+  const index = LAYER_ORDER.indexOf(layer);
+  return index === -1 ? LAYER_ORDER.length : index;
+}
+
+function sortTaxonomy(group: TaxonomyGroup) {
+  group.leaves.sort((a, b) => a.node.name.localeCompare(b.node.name, 'zh-CN'));
+  group.children.sort((a, b) => countLeaves(b) - countLeaves(a) || a.name.localeCompare(b.name, 'zh-CN'));
+  group.children.forEach(sortTaxonomy);
+}
+
+// 一个叶子 = 产品本身 + 它旗下企业,都计入数量。
+function countLeaves(group: TaxonomyGroup): number {
+  const leafCount = group.leaves.reduce((sum, leaf) => sum + 1 + leaf.companies.length, 0);
+  return leafCount + group.children.reduce((sum, child) => sum + countLeaves(child), 0);
+}
+
+function countTaxonomy(group: TaxonomyGroup): number {
+  group.nodeCount = countLeaves(group);
+  group.children.forEach(countTaxonomy);
+  return group.nodeCount;
+}
 
 // 价值标记的展示优先级：越靠前越先展示（利润池/控制点是商业分析的核心）。
 const ASSESSMENT_PRIORITY = [
@@ -115,119 +239,106 @@ function groupByType(entities: MapEntity[]): EntityTypeGroup[] {
   }));
 }
 
-export function groupByLayer(payload: GraphPayload): LayerGroup[] {
-  const normalizedNodes = payload.nodes.map((node) => ({
-    ...node,
-    layer: normalizeLayer(node.layer),
-  }));
+// 骨架归属边:地图实体 chip 的关联摘要里排除(「对应企业 xx环节」没信息量),只展示业务关系。
+const MAP_SKELETON_EDGES = new Set(['HAS_SUBNODE', 'PART_OF_NODE', 'HAS_PRODUCT', 'HAS_COMPANY']);
 
-  const nodeMap = buildNodeMap(normalizedNodes);
-  const edgesByNode = buildEdgesByNode(payload.edges);
-  const edgesBySegment = countEdgesBySegment(normalizedNodes, payload.edges);
+// ===== v3 产业地图:层 → L1 分区 → L2 卡片 → 实体(产品/企业) =====
+export function buildIndustryMap(payload: GraphPayload): MapLayerRow[] {
+  const nodeMap = buildNodeMap(payload.nodes);
+  const edgesByNode = buildEdgesByNode(
+    payload.edges.filter((edge) => !MAP_SKELETON_EDGES.has(edge.type)),
+  );
   const assessmentsByEntity = buildAssessmentsByEntity(payload.assessments);
-  const layerMap = new Map<string, Map<string, GraphNode[]>>();
 
-  for (const node of normalizedNodes) {
+  // L1/L2 骨架节点索引:用于挂环节级分析判断与点击选中。
+  const l1Nodes = new Map<string, GraphNode>();
+  const l2Nodes = new Map<string, GraphNode>();
+  for (const node of payload.nodes) {
+    if (node.type !== 'IndustryNode') {
+      continue;
+    }
     const layer = normalizeLayer(node.layer);
-    const segment = node.segment || '未标注环节';
+    const l1 = (node.node_l1 || '').trim();
+    const l2 = (node.node_l2 || '').trim();
+    const l3 = (node.node_l3 || '').trim();
+    if (l1 && !l2 && !l3) {
+      l1Nodes.set(`${layer}/${l1}`, node);
+    } else if (l1 && l2 && !l3) {
+      l2Nodes.set(`${layer}/${l1}/${l2}`, node);
+    }
+  }
 
+  // 实体(产品/企业)按 layer → L1 → L2 归组。
+  const layerMap = new Map<string, Map<string, Map<string, MapEntity[]>>>();
+  for (const node of payload.nodes) {
+    if (node.type !== 'ProductService' && node.type !== 'Company') {
+      continue;
+    }
+    const layer = normalizeLayer(node.layer) || '未标注层级';
+    const l1 = (node.node_l1 || '').trim() || '未标注';
+    const l2 = (node.node_l2 || '').trim() || '未标注';
     if (!layerMap.has(layer)) {
       layerMap.set(layer, new Map());
     }
-
-    const segmentMap = layerMap.get(layer);
-    if (!segmentMap?.has(segment)) {
-      segmentMap?.set(segment, []);
+    const l1Map = layerMap.get(layer)!;
+    if (!l1Map.has(l1)) {
+      l1Map.set(l1, new Map());
     }
-    segmentMap?.get(segment)?.push(node);
+    const l2Map = l1Map.get(l1)!;
+    if (!l2Map.has(l2)) {
+      l2Map.set(l2, []);
+    }
+    l2Map.get(l2)!.push({
+      ...node,
+      relationSummary: buildRelationSummary(node.id, edgesByNode, nodeMap),
+      assessments: assessmentsByEntity.get(node.id),
+    });
   }
 
   const orderedLayers = [
     ...LAYER_ORDER.filter((layer) => layerMap.has(layer)),
-    ...Array.from(layerMap.keys()).filter((layer) => !LAYER_ORDER.includes(layer)),
+    ...[...layerMap.keys()].filter((layer) => !LAYER_ORDER.includes(layer)),
   ];
 
   return orderedLayers.map((layer) => {
-    const segmentMap = layerMap.get(layer) || new Map<string, GraphNode[]>();
-    const segments: SegmentGroup[] = Array.from(segmentMap.entries())
-      .map(([name, nodes]) => {
-        const sortedNodes = nodes.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
-        const entities: MapEntity[] = sortedNodes.map((node) => ({
-          ...node,
-          relationSummary: buildRelationSummary(node.id, edgesByNode, nodeMap),
-          assessments: assessmentsByEntity.get(node.id),
-        }));
-
-        // 环节自身的分析判断挂在该环节的 IndustrySegment 节点上。
-        const segmentNode = sortedNodes.find((node) => node.type === 'IndustrySegment');
+    const l1Map = layerMap.get(layer)!;
+    const groups: MapL1Group[] = [...l1Map.entries()]
+      .map(([l1, l2Map]) => {
+        const cards: MapL2Card[] = [...l2Map.entries()]
+          .map(([l2, entities]) => {
+            entities.sort(
+              (a, b) =>
+                (a.type === 'Company' ? 1 : 0) - (b.type === 'Company' ? 1 : 0) ||
+                a.name.localeCompare(b.name, 'zh-CN'),
+            );
+            const l2Node = l2Nodes.get(`${layer}/${l1}/${l2}`);
+            return {
+              key: `${layer}/${l1}/${l2}`,
+              name: l2,
+              nodeId: l2Node?.id,
+              assessments: l2Node ? assessmentsByEntity.get(l2Node.id) : undefined,
+              typeGroups: groupByType(entities),
+              entityCount: entities.length,
+            };
+          })
+          .sort((a, b) => b.entityCount - a.entityCount || a.name.localeCompare(b.name, 'zh-CN'));
 
         return {
-          name,
-          nodes: sortedNodes,
-          edgeCount: edgesBySegment.get(name) || 0,
-          typeGroups: groupByType(entities),
-          segmentNodeId: segmentNode?.id,
-          assessments: segmentNode ? assessmentsByEntity.get(segmentNode.id) : undefined,
+          key: `${layer}/${l1}`,
+          name: l1,
+          nodeId: l1Nodes.get(`${layer}/${l1}`)?.id,
+          cards,
+          entityCount: cards.reduce((total, card) => total + card.entityCount, 0),
         };
       })
-      .sort((a, b) => b.nodes.length - a.nodes.length || a.name.localeCompare(b.name, 'zh-CN'));
+      .sort((a, b) => b.entityCount - a.entityCount || a.name.localeCompare(b.name, 'zh-CN'));
 
     return {
       layer,
-      segments,
-      categories: groupByCategory(layer, segments),
-      nodeCount: segments.reduce((total, segment) => total + segment.nodes.length, 0),
-      edgeCount: segments.reduce((total, segment) => total + segment.edgeCount, 0),
+      groups,
+      entityCount: groups.reduce((total, group) => total + group.entityCount, 0),
     };
   });
-}
-
-// 把层内环节按产业大类归组;未映射的环节(如支撑生态层)归入 name 为空的平铺组。
-function groupByCategory(layer: string, segments: SegmentGroup[]): CategoryGroup[] {
-  const buckets = new Map<string, SegmentGroup[]>();
-  for (const segment of segments) {
-    const category = SEGMENT_CATEGORY_MAP[segment.name] || '';
-    if (!buckets.has(category)) {
-      buckets.set(category, []);
-    }
-    buckets.get(category)?.push(segment);
-  }
-
-  const preferred = CATEGORY_ORDER[layer] || [];
-  const orderedNames = [
-    ...preferred.filter((name) => buckets.has(name)),
-    ...Array.from(buckets.keys()).filter((name) => name && !preferred.includes(name)),
-    ...(buckets.has('') ? [''] : []),
-  ];
-
-  return orderedNames.map((name) => {
-    const groupSegments = buckets.get(name) || [];
-    return {
-      name,
-      segments: groupSegments,
-      nodeCount: groupSegments.reduce((total, segment) => total + segment.nodes.length, 0),
-    };
-  });
-}
-
-function countEdgesBySegment(nodes: GraphNode[], edges: GraphEdge[]) {
-  const nodeMap = buildNodeMap(nodes);
-  const result = new Map<string, number>();
-
-  for (const edge of edges) {
-    const source = nodeMap.get(edge.source);
-    const target = nodeMap.get(edge.target);
-
-    for (const node of [source, target]) {
-      if (!node) {
-        continue;
-      }
-      const segment = node.segment || '未标注环节';
-      result.set(segment, (result.get(segment) || 0) + 1);
-    }
-  }
-
-  return result;
 }
 
 export function getRelatedEdges(nodeId: string, edges: GraphEdge[]) {

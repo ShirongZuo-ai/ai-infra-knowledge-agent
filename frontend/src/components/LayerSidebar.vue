@@ -5,99 +5,76 @@
         <span class="eyebrow">产业链节点</span>
         <h2>分层目录</h2>
       </div>
-      <el-tag effect="plain" round>{{ totalNodes }} 节点</el-tag>
+      <el-tag effect="plain" round>{{ totalNodes }} 主体</el-tag>
     </div>
 
     <el-scrollbar class="layer-sidebar__scroll">
       <el-collapse v-model="activeLayers">
-        <el-collapse-item v-for="group in layerGroups" :key="group.layer" :name="group.layer">
+        <el-collapse-item v-for="layer in taxonomy" :key="layer.key" :name="layer.key">
           <template #title>
             <div class="layer-sidebar__layer-title">
-              <span>{{ group.layer }}</span>
-              <el-badge :value="group.nodeCount" type="primary" />
+              <span>{{ layer.name }}</span>
+              <el-badge :value="layer.nodeCount" type="primary" />
             </div>
           </template>
 
-          <template v-for="category in group.categories" :key="`${group.layer}-${category.name || '_flat'}`">
-            <button
-              v-if="category.name"
-              type="button"
-              class="category-heading category-heading--toggle"
-              @click="toggleCategory(group.layer, category.name)"
-            >
-              <span>{{ category.name }}</span>
-              <small>
-                {{ category.nodeCount }}
-                <el-icon class="segment-block__caret">
-                  <component :is="isCategoryOpen(group.layer, category.name) ? ArrowUp : ArrowDown" />
-                </el-icon>
-              </small>
+          <!-- L1 -->
+          <div v-for="l1 in layer.children" :key="l1.key" class="tax-group tax-group--l1">
+            <button type="button" class="tax-group__head" @click="toggle(l1.key)">
+              <span>{{ l1.name }}</span>
+              <small>{{ l1.nodeCount }}<el-icon class="tax-caret"><component :is="isOpen(l1.key) ? ArrowUp : ArrowDown" /></el-icon></small>
             </button>
 
-            <div
-              v-for="segment in category.segments"
-              v-show="!category.name || isCategoryOpen(group.layer, category.name)"
-              :key="`${group.layer}-${segment.name}`"
-              class="segment-block"
-              :class="{ 'segment-block--in-category': category.name }"
-            >
-            <button
-              type="button"
-              class="segment-block__header segment-block__toggle"
-              @click="toggleSegment(group.layer, segment.name)"
-            >
-              <span>{{ segment.name }}</span>
-              <small>
-                {{ segment.nodes.length }} 个实体
-                <el-icon class="segment-block__caret">
-                  <component :is="isSegmentOpen(group.layer, segment.name) ? ArrowUp : ArrowDown" />
-                </el-icon>
-              </small>
-            </button>
-
-            <div v-show="isSegmentOpen(group.layer, segment.name)" class="segment-block__body">
-              <div
-                v-for="typeGroup in segment.typeGroups"
-                :key="`${group.layer}-${segment.name}-${typeGroup.type}`"
-                class="sidebar-type-group"
-              >
-                <button
-                  type="button"
-                  class="sidebar-type-group__header sidebar-type-group__toggle"
-                  @click="toggleTypeGroup(group.layer, segment.name, typeGroup.type)"
-                >
-                  <span>{{ typeGroup.label }}</span>
-                  <small>
-                    {{ typeGroup.nodes.length }}
-                    <el-icon class="segment-block__caret">
-                      <component
-                        :is="isTypeGroupOpen(group.layer, segment.name, typeGroup.type) ? ArrowUp : ArrowDown"
-                      />
-                    </el-icon>
-                  </small>
+            <div v-show="isOpen(l1.key)" class="tax-group__body">
+              <!-- L2 -->
+              <div v-for="l2 in l1.children" :key="l2.key" class="tax-group tax-group--l2">
+                <button type="button" class="tax-group__head" @click="toggle(l2.key)">
+                  <span>{{ l2.name }}</span>
+                  <small>{{ l2.nodeCount }}<el-icon class="tax-caret"><component :is="isOpen(l2.key) ? ArrowUp : ArrowDown" /></el-icon></small>
                 </button>
 
-                <div
-                  v-show="isTypeGroupOpen(group.layer, segment.name, typeGroup.type)"
-                  class="sidebar-type-group__body"
-                >
-                  <button
-                    v-for="node in typeGroup.nodes"
-                    :key="node.id"
-                    :ref="(element) => setNodeRef(node.id, element)"
-                    class="node-list-item"
-                    :class="{ 'is-active': node.id === selectedNodeId }"
-                    type="button"
-                    @click="$emit('selectNode', node.id)"
-                  >
-                    <span>{{ node.name }}</span>
-                    <small>{{ formatNodeType(node.type) }}</small>
-                  </button>
+                <div v-show="isOpen(l2.key)" class="tax-group__body">
+                  <!-- L3 -->
+                  <div v-for="l3 in l2.children" :key="l3.key" class="tax-group tax-group--l3">
+                    <button type="button" class="tax-group__head" @click="toggle(l3.key)">
+                      <span>{{ l3.name }}</span>
+                      <small>{{ l3.nodeCount }}<el-icon class="tax-caret"><component :is="isOpen(l3.key) ? ArrowUp : ArrowDown" /></el-icon></small>
+                    </button>
+
+                    <!-- 叶子:产品为主行,生产它的企业作为下挂胶囊 -->
+                    <div v-show="isOpen(l3.key)" class="tax-group__leaves">
+                      <div v-for="leaf in l3.leaves" :key="leaf.node.id" class="tax-leaf">
+                        <button
+                          :ref="(el) => setNodeRef(leaf.node.id, el)"
+                          type="button"
+                          class="node-list-item"
+                          :class="{ 'is-active': leaf.node.id === selectedNodeId }"
+                          @click="$emit('selectNode', leaf.node.id)"
+                        >
+                          <span>{{ leaf.node.name }}</span>
+                          <small>{{ formatNodeType(leaf.node.type) }}</small>
+                        </button>
+
+                        <div v-if="leaf.companies.length" class="tax-leaf__companies">
+                          <button
+                            v-for="company in leaf.companies"
+                            :key="company.id"
+                            :ref="(el) => setNodeRef(company.id, el)"
+                            type="button"
+                            class="company-chip"
+                            :class="{ 'is-active': company.id === selectedNodeId }"
+                            @click="$emit('selectNode', company.id)"
+                          >
+                            {{ company.name }}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            </div>
-          </template>
+          </div>
         </el-collapse-item>
       </el-collapse>
     </el-scrollbar>
@@ -108,12 +85,11 @@
 import { ArrowDown, ArrowUp } from '@element-plus/icons-vue';
 import { computed, nextTick, ref, watch } from 'vue';
 
-import { SEGMENT_CATEGORY_MAP } from '@/config/app';
-import type { LayerGroup } from '@/types/graph';
+import type { TaxonomyGroup } from '@/types/graph';
 import { formatNodeType } from '@/utils/format';
 
 const props = defineProps<{
-  layerGroups: LayerGroup[];
+  taxonomy: TaxonomyGroup[];
   selectedNodeId: string;
 }>();
 
@@ -122,150 +98,86 @@ defineEmits<{
 }>();
 
 const activeLayers = ref<string[]>([]);
-const openSegments = ref<Set<string>>(new Set());
-// 大类默认全部展开;点击标题可收起该组环节。
-const closedCategories = ref<Set<string>>(new Set());
+// L1/L2/L3 分组默认收起,点开逐级下钻;记录哪些被展开。
+const openKeys = ref<Set<string>>(new Set());
 const nodeRefs = new Map<string, HTMLElement>();
 
-function categoryKey(layer: string, categoryName: string) {
-  return `${layer}::${categoryName}`;
-}
-
-function isCategoryOpen(layer: string, categoryName: string) {
-  return !closedCategories.value.has(categoryKey(layer, categoryName));
-}
-
-function toggleCategory(layer: string, categoryName: string) {
-  const key = categoryKey(layer, categoryName);
-  const next = new Set(closedCategories.value);
-  if (next.has(key)) {
-    next.delete(key);
-  } else {
-    next.add(key);
-  }
-  closedCategories.value = next;
-}
-
-function segmentKey(layer: string, segmentName: string) {
-  return `${layer}::${segmentName}`;
-}
-
-function isSegmentOpen(layer: string, segmentName: string) {
-  return openSegments.value.has(segmentKey(layer, segmentName));
-}
-
-function toggleSegment(layer: string, segmentName: string) {
-  const key = segmentKey(layer, segmentName);
-  const next = new Set(openSegments.value);
-  if (next.has(key)) {
-    next.delete(key);
-  } else {
-    next.add(key);
-  }
-  openSegments.value = next;
-}
-
-const openTypeGroups = ref<Set<string>>(new Set());
-
-function typeGroupKey(layer: string, segmentName: string, type: string) {
-  return `${layer}::${segmentName}::${type}`;
-}
-
-function isTypeGroupOpen(layer: string, segmentName: string, type: string) {
-  return openTypeGroups.value.has(typeGroupKey(layer, segmentName, type));
-}
-
-function toggleTypeGroup(layer: string, segmentName: string, type: string) {
-  const key = typeGroupKey(layer, segmentName, type);
-  const next = new Set(openTypeGroups.value);
-  if (next.has(key)) {
-    next.delete(key);
-  } else {
-    next.add(key);
-  }
-  openTypeGroups.value = next;
-}
-
 const totalNodes = computed(() =>
-  props.layerGroups.reduce((total, group) => total + group.nodeCount, 0),
+  props.taxonomy.reduce((total, layer) => total + layer.nodeCount, 0),
 );
 
+function isOpen(key: string) {
+  return openKeys.value.has(key);
+}
+
+function toggle(key: string) {
+  const next = new Set(openKeys.value);
+  if (next.has(key)) {
+    next.delete(key);
+  } else {
+    next.add(key);
+  }
+  openKeys.value = next;
+}
+
+// 默认展开所有层(顶层),下面的 L1/L2/L3 收起。
 watch(
-  () => props.layerGroups,
+  () => props.taxonomy,
   (groups) => {
-    if (activeLayers.value.length === 0) {
-      activeLayers.value = groups.map((group) => group.layer);
+    if (activeLayers.value.length === 0 && groups.length) {
+      activeLayers.value = groups.map((layer) => layer.key);
     }
   },
   { immediate: true },
 );
 
+// 选中某实体时,自动展开它所在的 L1→L2→L3 路径并滚动定位。
 watch(
   () => props.selectedNodeId,
   (nodeId) => {
     if (!nodeId) {
       return;
     }
-    expandLayerForNode(nodeId);
-    scrollSelectedNodeIntoView(nodeId);
+    expandPathForNode(nodeId);
+    scrollIntoView(nodeId);
   },
 );
 
-function setNodeRef(nodeId: string, element: Element | null) {
-  if (element instanceof HTMLElement) {
-    nodeRefs.set(nodeId, element);
-    return;
+function setNodeRef(nodeId: string, el: Element | null) {
+  if (el instanceof HTMLElement) {
+    nodeRefs.set(nodeId, el);
+  } else {
+    nodeRefs.delete(nodeId);
   }
-  nodeRefs.delete(nodeId);
 }
 
-function expandLayerForNode(nodeId: string) {
-  for (const group of props.layerGroups) {
-    for (const segment of group.segments) {
-      const typeGroup = segment.typeGroups.find((item) => item.nodes.some((node) => node.id === nodeId));
-      if (!typeGroup) {
-        continue;
-      }
-
-      if (!activeLayers.value.includes(group.layer)) {
-        activeLayers.value = [...activeLayers.value, group.layer];
-      }
-
-      // 若所在大类被收起,自动展开,否则滚动定位落空。
-      const categoryName = SEGMENT_CATEGORY_MAP[segment.name];
-      if (categoryName) {
-        const catKey = categoryKey(group.layer, categoryName);
-        if (closedCategories.value.has(catKey)) {
-          const next = new Set(closedCategories.value);
-          next.delete(catKey);
-          closedCategories.value = next;
+function expandPathForNode(nodeId: string) {
+  for (const layer of props.taxonomy) {
+    for (const l1 of layer.children) {
+      for (const l2 of l1.children) {
+        for (const l3 of l2.children) {
+          const hit = l3.leaves.some(
+            (leaf) => leaf.node.id === nodeId || leaf.companies.some((c) => c.id === nodeId),
+          );
+          if (hit) {
+            if (!activeLayers.value.includes(layer.key)) {
+              activeLayers.value = [...activeLayers.value, layer.key];
+            }
+            const next = new Set(openKeys.value);
+            next.add(l1.key);
+            next.add(l2.key);
+            next.add(l3.key);
+            openKeys.value = next;
+            return;
+          }
         }
       }
-
-      const segKey = segmentKey(group.layer, segment.name);
-      if (!openSegments.value.has(segKey)) {
-        const next = new Set(openSegments.value);
-        next.add(segKey);
-        openSegments.value = next;
-      }
-
-      const typeKey = typeGroupKey(group.layer, segment.name, typeGroup.type);
-      if (!openTypeGroups.value.has(typeKey)) {
-        const next = new Set(openTypeGroups.value);
-        next.add(typeKey);
-        openTypeGroups.value = next;
-      }
-      return;
     }
   }
 }
 
-async function scrollSelectedNodeIntoView(nodeId: string) {
+async function scrollIntoView(nodeId: string) {
   await nextTick();
-  nodeRefs.get(nodeId)?.scrollIntoView({
-    behavior: 'smooth',
-    block: 'center',
-    inline: 'nearest',
-  });
+  nodeRefs.get(nodeId)?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
 }
 </script>
