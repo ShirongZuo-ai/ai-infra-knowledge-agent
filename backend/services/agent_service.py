@@ -1,6 +1,8 @@
 import re
 from typing import Any, Dict, List, Optional, Set
 
+from backend.services.graph_analysis import get_analyzer
+from backend.services.intent_service import analyze as analyze_intent
 from backend.services.llm_client import generate_structured_answer, is_llm_configured
 from backend.services.search_service import search_graph
 
@@ -251,12 +253,44 @@ VALUE_LEVEL_SCORES = {
 }
 
 
-def rule_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
-    answer_type = _classify_question(question)
+# LLM 意图 → 答案类型:意图识别成功时替代词表分类(_classify_question)。
+INTENT_TO_ANSWER_TYPE = {
+    "定位": ANSWER_TYPES["position"],
+    "关系": ANSWER_TYPES["relation"],
+    "影响": ANSWER_TYPES["comprehensive"],
+    "商业价值": ANSWER_TYPES["business_value"],
+    "利润池": ANSWER_TYPES["profit"],
+    "控制点": ANSWER_TYPES["control"],
+    "风险": ANSWER_TYPES["risk"],
+    "证据": ANSWER_TYPES["evidence"],
+    "结构": ANSWER_TYPES["industry_structure"],
+    "综合": ANSWER_TYPES["comprehensive"],
+}
+
+
+def rule_agent_answer(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+    intent: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    # 意图识别成功 → 用 LLM 判定的类型与链接实体;失败 → 回退词表分类(v1 行为)。
+    if intent and intent.get("intent") in INTENT_TO_ANSWER_TYPE:
+        answer_type = INTENT_TO_ANSWER_TYPE[intent["intent"]]
+    else:
+        answer_type = _classify_question(question)
     if answer_type == ANSWER_TYPES["industry_structure"]:
         return _industry_structure_answer(graph, question)
 
-    context = build_agent_context(graph, question, answer_type=answer_type)
+    nodes_by_id = _node_map(graph)
+    linked_ids = (intent or {}).get("entity_ids") or []
+    linked_nodes = [nodes_by_id[i] for i in linked_ids if i in nodes_by_id]
+    context = build_agent_context(
+        graph,
+        question,
+        context_entity_id=linked_ids[0] if linked_ids else None,
+        matched_entities=linked_nodes or None,
+        answer_type=answer_type,
+    )
     answer = _build_answer(
         answer_type,
         context["entities"],
@@ -472,10 +506,84 @@ def build_agent_context(
 
 
 def deepseek_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
-    rule_result = rule_agent_answer(graph, question)
-    llm_context = _build_llm_context(rule_result)
+    # v2 管道:LLM 意图识别(失败自动回退词表) → 意图驱动检索与暴露 → 图算子补上下文。
+    intent = analyze_intent(question)
+    rule_result = rule_agent_answer(graph, question, intent=intent)
+    operator_context = _build_operator_context(question, intent)
+    llm_context = _build_llm_context(rule_result, operator_context)
     llm_result = generate_structured_answer(question, llm_context)
-    return _merge_deepseek_result(rule_result, llm_result)
+    merged = _merge_deepseek_result(rule_result, llm_result)
+    if intent:
+        merged["intent"] = intent
+    merged.update(operator_context)
+    return merged
+
+
+def _build_operator_context(
+    question: str,
+    intent: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """按意图调用图算子,产出紧凑的补充上下文(几百 token 级,不塞完整节点)。
+
+    - 关系 + 双主体 → NetworkX 关系链路
+    - 影响 → 上下游多跳波及链
+    任何失败静默返回空:图算子是增强,不是依赖。
+    """
+    if not intent:
+        return {}
+    extras: Dict[str, Any] = {}
+    try:
+        analyzer = get_analyzer()
+        if intent["intent"] == "关系" and len(intent.get("pair_ids") or []) == 2:
+            a, b = intent["pair_ids"]
+            result = analyzer.find_paths(a, b, k=2)
+            if result.get("ok") and result.get("paths"):
+                extras["relation_paths"] = {
+                    "source": result["source"]["name"],
+                    "target": result["target"]["name"],
+                    "paths": [
+                        {
+                            "length": p["length"],
+                            "chain": " → ".join(
+                                f"{s['source']['name']} -[{s['relation_name'] or s['relation_type']}]-"
+                                for s in p["steps"]
+                            )
+                            + f"> {p['steps'][-1]['target']['name']}"
+                            if p["steps"]
+                            else "",
+                        }
+                        for p in result["paths"]
+                    ],
+                    "note": "由知识图谱最短路径算法得到的真实关系链路。",
+                }
+        elif intent["intent"] == "影响" and intent.get("entity_ids"):
+            center = intent["entity_ids"][0]
+            downstream = analyzer.trace(center, direction="downstream", depth=3)
+            upstream = analyzer.trace(center, direction="upstream", depth=3)
+            if downstream.get("ok"):
+
+                def compact(levels: List[List[Dict[str, Any]]]) -> List[List[Dict[str, str]]]:
+                    return [
+                        [
+                            {
+                                "name": item["name"],
+                                "relation": item["relation_name"] or item["relation_type"],
+                                "via": item["via"],
+                            }
+                            for item in level
+                        ]
+                        for level in levels
+                    ]
+
+                extras["impact_scope"] = {
+                    "center": downstream["node"]["name"],
+                    "upstream_levels": compact(upstream.get("levels", [])),
+                    "downstream_levels": compact(downstream.get("levels", [])),
+                    "note": "由知识图谱沿业务关系(供给/生产/服务/支撑)多跳追溯得到;第 N 层表示 N 跳可达,via 表示经由谁传导。",
+                }
+    except Exception:
+        return {}
+    return extras
 
 
 def calculate_business_value(
@@ -918,6 +1026,9 @@ def _cap_context(context: Dict[str, Any], answer_type: str) -> Dict[str, Any]:
             + context.get("cooperation_value", [])
         )
     priority_assessments = _dedupe_by_id(assessment_priority + context.get("assessments", []))
+    # 名额竞争规则:被问实体的直评(scope=entity)优先于环节继承(scope=segment),
+    # 否则继承修复后环节判断会把主实体自己的判断挤出名额(如问浪潮合作价值却被裁掉)。
+    priority_assessments.sort(key=lambda item: 0 if item.get("scope") == "entity" else 1)
     capped["assessments"] = _limit_by_id(priority_assessments, limits["assessments"])
     kept_assessment_ids = {item.get("id") for item in capped["assessments"]}
 
@@ -1073,19 +1184,22 @@ def _segment_nodes_for_entities(
 ) -> List[Dict[str, Any]]:
     if not nodes:
         return []
-    segment_names = {
-        node.get("segment")
-        for node in nodes
-        if node.get("segment")
-    }
+    # v3:实体的环节归属由 node_l3/node_l2 表达(取最细一级),segment 是兼容兜底;
+    # 环节节点类型从 IndustrySegment 换成了 IndustryNode,两者都认。
+    segment_names = set()
+    for node in nodes:
+        for key in ("node_l3", "node_l2", "segment"):
+            value = (node.get(key) or "").strip()
+            if value:
+                segment_names.add(value)
+                break
     if not segment_names:
         return []
     return [
         node for node in graph.get("nodes", [])
-        if node.get("type") == "IndustrySegment"
+        if node.get("type") in {"IndustrySegment", "IndustryNode"}
         and (
             node.get("name") in segment_names
-            or node.get("segment") in segment_names
             or node.get("id") in segment_names
         )
     ]
@@ -1640,7 +1754,10 @@ def _build_analysis_dimensions(context: Dict[str, Any]) -> Dict[str, bool]:
     }
 
 
-def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
+def _build_llm_context(
+    rule_result: Dict[str, Any],
+    operator_context: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     entities = rule_result.get("matched_nodes") or rule_result.get("entities", [])
     relations = rule_result.get("matched_edges") or rule_result.get("relations", [])
     is_comprehensive = rule_result.get("answer_type") in {
@@ -1648,7 +1765,7 @@ def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
         ANSWER_TYPES["business_value"],
     }
     assessment_limit = 8 if is_comprehensive else 5
-    return {
+    context = {
         "question": rule_result.get("question", ""),
         "answer_type": rule_result.get("answer_type", ""),
         "industry_boundary": rule_result.get("industry_boundary", {}),
@@ -1675,6 +1792,23 @@ def _build_llm_context(rule_result: Dict[str, Any]) -> Dict[str, Any]:
         ),
         "limitations": rule_result.get("limitations", ""),
     }
+    # 图算子补充上下文(关系链路/影响波及链):紧凑摘要,并追加使用约束。
+    if operator_context:
+        context.update(operator_context)
+        policy_extra = ""
+        if "relation_paths" in operator_context:
+            policy_extra += (
+                "relation_paths 是图谱算出的两主体真实关系链路,回答关系问题必须按 chain 描述路径,"
+                "不得编造链路之外的中间主体。"
+            )
+        if "impact_scope" in operator_context:
+            policy_extra += (
+                "impact_scope 是图谱多跳追溯的真实波及链:回答影响/断供类问题必须按 downstream_levels "
+                "逐层说明传导(第1层直接影响,第2层经由第1层传导),并结合 upstream_levels 说明其依赖;"
+                "不得引入波及链之外的主体作为波及对象。"
+            )
+        context["context_policy"] = context["context_policy"] + policy_extra
+    return context
 
 
 def _merge_deepseek_result(
