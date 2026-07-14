@@ -258,6 +258,8 @@ export interface PathStep {
   relation_type: string;
   relation_name: string;
   summary: string;
+  // forward=边的真实方向与行进方向一致;reverse=相反(A <-[支撑]- B 表示 B 支撑 A)。
+  direction?: 'forward' | 'reverse';
 }
 
 export interface PathItem {

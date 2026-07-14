@@ -56,6 +56,8 @@ class GraphAnalyzer:
                 "name": edge.get("name", ""),
                 "summary": edge.get("summary", ""),
                 "edge_id": edge.get("id", ""),
+                # 无向图会丢方向,保留原始起点用于还原真实边方向(A支撑B ≠ B支撑A)。
+                "src": edge.get("source", ""),
             }
             self.undirected.add_edge(edge["source"], edge["target"], **attrs)
             if edge.get("type") in DIRECTED_BUSINESS_EDGES:
@@ -115,6 +117,8 @@ class GraphAnalyzer:
                     "relation_type": edge.get("type", ""),
                     "relation_name": edge.get("name", ""),
                     "summary": edge.get("summary", ""),
+                    # forward=边的真实方向与行进方向一致;reverse=真实方向相反(如"华为云支撑华为")。
+                    "direction": "forward" if edge.get("src", source) == source else "reverse",
                 }
             )
         return {"nodes": [self._brief(nid) for nid in path], "steps": steps, "length": len(path) - 1}

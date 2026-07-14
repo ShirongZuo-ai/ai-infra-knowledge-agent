@@ -121,8 +121,9 @@ const DEEP_LABEL_PPW = 0.5;
 const HEADER_Y = -320; // 列标题高度
 // 世界边界:两个隐形锚点撑住坐标系,保证 zoom=1 的基准比例永远一致。
 const WORLD = { x0: -350, y0: -500, x1: 8200, y1: 3200 };
-// 聚焦模式的同心环半径(要装得下左右两侧的标签文字)。
-const RING_STEP = 300;
+// 聚焦模式:血缘链行距(纵向,压缩防止拉太高)与邻居环半径(放大给标签留位)。
+const FOCUS_CHAIN_DY = 260;
+const FOCUS_RING = 520;
 
 // ===== 从真实骨架边构建"主干树":层级 → L1 → L2 → L3 → 产品 → 企业 =====
 const backbone = computed(() => {
@@ -413,8 +414,14 @@ const view = computed(() => {
       }
     }
   }
+  // 聚焦模式只画"与中心相连"的关系边:邻居之间的边(戴尔-联想竞争等)会把星形图搅成毛线球,
+  // 想看邻居的关系点它换焦点即可。浏览模式维持原逻辑。
   const semanticEdges = props.graph.edges.filter(
-    (edge) => !STRUCTURAL.has(edge.type) && visible.has(edge.source) && visible.has(edge.target),
+    (edge) =>
+      !STRUCTURAL.has(edge.type) &&
+      visible.has(edge.source) &&
+      visible.has(edge.target) &&
+      (!target || edge.source === target.id || edge.target === target.id),
   );
 
   return { byId, visible, structuralLinks, semanticEdges, isFocus: !!target, isPath: false };
@@ -457,65 +464,61 @@ const positions = computed(() => {
     return homes.value;
   }
 
+  // ===== 聚焦布局:血缘链垂直向上,邻居按"与中心的关系"分扇区(位置即语义) =====
   const pos = new Map<string, { x: number; y: number }>();
   const centerId = props.selectedNodeId;
-  const adjacency = new Map<string, Set<string>>();
-  const link = (a: string, b: string) => {
-    if (!adjacency.has(a)) {
-      adjacency.set(a, new Set());
-    }
-    adjacency.get(a)!.add(b);
-  };
-  for (const [p, cs] of children) {
-    if (!visible.has(p)) {
+  pos.set(centerId, { x: 0, y: 0 });
+
+  // 血缘链(所在环节层层向上)固定在正上方一列。
+  let cur: string | undefined = backbone.value.parent.get(centerId);
+  let up = 1;
+  while (cur && !isLayer(cur) && visible.has(cur)) {
+    pos.set(cur, { x: 0, y: -up * FOCUS_CHAIN_DY });
+    cur = backbone.value.parent.get(cur);
+    up += 1;
+  }
+
+  // 每个邻居与中心的关系名(多条边取第一条业务边);中心的结构子级归"生产/提供"。
+  const relOf = new Map<string, string>();
+  for (const edge of props.graph.edges) {
+    if (STRUCTURAL.has(edge.type)) {
       continue;
     }
-    for (const c of cs) {
-      if (visible.has(c)) {
-        link(p, c);
-        link(c, p);
-      }
+    const other = edge.source === centerId ? edge.target : edge.target === centerId ? edge.source : '';
+    if (other && visible.has(other) && !relOf.has(other)) {
+      relOf.set(other, formatEdgeType(edge.type, edge.name));
     }
   }
-  for (const edge of props.graph.edges) {
-    if (!STRUCTURAL.has(edge.type) && visible.has(edge.source) && visible.has(edge.target)) {
-      link(edge.source, edge.target);
-      link(edge.target, edge.source);
+  for (const child of children.get(centerId) || []) {
+    if (visible.has(child) && !relOf.has(child)) {
+      relOf.set(child, '生产/提供');
     }
   }
-  const depth = new Map<string, number>([[centerId, 0]]);
-  const rings = new Map<number, string[]>();
-  const queue = [centerId];
-  let i = 0;
-  while (i < queue.length) {
-    const id = queue[i++];
-    const d = depth.get(id)!;
-    if (d > 0) {
-      if (!rings.has(d)) {
-        rings.set(d, []);
-      }
-      rings.get(d)!.push(id);
-    }
-    for (const next of adjacency.get(id) || []) {
-      if (!depth.has(next)) {
-        depth.set(next, d + 1);
-        queue.push(next);
-      }
-    }
-  }
-  pos.set(centerId, { x: 0, y: 0 });
-  for (const [d, ids] of rings) {
-    const step = (2 * Math.PI) / Math.max(1, ids.length);
-    ids.forEach((id, k) => {
-      const angle = -Math.PI / 2 + k * step;
-      pos.set(id, { x: d * RING_STEP * Math.cos(angle), y: d * RING_STEP * Math.sin(angle) });
-    });
-  }
-  let stray = 0;
+
+  // 分组 → 扇区:顶部约80°留给血缘链,其余约280°按组内节点数分配,同组相邻。
+  const groups = new Map<string, string[]>();
   for (const id of visible) {
-    if (!pos.has(id)) {
-      pos.set(id, { x: 0, y: (rings.size + 1) * RING_STEP + ++stray * 36 });
+    if (id === centerId || pos.has(id)) {
+      continue;
     }
+    const key = relOf.get(id) || '相关';
+    if (!groups.has(key)) {
+      groups.set(key, []);
+    }
+    groups.get(key)!.push(id);
+  }
+  const ordered = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+  const totalNodes = ordered.reduce((sum, [, ids]) => sum + ids.length, 0) || 1;
+  const GAP = (6 * Math.PI) / 180;
+  const sweep = (240 * Math.PI) / 180 - GAP * Math.max(0, ordered.length - 1);
+  let angle = (-30 * Math.PI) / 180; // 从右侧偏上开始,顺时针绕过底部到左侧偏上;顶部±60°锥区留给血缘链
+  for (const [, ids] of ordered) {
+    const span = sweep * (ids.length / totalNodes);
+    ids.forEach((id, k) => {
+      const a = angle + span * ((k + 0.5) / ids.length);
+      pos.set(id, { x: FOCUS_RING * Math.cos(a), y: FOCUS_RING * Math.sin(a) });
+    });
+    angle += span + GAP;
   }
   return pos;
 });
@@ -637,14 +640,30 @@ function buildOption() {
     tooltip: { show: false }, // 结构边的"A > B"提示没信息量,关掉
   }));
 
-  const showSemanticLabel = semanticEdges.length <= 40;
+  // 聚焦模式邻居按关系分扇区、边呈星形放射:关系名每组只标一次(中位边),
+  // 否则 20 条标签会在半径中点堆成一圈;组内其余边靠颜色+扇区位置表义。
+  const focusLabelEdgeIds = new Set<string>();
+  if (isFocus && semanticEdges.length > 12) {
+    const byLabel = new Map<string, typeof semanticEdges>();
+    for (const edge of semanticEdges) {
+      const key = formatEdgeType(edge.type, edge.name);
+      if (!byLabel.has(key)) {
+        byLabel.set(key, []);
+      }
+      byLabel.get(key)!.push(edge);
+    }
+    for (const edges of byLabel.values()) {
+      focusLabelEdgeIds.add(edges[Math.floor(edges.length / 2)].id);
+    }
+  }
+  const showSemanticLabel = semanticEdges.length <= (isFocus ? 12 : 40);
   const semantic = semanticEdges.map((edge) => ({
     source: edge.source,
     target: edge.target,
     value: formatEdgeType(edge.type, edge.name),
     lineStyle: { color: SEMANTIC_COLORS[edge.type] || '#94a3b8', width: 1.8, opacity: 0.85, curveness: 0.18 },
     label: {
-      show: showSemanticLabel,
+      show: showSemanticLabel || focusLabelEdgeIds.has(edge.id),
       formatter: formatEdgeType(edge.type, edge.name),
       color: SEMANTIC_COLORS[edge.type] || '#64748b',
     },
@@ -674,8 +693,9 @@ function buildOption() {
     ? []
     : pathResult.value.paths.flatMap((path) =>
         path.steps.map((step) => ({
-          source: step.source.id,
-          target: step.target.id,
+          // 箭头按边的真实业务方向画:reverse 时掉头(华为云支撑华为,箭头指向华为)。
+          source: step.direction === 'reverse' ? step.target.id : step.source.id,
+          target: step.direction === 'reverse' ? step.source.id : step.target.id,
           lineStyle: {
             color: SEMANTIC_COLORS[step.relation_type] || '#64748b',
             width: 2.2,

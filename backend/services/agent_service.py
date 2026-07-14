@@ -538,23 +538,23 @@ def _build_operator_context(
             a, b = intent["pair_ids"]
             result = analyzer.find_paths(a, b, k=2)
             if result.get("ok") and result.get("paths"):
+                def render_chain(steps: List[Dict[str, Any]]) -> str:
+                    # 按真实边方向渲染箭头:A -[支撑]-> B 或 A <-[支撑]- B(华为云支撑华为,不是反过来)。
+                    parts = []
+                    for s in steps:
+                        rel = s["relation_name"] or s["relation_type"]
+                        arrow = f"-[{rel}]->" if s.get("direction") != "reverse" else f"<-[{rel}]-"
+                        parts.append(f"{s['source']['name']} {arrow} ")
+                    return "".join(parts) + steps[-1]["target"]["name"] if steps else ""
+
                 extras["relation_paths"] = {
                     "source": result["source"]["name"],
                     "target": result["target"]["name"],
                     "paths": [
-                        {
-                            "length": p["length"],
-                            "chain": " → ".join(
-                                f"{s['source']['name']} -[{s['relation_name'] or s['relation_type']}]-"
-                                for s in p["steps"]
-                            )
-                            + f"> {p['steps'][-1]['target']['name']}"
-                            if p["steps"]
-                            else "",
-                        }
+                        {"length": p["length"], "chain": render_chain(p["steps"])}
                         for p in result["paths"]
                     ],
-                    "note": "由知识图谱最短路径算法得到的真实关系链路。",
+                    "note": "由知识图谱最短路径算法得到的真实关系链路;箭头方向即真实业务方向,A <-[支撑]- B 表示 B 支撑 A。",
                 }
         elif intent["intent"] == "影响" and intent.get("entity_ids"):
             center = intent["entity_ids"][0]
