@@ -184,6 +184,153 @@ textarea {
   background: transparent;
 }
 
+.decision-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.decision-form,
+.decision-result {
+  display: grid;
+  gap: 14px;
+}
+
+.decision-title {
+  padding: 0 0 12px;
+  border-bottom: 0;
+}
+
+.demo-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-questions .el-button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.constraint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.decision-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.decision-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.decision-summary h3,
+.decision-summary p {
+  margin: 0;
+}
+
+.decision-summary h3 {
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+.decision-summary p {
+  margin-top: 8px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.reason-chain {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.reason-chain span {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  text-align: center;
+}
+
+.candidate-table {
+  width: 100%;
+}
+
+.compact-list {
+  display: grid;
+  gap: 4px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.decision-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.decision-columns > div,
+.web-sources,
+.limitations {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.decision-columns h4,
+.web-sources h4,
+.limitations h4 {
+  margin: 0 0 10px;
+}
+
+.decision-columns ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.web-sources {
+  display: grid;
+  gap: 10px;
+}
+
+.web-sources a {
+  display: grid;
+  gap: 3px;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.web-sources span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.limitations p {
+  margin: 6px 0 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
 .layer-sidebar,
 .detail-panel,
 .agent-panel,

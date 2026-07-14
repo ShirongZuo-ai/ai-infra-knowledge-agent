@@ -144,6 +144,7 @@ export type AgentAnswerType =
   | string;
 
 export type AgentMode = 'rules' | 'deepseek';
+export type RetrievalMode = 'graph_only' | 'graph_web';
 
 export interface BusinessValueDimension {
   dimension_key: string;
@@ -226,6 +227,98 @@ export interface AgentHistoryEntry {
   // 乐观渲染:用户消息先上屏(result 为 null 表示等待中),回答到达后填充;失败时写 error。
   result: AgentPayload | null;
   error?: string;
+}
+
+export interface DecisionConstraints {
+  company_capabilities?: string[];
+  budget_level?: string;
+  risk_preference?: string;
+  time_horizon?: string;
+}
+
+export interface DecisionRequestPayload {
+  question: string;
+  scenario?: 'market_entry';
+  retrieval_mode?: RetrievalMode;
+  constraints?: DecisionConstraints;
+}
+
+export interface DecisionDimensionScore {
+  score: number | null;
+  level: 'high' | 'medium' | 'low' | 'unknown' | string;
+  basis: string;
+  evidence_ids: string[];
+  assessment_ids: string[];
+}
+
+export interface CandidateSegment {
+  id: string;
+  name: string;
+  layer: string;
+  segment: string;
+  node_l1?: string;
+  node_l2?: string;
+  node_l3?: string;
+  summary: string;
+  score: number;
+  rank_basis: string;
+  dimension_scores: Record<string, DecisionDimensionScore>;
+  assessment_ids: string[];
+  evidence_ids: string[];
+  strengths: string[];
+  risks: string[];
+}
+
+export interface WebSourceItem {
+  title: string;
+  url: string;
+  domain: string;
+  snippet: string;
+  published_at: string | null;
+  accessed_at: string;
+  query: string;
+}
+
+export interface DecisionRecommendation {
+  target_id?: string;
+  target_name?: string;
+  priority?: string;
+  score?: number;
+  summary?: string;
+  basis?: string;
+}
+
+export interface DecisionPayload {
+  question: string;
+  scenario: 'market_entry' | string;
+  retrieval_mode_requested: RetrievalMode;
+  retrieval_mode_used: RetrievalMode;
+  answer: string;
+  decision_summary: string;
+  industry_boundary: Record<string, unknown>;
+  candidate_segments: CandidateSegment[];
+  candidate_entities: GraphNode[];
+  relations: GraphEdge[];
+  evidence: EvidenceItem[];
+  web_sources: WebSourceItem[];
+  profit_pool: AssessmentItem[];
+  control_points: AssessmentItem[];
+  risk_factors: AssessmentItem[];
+  assumptions: string[];
+  recommendation: DecisionRecommendation;
+  next_actions: string[];
+  confidence: {
+    level: string;
+    score: number;
+    basis: string[];
+  };
+  limitations: string[];
+  trace: {
+    matched_entity_ids: string[];
+    matched_relation_ids: string[];
+    matched_evidence_ids: string[];
+    matched_assessment_ids: string[];
+  };
 }
 
 // ===== v3 主链路分组:层 → L1 → L2 → L3 → 叶子(产品/企业) =====

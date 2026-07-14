@@ -70,6 +70,9 @@
                   @select-node="selectNode"
                 />
               </el-tab-pane>
+              <el-tab-pane label="战略决策" name="decision">
+                <DecisionAnalysisPanel />
+              </el-tab-pane>
             </el-tabs>
           </el-card>
         </section>
@@ -109,6 +112,7 @@ import {
 import { onMounted, ref } from 'vue';
 
 import AgentFloatingChat from '@/components/AgentFloatingChat.vue';
+import DecisionAnalysisPanel from '@/components/DecisionAnalysisPanel.vue';
 import IndustryMap from '@/components/IndustryMap.vue';
 import IndustryTree from '@/components/IndustryTree.vue';
 import LayerSidebar from '@/components/LayerSidebar.vue';
