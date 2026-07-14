@@ -47,6 +47,7 @@ DECISION_WEIGHTS = {
 CAPABILITY_KEYWORDS = {
     "软件开发": ["软件", "平台", "调度", "系统", "应用", "服务"],
     "系统集成": ["集成", "服务器", "整机", "方案", "部署", "平台"],
+    "芯片设计": ["芯片", "GPU", "DCU", "CPU", "DPU", "HBM", "EDA", "加速"],
     "硬件制造": ["芯片", "服务器", "设备", "模块", "制造"],
     "渠道销售": ["客户", "服务", "解决方案", "渠道"],
     "运维服务": ["运维", "数据中心", "智算", "云算力", "平台"],
@@ -259,6 +260,13 @@ def _apply_new_entrant_adjustments(
         adjusted -= 15
     if any(term in text for term in ["软件", "调度", "平台", "集成", "解决方案"]) and capability_score is not None and capability_score >= 70:
         adjusted += 10
+    if constraints.get("risk_preference") == "aggressive" and capability_score is not None and capability_score >= 70:
+        adjusted += 8
+    if constraints.get("risk_preference") == "conservative":
+        for key in ["upstream_dependency_risk", "competition_risk"]:
+            risk_adjusted_score = dimensions[key]["score"]
+            if risk_adjusted_score is not None and risk_adjusted_score < 55:
+                adjusted -= 8
     return max(0, min(100, adjusted))
 
 

@@ -343,6 +343,53 @@ def convert_assessments(rows):
     return assessments
 
 
+def dedupe_edges(edges, warnings):
+    grouped = {}
+    duplicate_count = 0
+    for edge in edges:
+        key = (edge["source"], edge["target"], edge["type"])
+        existing = grouped.get(key)
+        if not existing:
+            grouped[key] = edge
+            continue
+        duplicate_count += 1
+        existing_evidence = set(existing.get("evidence_ids", []))
+        for evidence_id in edge.get("evidence_ids", []):
+            if evidence_id not in existing_evidence:
+                existing["evidence_ids"].append(evidence_id)
+                existing_evidence.add(evidence_id)
+        if len(edge.get("summary", "")) > len(existing.get("summary", "")):
+            existing["summary"] = edge["summary"]
+            existing["description"] = edge["description"]
+    if duplicate_count:
+        warnings.append(f"已合并 {duplicate_count} 条 source/target/type 完全相同的重复关系。")
+    return list(grouped.values())
+
+
+def dedupe_assessments(assessments, warnings):
+    grouped = {}
+    duplicate_count = 0
+    for assessment in assessments:
+        key = (
+            assessment["target_entity_id"],
+            assessment["type"],
+            assessment["summary"],
+        )
+        existing = grouped.get(key)
+        if not existing:
+            grouped[key] = assessment
+            continue
+        duplicate_count += 1
+        existing_evidence = set(existing.get("evidence_ids", []))
+        for evidence_id in assessment.get("evidence_ids", []):
+            if evidence_id not in existing_evidence:
+                existing["evidence_ids"].append(evidence_id)
+                existing_evidence.add(evidence_id)
+    if duplicate_count:
+        warnings.append(f"已合并 {duplicate_count} 条 target/type/summary 完全相同的重复分析判断。")
+    return list(grouped.values())
+
+
 def convert(args):
     warnings = []
 
@@ -390,6 +437,7 @@ def convert(args):
     dropped = len(edges) - len(kept_edges)
     if dropped:
         warnings.append(f"已过滤 {dropped} 条悬空边(端点实体不存在)。")
+    kept_edges = dedupe_edges(kept_edges, warnings)
 
     converted_assessments = convert_assessments(assessments)
     kept_assessments = [
@@ -399,6 +447,7 @@ def convert(args):
     dropped_assessments = len(converted_assessments) - len(kept_assessments)
     if dropped_assessments:
         warnings.append(f"已过滤 {dropped_assessments} 条 target_entity_id 不存在的分析判断。")
+    kept_assessments = dedupe_assessments(kept_assessments, warnings)
 
     graph = {
         "nodes": nodes,

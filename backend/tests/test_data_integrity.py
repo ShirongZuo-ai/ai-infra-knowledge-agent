@@ -60,6 +60,19 @@ class DataIntegrityTest(unittest.TestCase):
         ]
         self.assertEqual(missing, [])
 
+    def test_runtime_graph_has_no_duplicate_relation_or_assessment_semantics(self) -> None:
+        relation_keys = [
+            (edge.get("source"), edge.get("target"), edge.get("type"))
+            for edge in self.graph["edges"]
+        ]
+        assessment_keys = [
+            (item.get("target_entity_id"), item.get("type"), item.get("summary"))
+            for item in self.graph["assessments"]
+        ]
+
+        self.assertEqual(len(relation_keys), len(set(relation_keys)))
+        self.assertEqual(len(assessment_keys), len(set(assessment_keys)))
+
     def test_csv_to_graph_generation_is_repeatable(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             output = Path(tmpdir) / "graph.json"
