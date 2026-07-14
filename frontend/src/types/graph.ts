@@ -243,6 +243,37 @@ export interface TaxonomyGroup {
   nodeCount: number; // 该子树下实体总数(产品+企业)
 }
 
+// ===== NetworkX 链路查询(/api/analysis/path) =====
+export interface AnalysisNodeBrief {
+  id: string;
+  name: string;
+  type: string;
+  layer: string;
+  summary: string;
+}
+
+export interface PathStep {
+  source: AnalysisNodeBrief;
+  target: AnalysisNodeBrief;
+  relation_type: string;
+  relation_name: string;
+  summary: string;
+}
+
+export interface PathItem {
+  nodes: AnalysisNodeBrief[];
+  steps: PathStep[];
+  length: number;
+}
+
+export interface PathsPayload {
+  ok: boolean;
+  source: AnalysisNodeBrief;
+  target: AnalysisNodeBrief;
+  paths: PathItem[];
+  message?: string;
+}
+
 // ===== v3 产业地图:层 → L1 分区 → L2 卡片 → 实体(按类型分组) =====
 export interface MapL2Card {
   key: string;

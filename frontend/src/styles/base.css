@@ -1019,6 +1019,28 @@ textarea {
   font-weight: 500;
 }
 
+/* 链路查询(NetworkX):起终点选择行 */
+.path-query {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.path-query__select {
+  width: 210px;
+}
+
+.path-query__arrow {
+  color: var(--muted);
+}
+
+.path-query__message {
+  color: #b45309;
+  font-size: 12px;
+}
+
 /* 地图上可点击的环节名(L1/L2 → 选中该 IndustryNode 看环节画像) */
 .map-node-link {
   padding: 0;

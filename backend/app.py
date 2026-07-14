@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from backend.services.graph_loader import get_node_detail, load_graph
 from backend.services.agent_service import deepseek_agent_answer, rule_agent_answer
+from backend.services.graph_analysis import get_analyzer
 from backend.services.llm_client import LLMJSONParseError
 from backend.services.qa_service import answer_question
 from backend.services.search_service import search_graph
@@ -55,6 +56,19 @@ def node_detail(node_id: str) -> Dict[str, Any]:
 @app.get("/api/search")
 def search(q: str = Query(..., min_length=1)) -> Dict[str, Any]:
     return search_graph(load_graph(), q)
+
+
+@app.get("/api/analysis/path")
+def analysis_path(
+    source: str = Query(..., min_length=1),
+    target: str = Query(..., min_length=1),
+    k: int = Query(3, ge=1, le=5),
+) -> Dict[str, Any]:
+    """NetworkX 链路查询:两主体之间的关系路径(最短 + 备选),支持名称或 ID。"""
+    result = get_analyzer().find_paths(source, target, k=k)
+    if not result.get("ok"):
+        raise HTTPException(status_code=404, detail=result.get("error", "查询失败"))
+    return result
 
 
 @app.post("/api/ask")

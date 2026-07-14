@@ -5,6 +5,7 @@ import type {
   GraphPayload,
   HealthPayload,
   NodeDetailPayload,
+  PathsPayload,
   SearchPayload,
 } from '@/types/graph';
 
@@ -37,4 +38,10 @@ export function askAgent(question: string, mode = 'deepseek') {
     method: 'POST',
     body: JSON.stringify({ question, mode }),
   });
+}
+
+// NetworkX 链路查询:两主体之间的关系路径(最短 + 备选)。
+export function getAnalysisPath(source: string, target: string, k = 3) {
+  const params = new URLSearchParams({ source, target, k: String(k) });
+  return request<PathsPayload>(`/api/analysis/path?${params.toString()}`);
 }

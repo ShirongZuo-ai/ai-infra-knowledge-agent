@@ -3,14 +3,49 @@
     <div class="panel-title">
       <div>
         <span class="eyebrow">关系网络</span>
-        <h2>{{ focusTarget ? `聚焦：${focusTarget.name}` : '产业链主干' }}</h2>
+        <h2>
+          {{
+            pathResult
+              ? `链路：${pathResult.source.name} ⇢ ${pathResult.target.name}`
+              : focusTarget
+                ? `聚焦：${focusTarget.name}`
+                : '产业链主干'
+          }}
+        </h2>
       </div>
       <div class="network-panel__actions">
         <el-tag effect="plain" size="small">{{ viewNodeCount }} 节点 / {{ viewEdgeCount }} 连接</el-tag>
+
+        <el-button size="small" text type="primary" @click="pathFormOpen = !pathFormOpen">查链路</el-button>
         <el-button size="small" text type="primary" @click="resetTrunk">
-          {{ focusTarget ? '返回主干' : '收起全部' }}
+          {{ pathResult ? '清除链路' : focusTarget ? '返回主干' : '收起全部' }}
         </el-button>
       </div>
+    </div>
+
+    <!-- 链路查询:选两个主体,NetworkX 找出它们之间的关系链条 -->
+    <div v-if="pathFormOpen" class="path-query">
+      <el-select
+        v-model="pathSource"
+        filterable
+        placeholder="起点(企业/产品/技术)"
+        size="small"
+        class="path-query__select"
+      >
+        <el-option v-for="opt in entityOptions" :key="opt.id" :label="opt.name" :value="opt.id" />
+      </el-select>
+      <span class="path-query__arrow">⇢</span>
+      <el-select
+        v-model="pathTarget"
+        filterable
+        placeholder="终点"
+        size="small"
+        class="path-query__select"
+      >
+        <el-option v-for="opt in entityOptions" :key="opt.id" :label="opt.name" :value="opt.id" />
+      </el-select>
+      <el-button size="small" type="primary" :loading="pathLoading" @click="runPathQuery">查询</el-button>
+      <span v-if="pathMessage" class="path-query__message">{{ pathMessage }}</span>
     </div>
 
     <div ref="chartRef" class="network-chart" />
@@ -21,7 +56,8 @@
 import * as echarts from 'echarts';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-import type { GraphNode, GraphPayload } from '@/types/graph';
+import { getAnalysisPath } from '@/api/graph';
+import type { GraphNode, GraphPayload, PathsPayload } from '@/types/graph';
 import { formatEdgeType, normalizeLayer } from '@/utils/format';
 
 const props = defineProps<{
@@ -239,6 +275,49 @@ const expandedIds = ref<Set<string>>(new Set());
 const forceExplore = ref(false);
 let internalSelect = false;
 
+// ===== NetworkX 链路查询 / 关键枢纽 =====
+const pathFormOpen = ref(false);
+const pathSource = ref('');
+const pathTarget = ref('');
+const pathLoading = ref(false);
+const pathMessage = ref('');
+const pathResult = ref<PathsPayload | null>(null);
+
+// 链路查询候选:全部业务实体(按类型再按名称排序,搜索框可过滤)。
+const entityOptions = computed(() =>
+  props.graph.nodes
+    .filter((node) => ENTITY_TYPES.has(node.type))
+    .sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name, 'zh-CN')),
+);
+
+async function runPathQuery() {
+  if (!pathSource.value || !pathTarget.value) {
+    pathMessage.value = '起点和终点都要选';
+    return;
+  }
+  if (pathSource.value === pathTarget.value) {
+    pathMessage.value = '起点和终点不能相同';
+    return;
+  }
+  pathLoading.value = true;
+  pathMessage.value = '';
+  try {
+    const payload = await getAnalysisPath(pathSource.value, pathTarget.value);
+    if (!payload.paths.length) {
+      pathMessage.value = payload.message || '两个主体在图谱中不连通';
+      pathResult.value = null;
+    } else {
+      pathResult.value = payload;
+      forceExplore.value = false;
+      pendingFrame = 'visible';
+    }
+  } catch (error) {
+    pathMessage.value = error instanceof Error ? error.message : '查询失败';
+  } finally {
+    pathLoading.value = false;
+  }
+}
+
 watch(
   backbone,
   (bb) => {
@@ -250,18 +329,35 @@ watch(
 );
 
 const focusTarget = computed<GraphNode | null>(() => {
-  if (forceExplore.value) {
+  if (forceExplore.value || pathResult.value) {
     return null;
   }
   const node = backbone.value.byId.get(props.selectedNodeId);
   return node && ENTITY_TYPES.has(node.type) ? node : null;
 });
 
-// 当前可见子图:聚焦(血缘链+关系对象) 或 浏览(主干+已展开分支)。
+// 当前可见子图:链路(NetworkX路径) / 聚焦(血缘链+关系对象) / 浏览(主干+已展开分支)。
 const view = computed(() => {
   const { byId, children, parent } = backbone.value;
   const target = focusTarget.value;
   const visible = new Set<string>();
+
+  // 链路模式:只显示路径上的节点,连线由 buildOption 按 steps 单独绘制。
+  if (pathResult.value) {
+    for (const path of pathResult.value.paths) {
+      for (const node of path.nodes) {
+        visible.add(node.id);
+      }
+    }
+    return {
+      byId,
+      visible,
+      structuralLinks: [] as { source: string; target: string }[],
+      semanticEdges: [] as GraphPayload['edges'],
+      isFocus: false,
+      isPath: true,
+    };
+  }
 
   if (target) {
     visible.add(target.id);
@@ -321,21 +417,42 @@ const view = computed(() => {
     (edge) => !STRUCTURAL.has(edge.type) && visible.has(edge.source) && visible.has(edge.target),
   );
 
-  return { byId, visible, structuralLinks, semanticEdges, isFocus: !!target };
+  return { byId, visible, structuralLinks, semanticEdges, isFocus: !!target, isPath: false };
 });
 
 const viewNodeCount = computed(() => [...view.value.visible].filter((id) => !isLayer(id)).length);
-const viewEdgeCount = computed(
-  () =>
+const viewEdgeCount = computed(() => {
+  if (pathResult.value) {
+    return pathResult.value.paths.reduce((total, path) => total + path.steps.length, 0);
+  }
+  return (
     view.value.structuralLinks.length +
     view.value.semanticEdges.length +
-    (view.value.isFocus ? 0 : l1EdgeSummary.value.length),
-);
+    (view.value.isFocus ? 0 : l1EdgeSummary.value.length)
+  );
+});
 
-// 节点坐标:浏览模式用"永久家坐标";聚焦模式用以焦点为中心的同心环。
+// 链路视图布局:每条路径一行,自左向右;同一节点出现在多条路径时取首个位置。
+const PATH_DX = 460;
+const PATH_DY = 340;
+
+// 节点坐标:链路模式按行排;聚焦模式同心环;浏览模式用"永久家坐标"。
 const positions = computed(() => {
   const { children } = backbone.value;
   const { visible, isFocus } = view.value;
+
+  if (pathResult.value) {
+    const pos = new Map<string, { x: number; y: number }>();
+    pathResult.value.paths.forEach((path, row) => {
+      path.nodes.forEach((node, index) => {
+        if (!pos.has(node.id)) {
+          pos.set(node.id, { x: index * PATH_DX, y: row * PATH_DY });
+        }
+      });
+    });
+    return pos;
+  }
+
   if (!isFocus) {
     return homes.value;
   }
@@ -445,7 +562,7 @@ function nodeName(id: string) {
 }
 
 function buildOption() {
-  const { byId, visible, structuralLinks, semanticEdges, isFocus } = view.value;
+  const { byId, visible, structuralLinks, semanticEdges, isFocus, isPath } = view.value;
   const { children } = backbone.value;
   const pos = positions.value;
 
@@ -454,12 +571,13 @@ function buildOption() {
   const nodes: Record<string, unknown>[] = [...visible].map((id) => {
     const style = styleFor(id);
     const childCount = children.get(id)?.length ?? 0;
-    const collapsible = !isFocus && !isLayer(id) && childCount > 0 && !expandedIds.value.has(id);
+    const collapsible = !isFocus && !isPath && !isLayer(id) && childCount > 0 && !expandedIds.value.has(id);
     const isSelected = id === props.selectedNodeId;
     const point = pos.get(id) || { x: 0, y: 0 };
     // L1 以下的展开子级:语义缩放,拉远时只留圆点不显字(文字是固定像素,拉远会压到邻居)。
+    // 链路模式节点少,标签恒显。
     const p = parent.get(id);
-    const deep = !isFocus && !isLayer(id) && p !== undefined && !isLayer(p);
+    const deep = !isFocus && !isPath && !isLayer(id) && p !== undefined && !isLayer(p);
     return {
       id,
       name: collapsible ? `${nodeName(id)}  +${childCount}` : nodeName(id),
@@ -533,22 +651,45 @@ function buildOption() {
   }));
 
   // 浏览模式:把实体间关系聚合到 L1 环节层面,画成跨列灰弧,展示"哪些环节之间关系密"。
-  const aggregated = isFocus
+  const aggregated =
+    isFocus || isPath
+      ? []
+      : l1EdgeSummary.value
+          .filter((e) => visible.has(e.source) && visible.has(e.target))
+          .map((e) => ({
+            source: e.source,
+            target: e.target,
+            lineStyle: {
+              color: '#94a3b8',
+              width: Math.min(0.8 + Math.log2(e.count + 1) * 0.7, 3),
+              opacity: 0.18,
+              curveness: 0.32,
+            },
+            label: { show: false },
+            tooltip: { formatter: `${nodeName(e.source)} → ${nodeName(e.target)}：${e.count} 条关系` },
+          }));
+
+  // 链路模式:按 NetworkX 返回的 steps 画边,带关系名。
+  const pathLinks = !pathResult.value
     ? []
-    : l1EdgeSummary.value
-        .filter((e) => visible.has(e.source) && visible.has(e.target))
-        .map((e) => ({
-          source: e.source,
-          target: e.target,
+    : pathResult.value.paths.flatMap((path) =>
+        path.steps.map((step) => ({
+          source: step.source.id,
+          target: step.target.id,
           lineStyle: {
-            color: '#94a3b8',
-            width: Math.min(0.8 + Math.log2(e.count + 1) * 0.7, 3),
-            opacity: 0.18,
-            curveness: 0.32,
+            color: SEMANTIC_COLORS[step.relation_type] || '#64748b',
+            width: 2.2,
+            opacity: 0.9,
+            curveness: 0,
           },
-          label: { show: false },
-          tooltip: { formatter: `${nodeName(e.source)} → ${nodeName(e.target)}：${e.count} 条关系` },
-        }));
+          label: {
+            show: true,
+            formatter: formatEdgeType(step.relation_type, step.relation_name),
+            color: SEMANTIC_COLORS[step.relation_type] || '#64748b',
+          },
+          tooltip: { formatter: step.summary || formatEdgeType(step.relation_type, step.relation_name) },
+        })),
+      );
 
   return {
     tooltip: {
@@ -568,7 +709,7 @@ function buildOption() {
         nodeScaleRatio: 1, // 节点随缩放等比缩放,几何关系恒定
         draggable: false,
         data: nodes,
-        links: [...aggregated, ...structural, ...semantic],
+        links: isPath ? pathLinks : [...aggregated, ...structural, ...semantic],
         zoom: 1,
         center: [(WORLD.x0 + WORLD.x1) / 2, (WORLD.y0 + WORLD.y1) / 2] as [number, number],
         label: { color: '#0f172a', position: 'right' },
@@ -694,6 +835,8 @@ function exploreToggle(id: string) {
 }
 
 function resetTrunk() {
+  pathResult.value = null;
+  pathMessage.value = '';
   forceExplore.value = true;
   expandedIds.value = new Set(backbone.value.layerIds);
   pendingFrame = 'visible';
@@ -722,6 +865,11 @@ function renderChart() {
         return;
       }
       internalSelect = true;
+      // 链路模式:点节点只同步画像,不切换视图(链条保持在屏上)。
+      if (pathResult.value) {
+        emit('selectNode', id);
+        return;
+      }
       if (node.type === 'IndustryNode') {
         const fromFocus = !!focusTarget.value;
         forceExplore.value = true;
@@ -799,6 +947,7 @@ watch(
     if (!node) {
       return;
     }
+    pathResult.value = null; // 外部导航(侧边栏/搜索)退出链路模式
     if (node.type === 'IndustryNode') {
       forceExplore.value = true;
       const next = new Set(backbone.value.layerIds);
@@ -818,7 +967,15 @@ watch(
 );
 
 watch(
-  () => [props.active, props.selectedNodeId, props.graph, expandedIds.value, forceExplore.value] as const,
+  () =>
+    [
+      props.active,
+      props.selectedNodeId,
+      props.graph,
+      expandedIds.value,
+      forceExplore.value,
+      pathResult.value,
+    ] as const,
   async () => {
     await nextTick();
     renderChart();
