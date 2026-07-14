@@ -5,11 +5,13 @@
         <span class="eyebrow">关系网络</span>
         <h2>
           {{
-            pathResult
-              ? `链路：${pathResult.source.name} ⇢ ${pathResult.target.name}`
-              : focusTarget
-                ? `聚焦：${focusTarget.name}`
-                : '产业链主干'
+            reachResult
+              ? `影响范围：${reachResult.center.name}`
+              : pathResult
+                ? `链路：${pathResult.source.name} ⇢ ${pathResult.target.name}`
+                : focusTarget
+                  ? `聚焦：${focusTarget.name}`
+                  : '产业链主干'
           }}
         </h2>
       </div>
@@ -18,7 +20,7 @@
 
         <el-button size="small" text type="primary" @click="pathFormOpen = !pathFormOpen">查链路</el-button>
         <el-button size="small" text type="primary" @click="resetTrunk">
-          {{ pathResult ? '清除链路' : focusTarget ? '返回主干' : '收起全部' }}
+          {{ pathResult ? '清除链路' : reachResult || focusTarget ? '返回主干' : '收起全部' }}
         </el-button>
       </div>
     </div>
@@ -56,8 +58,8 @@
 import * as echarts from 'echarts';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-import { getAnalysisPath } from '@/api/graph';
-import type { GraphNode, GraphPayload, PathsPayload } from '@/types/graph';
+import { getAnalysisPath, getAnalysisReach } from '@/api/graph';
+import type { AnalysisNodeBrief, GraphNode, GraphPayload, PathsPayload, ReachItem } from '@/types/graph';
 import { formatEdgeType, normalizeLayer } from '@/utils/format';
 
 const props = defineProps<{
@@ -121,9 +123,8 @@ const DEEP_LABEL_PPW = 0.5;
 const HEADER_Y = -320; // 列标题高度
 // 世界边界:两个隐形锚点撑住坐标系,保证 zoom=1 的基准比例永远一致。
 const WORLD = { x0: -350, y0: -500, x1: 8200, y1: 3200 };
-// 聚焦模式:血缘链行距(纵向,压缩防止拉太高)与邻居环半径(放大给标签留位)。
-const FOCUS_CHAIN_DY = 260;
-const FOCUS_RING = 520;
+// 聚焦模式的同心环半径(要装得下左右两侧的标签文字)。
+const RING_STEP = 300;
 
 // ===== 从真实骨架边构建"主干树":层级 → L1 → L2 → L3 → 产品 → 企业 =====
 const backbone = computed(() => {
@@ -309,6 +310,7 @@ async function runPathQuery() {
       pathResult.value = null;
     } else {
       pathResult.value = payload;
+      reachResult.value = null;
       forceExplore.value = false;
       pendingFrame = 'visible';
     }
@@ -318,6 +320,35 @@ async function runPathQuery() {
     pathLoading.value = false;
   }
 }
+
+// ===== 影响范围模式(问答联动/程序调用):中心+上下游多跳波及 =====
+const reachResult = ref<{ center: AnalysisNodeBrief; up: ReachItem[][]; down: ReachItem[][] } | null>(null);
+
+// 问答气泡「在图谱中查看」调用:画出某实体的波及图。
+async function showImpact(nodeId: string) {
+  try {
+    const [down, up] = await Promise.all([
+      getAnalysisReach(nodeId, 'downstream', 3),
+      getAnalysisReach(nodeId, 'upstream', 3),
+    ]);
+    reachResult.value = { center: down.node, up: up.levels, down: down.levels };
+    pathResult.value = null;
+    pendingFrame = 'visible';
+  } catch {
+    reachResult.value = null;
+  }
+}
+
+// 问答气泡「在图谱中查看」调用:画出两主体的关系链路。
+async function showPath(sourceId: string, targetId: string) {
+  pathFormOpen.value = true;
+  pathSource.value = sourceId;
+  pathTarget.value = targetId;
+  reachResult.value = null;
+  await runPathQuery();
+}
+
+defineExpose({ showImpact, showPath });
 
 watch(
   backbone,
@@ -330,7 +361,7 @@ watch(
 );
 
 const focusTarget = computed<GraphNode | null>(() => {
-  if (forceExplore.value || pathResult.value) {
+  if (forceExplore.value || pathResult.value || reachResult.value) {
     return null;
   }
   const node = backbone.value.byId.get(props.selectedNodeId);
@@ -342,6 +373,26 @@ const view = computed(() => {
   const { byId, children, parent } = backbone.value;
   const target = focusTarget.value;
   const visible = new Set<string>();
+
+  // 影响范围模式:中心 + 上下游各级节点,连线由 buildOption 按追溯边单独绘制。
+  if (reachResult.value) {
+    visible.add(reachResult.value.center.id);
+    for (const levels of [reachResult.value.up, reachResult.value.down]) {
+      for (const level of levels) {
+        for (const item of level) {
+          visible.add(item.id);
+        }
+      }
+    }
+    return {
+      byId,
+      visible,
+      structuralLinks: [] as { source: string; target: string }[],
+      semanticEdges: [] as GraphPayload['edges'],
+      isFocus: false,
+      isPath: true, // 复用链路模式的渲染开关(标签恒显/无+N/无聚合弧)
+    };
+  }
 
   // 链路模式:只显示路径上的节点,连线由 buildOption 按 steps 单独绘制。
   if (pathResult.value) {
@@ -414,14 +465,8 @@ const view = computed(() => {
       }
     }
   }
-  // 聚焦模式只画"与中心相连"的关系边:邻居之间的边(戴尔-联想竞争等)会把星形图搅成毛线球,
-  // 想看邻居的关系点它换焦点即可。浏览模式维持原逻辑。
   const semanticEdges = props.graph.edges.filter(
-    (edge) =>
-      !STRUCTURAL.has(edge.type) &&
-      visible.has(edge.source) &&
-      visible.has(edge.target) &&
-      (!target || edge.source === target.id || edge.target === target.id),
+    (edge) => !STRUCTURAL.has(edge.type) && visible.has(edge.source) && visible.has(edge.target),
   );
 
   return { byId, visible, structuralLinks, semanticEdges, isFocus: !!target, isPath: false };
@@ -429,6 +474,10 @@ const view = computed(() => {
 
 const viewNodeCount = computed(() => [...view.value.visible].filter((id) => !isLayer(id)).length);
 const viewEdgeCount = computed(() => {
+  if (reachResult.value) {
+    const count = (levels: ReachItem[][]) => levels.reduce((total, level) => total + level.length, 0);
+    return count(reachResult.value.up) + count(reachResult.value.down);
+  }
   if (pathResult.value) {
     return pathResult.value.paths.reduce((total, path) => total + path.steps.length, 0);
   }
@@ -442,11 +491,34 @@ const viewEdgeCount = computed(() => {
 // 链路视图布局:每条路径一行,自左向右;同一节点出现在多条路径时取首个位置。
 const PATH_DX = 460;
 const PATH_DY = 340;
+// 影响范围布局:中心居中,上游各级向左、下游各级向右,级内纵向排开。
+const REACH_DX = 520;
+const REACH_DY = 130;
 
 // 节点坐标:链路模式按行排;聚焦模式同心环;浏览模式用"永久家坐标"。
 const positions = computed(() => {
   const { children } = backbone.value;
   const { visible, isFocus } = view.value;
+
+  if (reachResult.value) {
+    const pos = new Map<string, { x: number; y: number }>();
+    pos.set(reachResult.value.center.id, { x: 0, y: 0 });
+    const place = (levels: ReachItem[][], sign: 1 | -1) => {
+      levels.forEach((level, levelIndex) => {
+        level.forEach((item, i) => {
+          if (!pos.has(item.id)) {
+            pos.set(item.id, {
+              x: sign * (levelIndex + 1) * REACH_DX,
+              y: (i - (level.length - 1) / 2) * REACH_DY,
+            });
+          }
+        });
+      });
+    };
+    place(reachResult.value.down, 1);
+    place(reachResult.value.up, -1);
+    return pos;
+  }
 
   if (pathResult.value) {
     const pos = new Map<string, { x: number; y: number }>();
@@ -464,61 +536,65 @@ const positions = computed(() => {
     return homes.value;
   }
 
-  // ===== 聚焦布局:血缘链垂直向上,邻居按"与中心的关系"分扇区(位置即语义) =====
   const pos = new Map<string, { x: number; y: number }>();
   const centerId = props.selectedNodeId;
-  pos.set(centerId, { x: 0, y: 0 });
-
-  // 血缘链(所在环节层层向上)固定在正上方一列。
-  let cur: string | undefined = backbone.value.parent.get(centerId);
-  let up = 1;
-  while (cur && !isLayer(cur) && visible.has(cur)) {
-    pos.set(cur, { x: 0, y: -up * FOCUS_CHAIN_DY });
-    cur = backbone.value.parent.get(cur);
-    up += 1;
+  const adjacency = new Map<string, Set<string>>();
+  const link = (a: string, b: string) => {
+    if (!adjacency.has(a)) {
+      adjacency.set(a, new Set());
+    }
+    adjacency.get(a)!.add(b);
+  };
+  for (const [p, cs] of children) {
+    if (!visible.has(p)) {
+      continue;
+    }
+    for (const c of cs) {
+      if (visible.has(c)) {
+        link(p, c);
+        link(c, p);
+      }
+    }
   }
-
-  // 每个邻居与中心的关系名(多条边取第一条业务边);中心的结构子级归"生产/提供"。
-  const relOf = new Map<string, string>();
   for (const edge of props.graph.edges) {
-    if (STRUCTURAL.has(edge.type)) {
-      continue;
-    }
-    const other = edge.source === centerId ? edge.target : edge.target === centerId ? edge.source : '';
-    if (other && visible.has(other) && !relOf.has(other)) {
-      relOf.set(other, formatEdgeType(edge.type, edge.name));
+    if (!STRUCTURAL.has(edge.type) && visible.has(edge.source) && visible.has(edge.target)) {
+      link(edge.source, edge.target);
+      link(edge.target, edge.source);
     }
   }
-  for (const child of children.get(centerId) || []) {
-    if (visible.has(child) && !relOf.has(child)) {
-      relOf.set(child, '生产/提供');
+  const depth = new Map<string, number>([[centerId, 0]]);
+  const rings = new Map<number, string[]>();
+  const queue = [centerId];
+  let i = 0;
+  while (i < queue.length) {
+    const id = queue[i++];
+    const d = depth.get(id)!;
+    if (d > 0) {
+      if (!rings.has(d)) {
+        rings.set(d, []);
+      }
+      rings.get(d)!.push(id);
+    }
+    for (const next of adjacency.get(id) || []) {
+      if (!depth.has(next)) {
+        depth.set(next, d + 1);
+        queue.push(next);
+      }
     }
   }
-
-  // 分组 → 扇区:顶部约80°留给血缘链,其余约280°按组内节点数分配,同组相邻。
-  const groups = new Map<string, string[]>();
-  for (const id of visible) {
-    if (id === centerId || pos.has(id)) {
-      continue;
-    }
-    const key = relOf.get(id) || '相关';
-    if (!groups.has(key)) {
-      groups.set(key, []);
-    }
-    groups.get(key)!.push(id);
-  }
-  const ordered = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
-  const totalNodes = ordered.reduce((sum, [, ids]) => sum + ids.length, 0) || 1;
-  const GAP = (6 * Math.PI) / 180;
-  const sweep = (240 * Math.PI) / 180 - GAP * Math.max(0, ordered.length - 1);
-  let angle = (-30 * Math.PI) / 180; // 从右侧偏上开始,顺时针绕过底部到左侧偏上;顶部±60°锥区留给血缘链
-  for (const [, ids] of ordered) {
-    const span = sweep * (ids.length / totalNodes);
+  pos.set(centerId, { x: 0, y: 0 });
+  for (const [d, ids] of rings) {
+    const step = (2 * Math.PI) / Math.max(1, ids.length);
     ids.forEach((id, k) => {
-      const a = angle + span * ((k + 0.5) / ids.length);
-      pos.set(id, { x: FOCUS_RING * Math.cos(a), y: FOCUS_RING * Math.sin(a) });
+      const angle = -Math.PI / 2 + k * step;
+      pos.set(id, { x: d * RING_STEP * Math.cos(angle), y: d * RING_STEP * Math.sin(angle) });
     });
-    angle += span + GAP;
+  }
+  let stray = 0;
+  for (const id of visible) {
+    if (!pos.has(id)) {
+      pos.set(id, { x: 0, y: (rings.size + 1) * RING_STEP + ++stray * 36 });
+    }
   }
   return pos;
 });
@@ -640,30 +716,14 @@ function buildOption() {
     tooltip: { show: false }, // 结构边的"A > B"提示没信息量,关掉
   }));
 
-  // 聚焦模式邻居按关系分扇区、边呈星形放射:关系名每组只标一次(中位边),
-  // 否则 20 条标签会在半径中点堆成一圈;组内其余边靠颜色+扇区位置表义。
-  const focusLabelEdgeIds = new Set<string>();
-  if (isFocus && semanticEdges.length > 12) {
-    const byLabel = new Map<string, typeof semanticEdges>();
-    for (const edge of semanticEdges) {
-      const key = formatEdgeType(edge.type, edge.name);
-      if (!byLabel.has(key)) {
-        byLabel.set(key, []);
-      }
-      byLabel.get(key)!.push(edge);
-    }
-    for (const edges of byLabel.values()) {
-      focusLabelEdgeIds.add(edges[Math.floor(edges.length / 2)].id);
-    }
-  }
-  const showSemanticLabel = semanticEdges.length <= (isFocus ? 12 : 40);
+  const showSemanticLabel = semanticEdges.length <= 40;
   const semantic = semanticEdges.map((edge) => ({
     source: edge.source,
     target: edge.target,
     value: formatEdgeType(edge.type, edge.name),
     lineStyle: { color: SEMANTIC_COLORS[edge.type] || '#94a3b8', width: 1.8, opacity: 0.85, curveness: 0.18 },
     label: {
-      show: showSemanticLabel || focusLabelEdgeIds.has(edge.id),
+      show: showSemanticLabel,
       formatter: formatEdgeType(edge.type, edge.name),
       color: SEMANTIC_COLORS[edge.type] || '#64748b',
     },
@@ -711,6 +771,29 @@ function buildOption() {
         })),
       );
 
+  // 影响范围模式:上游边 item→via(业务流向中心),下游边 via→item(中心流向下游)。
+  const reachLinks = !reachResult.value
+    ? []
+    : (['down', 'up'] as const).flatMap((direction) =>
+        reachResult.value![direction].flatMap((level) =>
+          level.map((item) => ({
+            source: direction === 'down' ? item.via_id : item.id,
+            target: direction === 'down' ? item.id : item.via_id,
+            lineStyle: {
+              color: SEMANTIC_COLORS[item.relation_type] || '#64748b',
+              width: 1.8,
+              opacity: 0.85,
+              curveness: 0.08,
+            },
+            label: {
+              show: true,
+              formatter: formatEdgeType(item.relation_type, item.relation_name),
+              color: SEMANTIC_COLORS[item.relation_type] || '#64748b',
+            },
+          })),
+        ),
+      );
+
   return {
     tooltip: {
       trigger: 'item',
@@ -729,7 +812,7 @@ function buildOption() {
         nodeScaleRatio: 1, // 节点随缩放等比缩放,几何关系恒定
         draggable: false,
         data: nodes,
-        links: isPath ? pathLinks : [...aggregated, ...structural, ...semantic],
+        links: reachResult.value ? reachLinks : isPath ? pathLinks : [...aggregated, ...structural, ...semantic],
         zoom: 1,
         center: [(WORLD.x0 + WORLD.x1) / 2, (WORLD.y0 + WORLD.y1) / 2] as [number, number],
         label: { color: '#0f172a', position: 'right' },
@@ -856,6 +939,7 @@ function exploreToggle(id: string) {
 
 function resetTrunk() {
   pathResult.value = null;
+  reachResult.value = null;
   pathMessage.value = '';
   forceExplore.value = true;
   expandedIds.value = new Set(backbone.value.layerIds);
@@ -885,8 +969,8 @@ function renderChart() {
         return;
       }
       internalSelect = true;
-      // 链路模式:点节点只同步画像,不切换视图(链条保持在屏上)。
-      if (pathResult.value) {
+      // 链路/影响范围模式:点节点只同步画像,不切换视图(图保持在屏上)。
+      if (pathResult.value || reachResult.value) {
         emit('selectNode', id);
         return;
       }
@@ -915,7 +999,8 @@ function renderChart() {
         }
       } else {
         forceExplore.value = false; // 点实体 = 聚焦
-        pendingFrame = 'visible';
+        // 只以被点实体定镜头；完整上溯链仍保留，但不参与自动缩放，避免关系环被压得过小。
+        pendingFrame = [id];
       }
       emit('selectNode', id);
     });
@@ -967,7 +1052,8 @@ watch(
     if (!node) {
       return;
     }
-    pathResult.value = null; // 外部导航(侧边栏/搜索)退出链路模式
+    pathResult.value = null; // 外部导航(侧边栏/搜索)退出链路/影响范围模式
+    reachResult.value = null;
     if (node.type === 'IndustryNode') {
       forceExplore.value = true;
       const next = new Set(backbone.value.layerIds);
@@ -981,7 +1067,8 @@ watch(
       pendingFrame = p && !isLayer(p) ? [p, ...(backbone.value.children.get(p) || [])] : [id];
     } else {
       forceExplore.value = false;
-      pendingFrame = 'visible';
+      // 搜索、侧栏或问答选中实体时也使用近景，与图内点击保持一致。
+      pendingFrame = [id];
     }
   },
 );
@@ -995,6 +1082,7 @@ watch(
       expandedIds.value,
       forceExplore.value,
       pathResult.value,
+      reachResult.value,
     ] as const,
   async () => {
     await nextTick();

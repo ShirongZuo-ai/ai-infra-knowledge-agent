@@ -6,6 +6,7 @@ import type {
   HealthPayload,
   NodeDetailPayload,
   PathsPayload,
+  ReachPayload,
   SearchPayload,
 } from '@/types/graph';
 
@@ -44,4 +45,10 @@ export function askAgent(question: string, mode = 'deepseek') {
 export function getAnalysisPath(source: string, target: string, k = 3) {
   const params = new URLSearchParams({ source, target, k: String(k) });
   return request<PathsPayload>(`/api/analysis/path?${params.toString()}`);
+}
+
+// 上下游影响范围:沿业务流多跳追溯(问答联动图谱)。
+export function getAnalysisReach(node: string, direction: 'upstream' | 'downstream', depth = 3) {
+  const params = new URLSearchParams({ node, direction, depth: String(depth) });
+  return request<ReachPayload>(`/api/analysis/reach?${params.toString()}`);
 }

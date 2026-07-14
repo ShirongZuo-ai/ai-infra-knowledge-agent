@@ -71,6 +71,19 @@ def analysis_path(
     return result
 
 
+@app.get("/api/analysis/reach")
+def analysis_reach(
+    node: str = Query(..., min_length=1),
+    direction: str = Query("downstream", pattern="^(upstream|downstream)$"),
+    depth: int = Query(3, ge=1, le=5),
+) -> Dict[str, Any]:
+    """沿业务流(供给/生产/服务/支撑)做上下游多跳追溯(问答联动图谱用)。"""
+    result = get_analyzer().trace(node, direction=direction, depth=depth)
+    if not result.get("ok"):
+        raise HTTPException(status_code=404, detail=result.get("error", "查询失败"))
+    return result
+
+
 @app.post("/api/ask")
 def ask(request: AskRequest) -> Dict[str, Any]:
     if not request.question.strip():

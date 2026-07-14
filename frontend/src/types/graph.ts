@@ -203,6 +203,10 @@ export interface AgentPayload {
   cooperation_value?: AssessmentItem[];
   risks: AssessmentItem[];
   business_value?: BusinessValuePayload | null;
+  // v2 问答管道:LLM 意图识别结果,前端据此提供"在图谱中查看"联动。
+  intent?: { intent: string; entity_ids: string[]; pair_ids: string[] };
+  impact_scope?: unknown;
+  relation_paths?: unknown;
   analysis_dimensions?: {
     positioning: boolean;
     upstream_downstream: boolean;
@@ -266,6 +270,21 @@ export interface PathItem {
   nodes: AnalysisNodeBrief[];
   steps: PathStep[];
   length: number;
+}
+
+export interface ReachItem extends AnalysisNodeBrief {
+  via: string;
+  via_id: string;
+  relation_type: string;
+  relation_name: string;
+}
+
+export interface ReachPayload {
+  ok: boolean;
+  node: AnalysisNodeBrief;
+  direction: 'upstream' | 'downstream';
+  levels: ReachItem[][];
+  total: number;
 }
 
 export interface PathsPayload {
