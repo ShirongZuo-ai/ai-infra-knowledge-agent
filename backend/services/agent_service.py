@@ -1200,6 +1200,9 @@ def _segment_nodes_for_entities(
         if node.get("type") in {"IndustrySegment", "IndustryNode"}
         and (
             node.get("name") in segment_names
+            or node.get("segment") in segment_names
+            or node.get("node_l2") in segment_names
+            or node.get("node_l3") in segment_names
             or node.get("id") in segment_names
         )
     ]

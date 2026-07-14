@@ -122,13 +122,20 @@ def _segment_nodes_for_entities(
     graph: Dict[str, List[Dict[str, Any]]],
     nodes: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    segment_names = {node.get("segment") for node in nodes if node.get("segment")}
+    segment_names = set()
+    for node in nodes:
+        for key in ["node_l3", "segment", "node_l2"]:
+            value = node.get(key)
+            if value:
+                segment_names.add(value)
     return [
         node for node in graph.get("nodes", [])
-        if node.get("type") == "IndustrySegment"
+        if node.get("type") in {"IndustrySegment", "IndustryNode"}
         and (
             node.get("name") in segment_names
             or node.get("segment") in segment_names
+            or node.get("node_l2") in segment_names
+            or node.get("node_l3") in segment_names
             or node.get("id") in segment_names
         )
     ]

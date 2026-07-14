@@ -32802,48 +32802,6 @@
       ]
     },
     {
-      "id": "assess_195",
-      "assessment_id": "assess_195",
-      "target_entity_id": "company_kingsoft_cloud",
-      "type": "控制点强度",
-      "assessment_type": "控制点强度",
-      "value_level": "中",
-      "score": 3,
-      "summary": "金山云在云算力环节控制点强度中等，是中小云厂商代表",
-      "basis": "从市场地位和竞争格局两个维度看：（1）市场地位：2025信创云厂商排名第12；（2）竞争格局：面临头部云厂商竞争压力；（3）差异化：聚焦垂直行业和信创市场。综合判断：控制点强度中。",
-      "evidence_ids": [
-        "ev_043"
-      ]
-    },
-    {
-      "id": "assess_196",
-      "assessment_id": "assess_196",
-      "target_entity_id": "company_kingsoft_cloud",
-      "type": "合作价值",
-      "assessment_type": "合作价值",
-      "value_level": "中",
-      "score": 3,
-      "summary": "金山云是中小云厂商中重要的合作伙伴选择",
-      "basis": "从产业位置、客户覆盖和技术能力两个维度看：（1）产业位置：中小云厂商代表；（2）客户覆盖：游戏、视频、办公等行业；（3）生态协同：与金山办公生态协同。综合判断：合作价值中。",
-      "evidence_ids": [
-        "ev_043"
-      ]
-    },
-    {
-      "id": "assess_197",
-      "assessment_id": "assess_197",
-      "target_entity_id": "company_kingsoft_cloud",
-      "type": "风险水平",
-      "assessment_type": "风险水平",
-      "value_level": "中高",
-      "score": 4,
-      "summary": "金山云面临价格竞争和市场份额挤压双重风险",
-      "basis": "从市场竞争和经营风险两个维度看：（1）价格竞争：云服务价格持续下降；（2）市场份额：头部云厂商挤压中小厂商空间；（3）盈利能力：持续亏损压力。综合判断：风险水平中高。",
-      "evidence_ids": [
-        "ev_043"
-      ]
-    },
-    {
       "id": "assess_198",
       "assessment_id": "assess_198",
       "target_entity_id": "company_4paradigm",
@@ -33749,62 +33707,6 @@
       "basis": "从技术门槛、认证门槛和客户门槛三个维度看：（1）技术门槛：液冷系统设计能力；（2）认证门槛：需通过头部客户认证；（3）客户门槛：液冷方案客户粘性较强。综合判断：进入壁垒中。",
       "evidence_ids": [
         "ev_083"
-      ]
-    },
-    {
-      "id": "assess_261",
-      "assessment_id": "assess_261",
-      "target_entity_id": "company_moorethreads",
-      "type": "控制点强度",
-      "assessment_type": "控制点强度",
-      "value_level": "中",
-      "score": 3,
-      "summary": "摩尔线程在GPU环节控制点强度中等，是国产GPU重要参与者",
-      "basis": "从市场地位、技术实力和替代难度三个维度看：（1）市场地位：2025胡润中国人工智能企业50强排名第二；（2）技术实力：MTT系列GPU产品已量产；（3）替代难度：国产GPU生态仍在建设中。综合判断：控制点强度中。",
-      "evidence_ids": [
-        "ev_074"
-      ]
-    },
-    {
-      "id": "assess_262",
-      "assessment_id": "assess_262",
-      "target_entity_id": "company_moorethreads",
-      "type": "合作价值",
-      "assessment_type": "合作价值",
-      "value_level": "中高",
-      "score": 4,
-      "summary": "摩尔线程是国产GPU领域重要合作伙伴，C端+B端双轮驱动",
-      "basis": "从产业位置、技术实力和客户覆盖三个维度看：（1）产业位置：国产GPU重要参与者；（2）技术实力：自研GPU架构；（3）客户覆盖：C端游戏市场和B端计算市场。综合判断：合作价值中高。",
-      "evidence_ids": [
-        "ev_074"
-      ]
-    },
-    {
-      "id": "assess_263",
-      "assessment_id": "assess_263",
-      "target_entity_id": "company_moorethreads",
-      "type": "风险水平",
-      "assessment_type": "风险水平",
-      "value_level": "中高",
-      "score": 4,
-      "summary": "摩尔线程面临制程依赖和市场竞争双重风险",
-      "basis": "从政策风险和技术风险两个维度看：（1）制程依赖：依赖先进制程流片；（2）市场竞争：国产GPU厂商众多；（3）生态建设：软件生态仍在建设中。综合判断：风险水平中高。",
-      "evidence_ids": [
-        "ev_074"
-      ]
-    },
-    {
-      "id": "assess_264",
-      "assessment_id": "assess_264",
-      "target_entity_id": "company_moorethreads",
-      "type": "国产替代机会",
-      "assessment_type": "国产替代机会",
-      "value_level": "高",
-      "score": 5,
-      "summary": "摩尔线程是国产GPU替代的重要参与者",
-      "basis": "从进口依赖度、政策支持和本土供给三个维度看：（1）进口依赖度：GPU高度依赖进口；（2）政策支持：国产GPU政策重点方向；（3）本土供给：MTT系列已量产并规模化销售。综合判断：国产替代机会高。",
-      "evidence_ids": [
-        "ev_074"
       ]
     },
     {

@@ -227,7 +227,7 @@ def validate_assessment_refs(assessments, entity_ids, warnings):
 
     if missing_refs:
         warnings.append(
-            "分析判断表存在 target_entity_id 未匹配实体的情况，已保留原始判断。示例："
+            "分析判断表存在 target_entity_id 未匹配实体的情况，生成 graph.json 时会过滤。示例："
             + "；".join(missing_refs[:10])
         )
 
@@ -391,11 +391,20 @@ def convert(args):
     if dropped:
         warnings.append(f"已过滤 {dropped} 条悬空边(端点实体不存在)。")
 
+    converted_assessments = convert_assessments(assessments)
+    kept_assessments = [
+        item for item in converted_assessments
+        if item["target_entity_id"] in valid_node_ids
+    ]
+    dropped_assessments = len(converted_assessments) - len(kept_assessments)
+    if dropped_assessments:
+        warnings.append(f"已过滤 {dropped_assessments} 条 target_entity_id 不存在的分析判断。")
+
     graph = {
         "nodes": nodes,
         "edges": kept_edges,
         "evidence": convert_evidence(evidence_rows),
-        "assessments": convert_assessments(assessments),
+        "assessments": kept_assessments,
     }
 
     output_path = args.output.resolve()
