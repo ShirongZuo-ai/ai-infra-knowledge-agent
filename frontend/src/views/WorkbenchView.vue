@@ -45,7 +45,11 @@
             @select-node="selectNode"
           />
 
-          <el-card class="main-card" shadow="never">
+          <el-card
+            class="main-card"
+            :class="{ 'main-card--decision': activeMainTab === 'decision' }"
+            shadow="never"
+          >
             <el-tabs v-model="activeMainTab" class="main-tabs">
               <el-tab-pane label="产业拆解" name="tree">
                 <IndustryTree

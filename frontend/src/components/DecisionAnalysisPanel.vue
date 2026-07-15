@@ -8,6 +8,11 @@
         </div>
         <el-segmented v-model="retrievalMode" :options="retrievalOptions" />
       </div>
+      <div class="decision-mode-state">
+        <el-tag :type="retrievalMode === 'graph_web' ? 'primary' : 'info'" effect="light">
+          当前选择：{{ selectedModeLabel }}
+        </el-tag>
+      </div>
 
       <el-input
         v-model="question"
@@ -57,11 +62,11 @@
       <div class="decision-actions">
         <el-button type="primary" :loading="loading" @click="submit">生成决策分析</el-button>
         <el-alert
-          v-if="result && result.retrieval_mode_requested !== result.retrieval_mode_used"
+          v-if="isDowngraded"
           type="warning"
           show-icon
           :closable="false"
-          title="互联网检索不可用，已降级为仅产业图谱模式"
+          title="外部检索未成功，本次已自动使用纯图谱模式完成分析。"
         />
       </div>
 
@@ -72,11 +77,18 @@
       <section class="decision-summary">
         <div>
           <span class="eyebrow">核心建议</span>
-          <h3>{{ result.recommendation.target_name || '数据不足' }}</h3>
+          <h3>{{ result.recommendation?.target_name || '数据不足' }}</h3>
           <p>{{ result.decision_summary || result.answer }}</p>
         </div>
         <el-tag :type="confidenceType" size="large">
-          {{ result.confidence.level }} · {{ Math.round(result.confidence.score * 100) }}%
+          {{ result.confidence?.level || 'low' }} · {{ Math.round((result.confidence?.score || 0) * 100) }}%
+        </el-tag>
+      </section>
+
+      <section class="decision-mode-result">
+        <el-tag effect="plain">请求模式：{{ result.retrieval_mode_requested }}</el-tag>
+        <el-tag :type="result.retrieval_mode_used === 'graph_web' ? 'success' : 'info'" effect="plain">
+          实际模式：{{ result.retrieval_mode_used }}
         </el-tag>
       </section>
 
@@ -90,26 +102,26 @@
         <span>建议</span>
       </section>
 
-      <el-table :data="result.candidate_segments" class="candidate-table" size="small">
+      <el-table :data="candidateSegments" class="candidate-table" size="small">
         <el-table-column prop="name" label="候选环节" min-width="150" />
         <el-table-column prop="score" label="等级" width="80" />
         <el-table-column label="能力匹配" width="100">
-          <template #default="{ row }">{{ row.dimension_scores.capability_fit?.level }}</template>
+          <template #default="{ row }">{{ row.dimension_scores?.capability_fit?.level || 'unknown' }}</template>
         </el-table-column>
         <el-table-column label="利润池" width="90">
-          <template #default="{ row }">{{ row.dimension_scores.profit_pool?.level }}</template>
+          <template #default="{ row }">{{ row.dimension_scores?.profit_pool?.level || 'unknown' }}</template>
         </el-table-column>
         <el-table-column label="控制点" width="90">
-          <template #default="{ row }">{{ row.dimension_scores.control_points?.level }}</template>
+          <template #default="{ row }">{{ row.dimension_scores?.control_points?.level || 'unknown' }}</template>
         </el-table-column>
         <el-table-column label="证据" width="80">
-          <template #default="{ row }">{{ row.evidence_ids.length }}</template>
+          <template #default="{ row }">{{ row.evidence_ids?.length || 0 }}</template>
         </el-table-column>
         <el-table-column label="优势 / 风险" min-width="210">
           <template #default="{ row }">
             <div class="compact-list">
-              <span>优势：{{ row.strengths.join('、') || '数据不足' }}</span>
-              <span>风险：{{ row.risks.join('、') || '未形成强风险判断' }}</span>
+              <span>优势：{{ row.strengths?.join('、') || '数据不足' }}</span>
+              <span>风险：{{ row.risks?.join('、') || '未形成强风险判断' }}</span>
             </div>
           </template>
         </el-table-column>
@@ -119,7 +131,7 @@
         <div>
           <h4>图谱证据</h4>
           <ul>
-            <li v-for="item in result.evidence.slice(0, 6)" :key="item.id">
+            <li v-for="item in evidenceItems.slice(0, 6)" :key="item.id">
               <strong>{{ item.id }}</strong> {{ item.title }}
             </li>
           </ul>
@@ -134,18 +146,31 @@
         </div>
       </section>
 
-      <section v-if="result.web_sources.length" class="web-sources">
+      <section v-if="webSources.length" class="web-sources">
         <h4>外部来源</h4>
-        <a v-for="source in result.web_sources" :key="source.url" :href="source.url" target="_blank" rel="noreferrer">
-          <strong>{{ source.title }}</strong>
-          <span>{{ source.domain }} · {{ source.snippet }}</span>
+        <a
+          v-for="source in webSources"
+          :key="source.url || source.title"
+          :href="source.url"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <strong>{{ source.title || source.domain || '外部来源' }}</strong>
+          <span>{{ [source.domain, source.snippet].filter(Boolean).join(' · ') }}</span>
         </a>
       </section>
 
       <section class="limitations">
         <h4>局限性与下一步</h4>
-        <p v-for="item in result.limitations" :key="item">{{ item }}</p>
-        <p v-for="item in result.next_actions" :key="item">{{ item }}</p>
+        <p v-for="item in limitations" :key="item">{{ item }}</p>
+        <p v-for="item in nextActions" :key="item">{{ item }}</p>
+      </section>
+
+      <section class="trace-panel">
+        <h4>Trace</h4>
+        <p v-for="item in traceEntries" :key="item.label">
+          <strong>{{ item.label }}</strong> {{ item.value || '无' }}
+        </p>
       </section>
     </div>
   </section>
@@ -181,19 +206,45 @@ const loading = ref(false);
 const error = ref('');
 const result = ref<DecisionPayload | null>(null);
 
+const selectedModeLabel = computed(() => (
+  retrievalMode.value === 'graph_web'
+    ? '升级模式：产业图谱 + 互联网信息'
+    : '基础模式：仅产业图谱'
+));
+
 const confidenceType = computed(() => {
   if (result.value?.confidence.level === 'high') return 'success';
   if (result.value?.confidence.level === 'medium') return 'warning';
   return 'danger';
 });
 
+const candidateSegments = computed(() => result.value?.candidate_segments || []);
+const evidenceItems = computed(() => result.value?.evidence || []);
+const webSources = computed(() => (result.value?.web_sources || []).filter((source) => source.url));
+const limitations = computed(() => result.value?.limitations || []);
+const nextActions = computed(() => result.value?.next_actions || []);
+const isDowngraded = computed(() => (
+  !!result.value && result.value.retrieval_mode_requested !== result.value.retrieval_mode_used
+));
+
 const assessmentPreview = computed(() => {
   if (!result.value) return [];
   return [
-    ...result.value.profit_pool,
-    ...result.value.control_points,
-    ...result.value.risk_factors,
+    ...(result.value.profit_pool || []),
+    ...(result.value.control_points || []),
+    ...(result.value.risk_factors || []),
   ].slice(0, 8);
+});
+
+const traceEntries = computed(() => {
+  const trace = result.value?.trace;
+  if (!trace) return [];
+  return [
+    { label: 'entities', value: (trace.matched_entity_ids || []).join('、') },
+    { label: 'relations', value: (trace.matched_relation_ids || []).join('、') },
+    { label: 'evidence', value: (trace.matched_evidence_ids || []).join('、') },
+    { label: 'assessments', value: (trace.matched_assessment_ids || []).join('、') },
+  ];
 });
 
 function applyQuestion(value: string) {

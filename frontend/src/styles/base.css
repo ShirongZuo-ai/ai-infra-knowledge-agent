@@ -225,6 +225,14 @@ textarea {
   gap: 10px;
 }
 
+.decision-mode-state,
+.decision-mode-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .decision-summary {
   display: flex;
   align-items: flex-start;
@@ -329,6 +337,25 @@ textarea {
   margin: 6px 0 0;
   color: #475569;
   line-height: 1.6;
+}
+
+.trace-panel {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.trace-panel h4 {
+  margin: 0 0 10px;
+}
+
+.trace-panel p {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .layer-sidebar,
@@ -727,6 +754,18 @@ textarea {
 
 .main-tabs .el-tab-pane {
   height: 100%;
+}
+
+.main-card--decision {
+  overflow: visible;
+}
+
+.main-card--decision > .el-card__body,
+.main-card--decision .main-tabs > .el-tabs__content,
+.main-card--decision .main-tabs .el-tab-pane {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
 }
 
 .industry-map,
