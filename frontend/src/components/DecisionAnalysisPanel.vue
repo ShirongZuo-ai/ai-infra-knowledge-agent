@@ -119,7 +119,7 @@
 
         <section class="candidate-section">
           <h4>候选环节对比</h4>
-          <el-table :data="candidateSegments" class="candidate-table" size="small" height="360">
+          <el-table :data="candidateSegments" class="candidate-table" size="small">
             <el-table-column prop="name" label="环节名称" min-width="140" />
             <el-table-column prop="score" label="综合等级" width="86" />
             <el-table-column label="能力匹配" width="92">
