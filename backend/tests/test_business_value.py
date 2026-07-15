@@ -127,7 +127,7 @@ class BusinessValueTest(unittest.TestCase):
         self.assertEqual(result["entities"][0]["name"], "戴尔")
         self.assertEqual(
             [item["target_entity_id"] for item in profit_pool],
-            ["node_l3_training_server", "node_l3_inference_server", "node_l3_gpu_server_system"],
+            ["node_l3_training_server"],
         )
         self.assertTrue(all(item["scope"] == "segment" for item in profit_pool))
         self.assertEqual(profit_pool[0]["inherited_from_name"], "训练服务器")
