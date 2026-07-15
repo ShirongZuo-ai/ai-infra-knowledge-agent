@@ -168,6 +168,7 @@ textarea {
 }
 
 .workspace-main {
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -200,41 +201,65 @@ textarea {
 
 .decision-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   min-width: 0;
+  max-width: 100%;
   height: auto;
   min-height: auto;
   gap: 16px;
   overflow: visible;
   padding: 20px 24px 32px;
+  box-sizing: border-box;
+  container-type: inline-size;
 }
 
 .decision-panel__fixed {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   gap: 12px;
+  box-sizing: border-box;
 }
 
 .decision-panel__result-scroll {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: auto;
   min-height: auto;
+  min-width: 0;
+  max-width: 100%;
   gap: 16px;
   overflow: visible;
+  box-sizing: border-box;
 }
 
 .decision-result {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
   gap: 16px;
+  box-sizing: border-box;
 }
 
 .decision-title {
   padding: 0 0 12px;
   border-bottom: 0;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.decision-title > div {
+  min-width: 0;
 }
 
 .demo-questions {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   gap: 6px;
 }
 
@@ -249,6 +274,8 @@ textarea {
 .constraint-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+  max-width: 100%;
   gap: 10px;
 }
 
@@ -264,6 +291,8 @@ textarea {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   gap: 8px;
 }
 
@@ -271,11 +300,25 @@ textarea {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #f8fafc;
+}
+
+.decision-summary__main {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.decision-summary__confidence {
+  flex: 0 0 auto;
+  max-width: 100%;
 }
 
 .decision-summary h3,
@@ -318,19 +361,37 @@ textarea {
 
 .candidate-table {
   width: 100%;
+  min-width: 900px;
+}
+
+.candidate-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  box-sizing: border-box;
 }
 
 .compact-list {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   gap: 4px;
   color: #475569;
   font-size: 12px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .decision-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 12px;
+  box-sizing: border-box;
 }
 
 .decision-columns > div,
@@ -338,10 +399,13 @@ textarea {
 .candidate-section,
 .web-sources,
 .limitations {
+  min-width: 0;
+  max-width: 100%;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
+  box-sizing: border-box;
 }
 
 .decision-columns h4,
@@ -355,21 +419,33 @@ textarea {
 .reason-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   gap: 10px;
+  box-sizing: border-box;
 }
 
-.reason-grid article {
+.reasoning-card {
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
   padding: 10px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #f8fafc;
+  box-sizing: border-box;
 }
 
 .reason-grid strong,
 .reason-grid p {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .reason-grid p {
@@ -393,9 +469,13 @@ textarea {
 
 .web-sources a {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   gap: 3px;
   color: var(--blue);
   text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .web-sources span {
@@ -407,6 +487,8 @@ textarea {
   color: #64748b;
   font-size: 12px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .limitations p {
@@ -416,10 +498,13 @@ textarea {
 }
 
 .trace-panel {
+  min-width: 0;
+  max-width: 100%;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
+  box-sizing: border-box;
 }
 
 .trace-panel h4 {
@@ -432,6 +517,57 @@ textarea {
   font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.decision-panel .el-segmented,
+.decision-panel .el-input,
+.decision-panel .el-textarea,
+.decision-panel .el-select,
+.decision-panel .el-tag,
+.decision-panel .el-alert,
+.decision-panel .el-collapse,
+.decision-panel .el-collapse-item__content {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.decision-panel p,
+.decision-panel span,
+.decision-panel strong,
+.decision-panel h3,
+.decision-panel h4,
+.decision-panel li {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+}
+
+@container (max-width: 899px) {
+  .reason-grid,
+  .decision-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .constraint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 900px) {
+  .reason-grid,
+  .decision-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 560px) {
+  .constraint-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .layer-sidebar,
@@ -809,12 +945,15 @@ textarea {
 
 .main-card {
   flex: 1 1 auto;
+  max-width: 100%;
   overflow: hidden;
   min-height: 0;
 }
 
 .main-card > .el-card__body {
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 0;
 }
 
@@ -826,16 +965,22 @@ textarea {
 .main-tabs {
   height: 100%;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .main-tabs > .el-tabs__content {
   height: calc(100% - 40px);
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
 }
 
 .main-tabs .el-tab-pane {
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -844,6 +989,8 @@ textarea {
   height: 100%;
   min-width: 0;
   min-height: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .workbench-tab-content--scroll {
@@ -1971,9 +2118,7 @@ textarea {
     padding-right: 0;
   }
 
-  .constraint-grid,
-  .reason-grid,
-  .decision-columns {
+  .constraint-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

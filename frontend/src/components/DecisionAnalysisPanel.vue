@@ -90,7 +90,7 @@
         />
 
         <section class="decision-summary">
-          <div>
+          <div class="decision-summary__main">
             <span class="eyebrow">核心建议</span>
             <h3>推荐进入环节：{{ result.recommendation?.target_name || '数据不足' }}</h3>
             <p>{{ humanSummary }}</p>
@@ -102,7 +102,7 @@
               </el-tag>
             </div>
           </div>
-          <el-tag :type="confidenceType" size="large">
+          <el-tag class="decision-summary__confidence" :type="confidenceType" size="large">
             置信度：{{ levelLabel(result.confidence?.level) }} · {{ Math.round((result.confidence?.score || 0) * 100) }}%
           </el-tag>
         </section>
@@ -110,7 +110,7 @@
         <section class="reason-panel">
           <h4>推理依据</h4>
           <div class="reason-grid">
-            <article v-for="item in reasoningSections" :key="item.title">
+            <article v-for="item in reasoningSections" :key="item.title" class="reasoning-card">
               <strong>{{ item.title }}</strong>
               <p>{{ item.text }}</p>
             </article>
@@ -119,36 +119,38 @@
 
         <section class="candidate-section">
           <h4>候选环节对比</h4>
-          <el-table :data="candidateSegments" class="candidate-table" size="small">
-            <el-table-column prop="name" label="环节名称" min-width="140" />
-            <el-table-column prop="score" label="综合等级" width="86" />
-            <el-table-column label="能力匹配" width="92">
-              <template #default="{ row }">{{ dimensionLevel(row, 'capability_fit') }}</template>
-            </el-table-column>
-            <el-table-column label="利润池" width="82">
-              <template #default="{ row }">{{ dimensionLevel(row, 'profit_pool') }}</template>
-            </el-table-column>
-            <el-table-column label="控制点" width="82">
-              <template #default="{ row }">{{ dimensionLevel(row, 'control_points') }}</template>
-            </el-table-column>
-            <el-table-column label="进入壁垒" width="92">
-              <template #default="{ row }">{{ dimensionLevel(row, 'entry_barriers') }}</template>
-            </el-table-column>
-            <el-table-column label="上游风险" width="92">
-              <template #default="{ row }">{{ dimensionLevel(row, 'upstream_dependency_risk') }}</template>
-            </el-table-column>
-            <el-table-column label="证据完整度" width="104">
-              <template #default="{ row }">{{ dimensionLevel(row, 'evidence_completeness') }}</template>
-            </el-table-column>
-            <el-table-column label="推荐理由 / 不推荐理由" min-width="230">
-              <template #default="{ row }">
-                <div class="compact-list">
-                  <span>推荐理由：{{ row.strengths?.join('、') || '当前优势证据不足' }}</span>
-                  <span>不推荐理由：{{ row.risks?.join('、') || '未形成强风险判断' }}</span>
-                </div>
-              </template>
-            </el-table-column>
-          </el-table>
+          <div class="candidate-table-scroll">
+            <el-table :data="candidateSegments" class="candidate-table" size="small">
+              <el-table-column prop="name" label="环节名称" min-width="140" />
+              <el-table-column prop="score" label="综合等级" width="86" />
+              <el-table-column label="能力匹配" width="92">
+                <template #default="{ row }">{{ dimensionLevel(row, 'capability_fit') }}</template>
+              </el-table-column>
+              <el-table-column label="利润池" width="82">
+                <template #default="{ row }">{{ dimensionLevel(row, 'profit_pool') }}</template>
+              </el-table-column>
+              <el-table-column label="控制点" width="82">
+                <template #default="{ row }">{{ dimensionLevel(row, 'control_points') }}</template>
+              </el-table-column>
+              <el-table-column label="进入壁垒" width="92">
+                <template #default="{ row }">{{ dimensionLevel(row, 'entry_barriers') }}</template>
+              </el-table-column>
+              <el-table-column label="上游风险" width="92">
+                <template #default="{ row }">{{ dimensionLevel(row, 'upstream_dependency_risk') }}</template>
+              </el-table-column>
+              <el-table-column label="证据完整度" width="104">
+                <template #default="{ row }">{{ dimensionLevel(row, 'evidence_completeness') }}</template>
+              </el-table-column>
+              <el-table-column label="推荐理由 / 不推荐理由" min-width="230">
+                <template #default="{ row }">
+                  <div class="compact-list">
+                    <span>推荐理由：{{ row.strengths?.join('、') || '当前优势证据不足' }}</span>
+                    <span>不推荐理由：{{ row.risks?.join('、') || '未形成强风险判断' }}</span>
+                  </div>
+                </template>
+              </el-table-column>
+            </el-table>
+          </div>
         </section>
 
         <section class="decision-columns">
@@ -175,6 +177,7 @@
           <a
             v-for="source in webSources"
             :key="source.url || source.title"
+            class="source-card"
             :href="source.url"
             target="_blank"
             rel="noreferrer"
@@ -192,12 +195,13 @@
           <p v-for="item in nextActions" :key="item">{{ item }}</p>
         </section>
 
-        <section class="trace-panel">
-          <h4>Trace</h4>
-          <p v-for="item in traceEntries" :key="item.label">
-            <strong>{{ item.label }}</strong> {{ item.value || '无' }}
-          </p>
-        </section>
+        <el-collapse class="trace-panel">
+          <el-collapse-item title="Trace" name="trace">
+            <p v-for="item in traceEntries" :key="item.label">
+              <strong>{{ item.label }}</strong> {{ item.value || '无' }}
+            </p>
+          </el-collapse-item>
+        </el-collapse>
       </div>
     </div>
   </section>
