@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from backend.app import app
 from backend.services.decision_service import DecisionRequestData, analyze_market_entry
 from backend.services.graph_loader import load_graph
-from backend.services.web_search import WebSearchError, WebSearchProvider
+from backend.services.web_search import WebSearchError, WebSearchProvider, WebSearchProviderChain
 
 
 class RecordingProvider(WebSearchProvider):
@@ -86,6 +86,35 @@ class DecisionAnalysisTest(unittest.TestCase):
         self.assertEqual(result["retrieval_mode_used"], "graph_only")
         self.assertEqual(result["web_sources"], [])
         self.assertTrue(any("降级" in item for item in result["limitations"]))
+        self.assertTrue(any("mock failure" in item for item in result["limitations"]))
+
+    def test_graph_web_fallback_provider_runs_after_first_failure(self) -> None:
+        first = RecordingProvider(fail=True)
+        second = RecordingProvider(
+            [
+                {
+                    "title": "AI server market",
+                    "url": "https://example.com/ai-server",
+                    "domain": "example.com",
+                    "snippet": "AI server market signal",
+                    "published_at": None,
+                    "accessed_at": "2026-07-14T00:00:00+00:00",
+                    "query": "q",
+                    "provider": "mock",
+                }
+            ]
+        )
+
+        result = analyze_market_entry(
+            self.graph,
+            DecisionRequestData(question="AI 基建新进入者应该进入哪个环节？", retrieval_mode="graph_web"),
+            web_provider=WebSearchProviderChain([first, second]),
+        )
+
+        self.assertEqual(result["retrieval_mode_used"], "graph_web")
+        self.assertGreater(len(first.calls), 0)
+        self.assertGreater(len(second.calls), 0)
+        self.assertEqual(result["web_sources"][0]["url"], "https://example.com/ai-server")
 
     def test_graph_web_empty_sources_does_not_fabricate_url(self) -> None:
         result = analyze_market_entry(
@@ -96,7 +125,7 @@ class DecisionAnalysisTest(unittest.TestCase):
 
         self.assertEqual(result["retrieval_mode_used"], "graph_only")
         self.assertEqual(result["web_sources"], [])
-        self.assertTrue(any("未伪造 URL" in item for item in result["limitations"]))
+        self.assertTrue(any("未伪造 URL" in item or "全部失败" in item for item in result["limitations"]))
 
     def test_minimal_request_and_empty_constraints_work(self) -> None:
         result = analyze_market_entry(
@@ -151,6 +180,17 @@ class DecisionAnalysisTest(unittest.TestCase):
             )
 
         self.assertIn("建议优先关注", result["answer"])
+
+    def test_backend_answer_uses_chinese_dimension_labels(self) -> None:
+        result = analyze_market_entry(
+            self.graph,
+            DecisionRequestData(question="AI 基建新进入者应该进入哪个环节？"),
+        )
+
+        combined = result["answer"] + result["recommendation"].get("summary", "") + " ".join(result["limitations"])
+        self.assertIn("企业能力匹配度", combined)
+        self.assertNotIn("capability_fit=", combined)
+        self.assertNotIn("unknown 维度", combined)
 
     def test_api_minimal_request_works_and_legacy_ask_still_runs(self) -> None:
         client = TestClient(app)

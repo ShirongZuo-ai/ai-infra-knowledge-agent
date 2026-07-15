@@ -44,6 +44,23 @@ DECISION_WEIGHTS = {
     "evidence_completeness": 0.15,
 }
 
+DIMENSION_LABELS = {
+    "capability_fit": "企业能力匹配度",
+    "profit_pool": "利润池吸引力",
+    "control_points": "关键控制点",
+    "entry_barriers": "进入壁垒",
+    "upstream_dependency_risk": "上游依赖风险",
+    "competition_risk": "竞争风险",
+    "evidence_completeness": "证据完整度",
+}
+
+LEVEL_LABELS = {
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "unknown": "数据不足",
+}
+
 CAPABILITY_KEYWORDS = {
     "软件开发": ["软件", "平台", "调度", "系统", "应用", "服务"],
     "系统集成": ["集成", "服务器", "整机", "方案", "部署", "平台"],
@@ -82,17 +99,23 @@ def analyze_market_entry(
     web_sources: List[Dict[str, Any]] = []
 
     if retrieval_mode == "graph_web":
-        try:
-            provider = web_provider or get_default_web_search_provider()
-            query_names = [item["name"] for item in selected_candidates]
-            for query in build_market_entry_search_queries(limitations, query_names)[:5]:
+        provider = web_provider or get_default_web_search_provider()
+        provider_failures: List[str] = []
+        query_names = [item["name"] for item in selected_candidates]
+        for query in build_market_entry_search_queries(limitations, query_names)[:5]:
+            try:
                 web_sources.extend(provider.search(query, max_results=3))
-            web_sources = _dedupe_sources(web_sources)[:5]
-            if not web_sources:
-                limitations.append("graph_web 未检索到可用外部来源，未伪造 URL，回答退化为仅基于图谱。")
-                retrieval_mode_used = "graph_only"
-        except (WebSearchError, Exception) as exc:
-            limitations.append(f"外部检索失败，已安全降级为 graph_only：{exc}")
+            except (WebSearchError, Exception) as exc:
+                provider_failures.append(f"{query} -> {exc}")
+        web_sources = _dedupe_sources(web_sources)[:5]
+        if web_sources:
+            if provider_failures:
+                limitations.append("部分外部检索 provider 失败，已使用可用来源继续分析：" + "；".join(provider_failures[:2]))
+        else:
+            if provider_failures:
+                limitations.append("外部检索全部失败，已安全降级为基础模式：" + "；".join(provider_failures[:3]))
+            else:
+                limitations.append("升级模式未检索到可用外部来源，未伪造 URL，回答退化为仅基于图谱。")
             retrieval_mode_used = "graph_only"
             web_sources = []
 
@@ -430,7 +453,10 @@ def _fallback_answer(
     ]
     if candidates:
         compare = "；".join(
-            f"{item['name']}（{item['score']}分，能力匹配{item['dimension_scores']['capability_fit']['level']}，利润池{item['dimension_scores']['profit_pool']['level']}，壁垒{item['dimension_scores']['entry_barriers']['level']}）"
+            f"{item['name']}（{item['score']}分，"
+            f"企业能力匹配度{_level_label(item['dimension_scores']['capability_fit']['level'])}，"
+            f"利润池吸引力{_level_label(item['dimension_scores']['profit_pool']['level'])}，"
+            f"进入壁垒{_level_label(item['dimension_scores']['entry_barriers']['level'])}）"
             for item in candidates[:3]
         )
         lines.append(f"候选对比：{compare}。")
@@ -456,8 +482,8 @@ def _build_recommendation(candidates: List[Dict[str, Any]]) -> Dict[str, Any]:
         "target_name": top["name"],
         "priority": "high" if top["score"] >= 75 else "medium" if top["score"] >= 55 else "low",
         "score": top["score"],
-        "summary": f"{top['name']}在当前图谱中综合排序最高，主要依据为{top['rank_basis']}。",
-        "basis": top["rank_basis"],
+        "summary": f"{top['name']}在当前图谱中综合排序最高，主要依据为{_human_rank_basis(top['dimension_scores'])}。",
+        "basis": _human_rank_basis(top["dimension_scores"]),
     }
 
 
@@ -508,7 +534,10 @@ def _build_limitations(candidates: List[Dict[str, Any]], context: Dict[str, Any]
         key for key, value in candidates[0]["dimension_scores"].items() if value["score"] is None
     ]
     if unknown_dimensions:
-        limitations.append("推荐环节存在 unknown 维度：" + "、".join(unknown_dimensions))
+        limitations.append(
+            "推荐环节存在数据不足维度："
+            + "、".join(DIMENSION_LABELS.get(item, item) for item in unknown_dimensions)
+        )
     return limitations
 
 
@@ -593,8 +622,20 @@ def _rank_basis(dimensions: Dict[str, Dict[str, Any]]) -> str:
     parts = []
     for key in ["capability_fit", "profit_pool", "control_points", "entry_barriers", "upstream_dependency_risk", "evidence_completeness"]:
         detail = dimensions[key]
-        parts.append(f"{key}={detail['level']}")
+        parts.append(f"{DIMENSION_LABELS.get(key, key)}{_level_label(detail['level'])}")
     return "，".join(parts)
+
+
+def _human_rank_basis(dimensions: Dict[str, Dict[str, Any]]) -> str:
+    return "，".join(
+        f"{DIMENSION_LABELS.get(key, key)}为{_level_label(dimensions[key]['level'])}"
+        for key in ["capability_fit", "profit_pool", "control_points", "entry_barriers", "upstream_dependency_risk", "evidence_completeness"]
+        if key in dimensions
+    )
+
+
+def _level_label(level: str) -> str:
+    return LEVEL_LABELS.get(level, level)
 
 
 def _candidate_strengths(dimensions: Dict[str, Dict[str, Any]]) -> List[str]:
