@@ -35757,6 +35757,243 @@
       "evidence_ids": [
         "ev_096"
       ]
+    },
+    {
+      "id": "assess_401",
+      "assessment_id": "assess_401",
+      "target_entity_id": "node_l2_ai_server",
+      "type": "利润池",
+      "assessment_type": "利润池",
+      "value_level": "中",
+      "score": 3,
+      "summary": "AI服务器环节利润池中等，需求增长明确但整机环节受上游芯片挤压",
+      "basis": "从需求规模、竞争格局和利润空间三个维度看：（1）需求规模：AI服务器市场规模和出货需求持续增长；（2）竞争格局：浪潮、新华三、联想等厂商集中竞争；（3）利润空间：整机集成价值明确，但核心利润仍受GPU等上游关键部件影响。综合判断：利润池中。",
+      "evidence_ids": [
+        "ev_035",
+        "ev_036",
+        "ev_037",
+        "ev_075",
+        "ev_188",
+        "ev_190",
+        "ev_191"
+      ]
+    },
+    {
+      "id": "assess_402",
+      "assessment_id": "assess_402",
+      "target_entity_id": "node_l2_ai_server",
+      "type": "控制点强度",
+      "assessment_type": "控制点强度",
+      "value_level": "中",
+      "score": 3,
+      "summary": "AI服务器环节控制点强度中等，系统设计和客户交付能力重要但核心芯片供给仍是约束",
+      "basis": "从稀缺性、替代难度和上下游影响三个维度看：（1）稀缺性：整机系统设计和大客户交付能力形成一定门槛；（2）替代难度：头部服务器厂商已有规模和客户基础；（3）上下游影响：上游GPU和加速芯片供给仍决定交付能力。综合判断：控制点强度中。",
+      "evidence_ids": [
+        "ev_035",
+        "ev_037",
+        "ev_075",
+        "ev_130",
+        "ev_131",
+        "ev_191"
+      ]
+    },
+    {
+      "id": "assess_403",
+      "assessment_id": "assess_403",
+      "target_entity_id": "node_l2_ai_server",
+      "type": "进入壁垒",
+      "assessment_type": "进入壁垒",
+      "value_level": "中高",
+      "score": 4,
+      "summary": "AI服务器环节进入壁垒中高，需要供应链获取、系统集成和客户认证能力",
+      "basis": "从资金投入、技术能力和客户认证三个维度看：（1）资金投入：服务器整机和渠道备货需要持续资金；（2）技术能力：需要芯片适配、散热、网络和系统稳定性设计；（3）客户认证：数据中心和互联网客户通常要求成熟交付记录。综合判断：进入壁垒中高。",
+      "evidence_ids": [
+        "ev_035",
+        "ev_037",
+        "ev_075",
+        "ev_130",
+        "ev_131",
+        "ev_188",
+        "ev_191"
+      ]
+    },
+    {
+      "id": "assess_404",
+      "assessment_id": "assess_404",
+      "target_entity_id": "node_l2_ai_server",
+      "type": "风险水平",
+      "assessment_type": "风险水平",
+      "value_level": "中",
+      "score": 3,
+      "summary": "AI服务器环节面临上游芯片供给、价格波动和头部厂商竞争风险",
+      "basis": "从供应链风险、市场竞争和需求结构三个维度看：（1）供应链风险：GPU和加速芯片供给影响整机交付；（2）市场竞争：头部服务器厂商份额集中；（3）需求结构：训练和推理需求切换要求产品持续适配。综合判断：风险水平中。",
+      "evidence_ids": [
+        "ev_035",
+        "ev_037",
+        "ev_075",
+        "ev_189",
+        "ev_191",
+        "ev_192"
+      ]
+    },
+    {
+      "id": "assess_405",
+      "assessment_id": "assess_405",
+      "target_entity_id": "node_l2_cloud_compute_service",
+      "type": "利润池",
+      "assessment_type": "利润池",
+      "value_level": "中高",
+      "score": 4,
+      "summary": "云算力服务环节利润池中高，需求增长快但受基础设施投入约束",
+      "basis": "从市场规模、增长速度和商业化空间三个维度看：（1）市场规模：AI云和AI IaaS市场保持较快增长；（2）商业化空间：云厂商可通过算力租赁、平台服务和模型服务变现；（3）投入约束：算力采购和运维成本较高。综合判断：利润池中高。",
+      "evidence_ids": [
+        "ev_040",
+        "ev_043",
+        "ev_078",
+        "ev_079",
+        "ev_080",
+        "ev_209",
+        "ev_215",
+        "ev_217"
+      ]
+    },
+    {
+      "id": "assess_406",
+      "assessment_id": "assess_406",
+      "target_entity_id": "node_l2_cloud_compute_service",
+      "type": "控制点强度",
+      "assessment_type": "控制点强度",
+      "value_level": "中高",
+      "score": 4,
+      "summary": "云算力服务控制点强度中高，GPU资源调度、客户入口和平台生态形成关键能力",
+      "basis": "从资源控制、平台能力和客户粘性三个维度看：（1）资源控制：算力资源和GPU调度能力影响服务供给；（2）平台能力：IaaS、PaaS、MaaS一体化能力提升客户粘性；（3）客户入口：头部云厂商拥有稳定客户基础。综合判断：控制点强度中高。",
+      "evidence_ids": [
+        "ev_040",
+        "ev_043",
+        "ev_080",
+        "ev_209",
+        "ev_213",
+        "ev_217"
+      ]
+    },
+    {
+      "id": "assess_407",
+      "assessment_id": "assess_407",
+      "target_entity_id": "node_l2_cloud_compute_service",
+      "type": "进入壁垒",
+      "assessment_type": "进入壁垒",
+      "value_level": "高",
+      "score": 5,
+      "summary": "云算力服务进入壁垒高，需要大规模算力投入、平台工程和客户生态",
+      "basis": "从资本投入、平台工程和客户生态三个维度看：（1）资本投入：算力资源建设和采购成本高；（2）平台工程：需要稳定调度、计费、运维和安全能力；（3）客户生态：头部云厂商已有规模和服务体系。综合判断：进入壁垒高。",
+      "evidence_ids": [
+        "ev_040",
+        "ev_043",
+        "ev_208",
+        "ev_209",
+        "ev_213",
+        "ev_215",
+        "ev_217"
+      ]
+    },
+    {
+      "id": "assess_408",
+      "assessment_id": "assess_408",
+      "target_entity_id": "node_l2_cloud_compute_service",
+      "type": "风险水平",
+      "assessment_type": "风险水平",
+      "value_level": "中高",
+      "score": 4,
+      "summary": "云算力服务面临资本开支、资源利用率和头部云厂商竞争风险",
+      "basis": "从资金风险、运营风险和竞争风险三个维度看：（1）资金风险：算力采购和数据中心资源投入压力大；（2）运营风险：资源利用率影响收益稳定性；（3）竞争风险：头部云厂商份额和生态优势明显。综合判断：风险水平中高。",
+      "evidence_ids": [
+        "ev_040",
+        "ev_043",
+        "ev_078",
+        "ev_079",
+        "ev_080",
+        "ev_208",
+        "ev_217"
+      ]
+    },
+    {
+      "id": "assess_409",
+      "assessment_id": "assess_409",
+      "target_entity_id": "node_l2_industry_ai_solution",
+      "type": "利润池",
+      "assessment_type": "利润池",
+      "value_level": "中高",
+      "score": 4,
+      "summary": "行业AI方案利润池中高，应用市场增长快且更贴近客户业务价值",
+      "basis": "从需求规模、商业化路径和客户价值三个维度看：（1）需求规模：AI应用市场和智能体市场快速增长；（2）商业化路径：行业方案可以通过项目交付和持续服务收费；（3）客户价值：金融、制造、医疗、政务等行业需求明确。综合判断：利润池中高。",
+      "evidence_ids": [
+        "ev_048",
+        "ev_051",
+        "ev_052",
+        "ev_053",
+        "ev_233",
+        "ev_234",
+        "ev_237"
+      ]
+    },
+    {
+      "id": "assess_410",
+      "assessment_id": "assess_410",
+      "target_entity_id": "node_l2_industry_ai_solution",
+      "type": "控制点强度",
+      "assessment_type": "控制点强度",
+      "value_level": "中",
+      "score": 3,
+      "summary": "行业AI方案控制点强度中等，行业知识、交付经验和客户关系是主要控制点",
+      "basis": "从行业知识、方案交付和客户关系三个维度看：（1）行业知识：方案效果依赖对客户流程的理解；（2）交付经验：需要模型、数据和系统集成能力；（3）客户关系：项目制交付形成一定粘性但可替代性仍存在。综合判断：控制点强度中。",
+      "evidence_ids": [
+        "ev_048",
+        "ev_051",
+        "ev_052",
+        "ev_053",
+        "ev_233",
+        "ev_237"
+      ]
+    },
+    {
+      "id": "assess_411",
+      "assessment_id": "assess_411",
+      "target_entity_id": "node_l2_industry_ai_solution",
+      "type": "进入壁垒",
+      "assessment_type": "进入壁垒",
+      "value_level": "中",
+      "score": 3,
+      "summary": "行业AI方案进入壁垒中等，资金门槛低于算力基础设施但需要行业交付能力",
+      "basis": "从资金投入、技术能力和客户获取三个维度看：（1）资金投入：相对重资产算力环节更轻；（2）技术能力：需要应用开发、模型适配和系统集成；（3）客户获取：行业客户验证周期较长。综合判断：进入壁垒中。",
+      "evidence_ids": [
+        "ev_048",
+        "ev_051",
+        "ev_052",
+        "ev_053",
+        "ev_233",
+        "ev_234",
+        "ev_237"
+      ]
+    },
+    {
+      "id": "assess_412",
+      "assessment_id": "assess_412",
+      "target_entity_id": "node_l2_industry_ai_solution",
+      "type": "风险水平",
+      "assessment_type": "风险水平",
+      "value_level": "中",
+      "score": 3,
+      "summary": "行业AI方案面临项目交付、客户预算和同质化竞争风险",
+      "basis": "从交付风险、商业化风险和竞争风险三个维度看：（1）交付风险：行业场景差异导致项目复杂度高；（2）商业化风险：客户预算和验收周期影响回款；（3）竞争风险：通用模型厂商和集成商均可进入。综合判断：风险水平中。",
+      "evidence_ids": [
+        "ev_048",
+        "ev_051",
+        "ev_052",
+        "ev_053",
+        "ev_233",
+        "ev_234",
+        "ev_237"
+      ]
     }
   ]
 }

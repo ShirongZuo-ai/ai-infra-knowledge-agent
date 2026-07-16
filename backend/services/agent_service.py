@@ -1267,7 +1267,27 @@ def _prepare_profit_pool_assessments(
         copied["summary"] = _profit_pool_display_summary(copied, evidence_profile)
         copied["basis"] = _profit_pool_display_basis(copied, evidence_profile)
         prepared.append(copied)
-    return _dedupe_by_id(prepared)
+    return _dedupe_by_id(_prefer_specific_profit_pool_segments(graph, prepared))
+
+
+def _prefer_specific_profit_pool_segments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    target_ids = {item.get("target_entity_id") for item in assessments}
+    parent_ids_with_children = {
+        edge.get("source")
+        for edge in graph.get("edges", [])
+        if edge.get("relation_type") == "HAS_SUBNODE"
+        and edge.get("source") in target_ids
+        and edge.get("target") in target_ids
+    }
+    if not parent_ids_with_children:
+        return assessments
+    return [
+        item for item in assessments
+        if item.get("target_entity_id") not in parent_ids_with_children
+    ]
 
 
 def _profit_relation_to_subject(assessment: Dict[str, Any]) -> str:

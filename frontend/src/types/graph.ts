@@ -311,7 +311,10 @@ export interface DecisionPayload {
     level: string;
     score: number;
     basis: string[];
+    breakdown?: ConfidenceBreakdown;
   };
+  confidence_breakdown?: ConfidenceBreakdown;
+  web_search?: WebSearchStatus;
   limitations: string[];
   trace: {
     matched_entity_ids: string[];
@@ -319,6 +322,34 @@ export interface DecisionPayload {
     matched_evidence_ids: string[];
     matched_assessment_ids: string[];
   };
+}
+
+export interface ConfidenceBreakdown {
+  base: number;
+  evidence: number;
+  assessment: number;
+  external_search: number;
+  limitation_penalty: number;
+  missing_dimensions: string[];
+  final_score: number;
+}
+
+export interface WebSearchAttempt {
+  provider: string;
+  status: 'success' | 'partial' | 'timeout' | 'empty' | 'error' | 'cancelled' | string;
+  result_count: number;
+  elapsed_ms: number;
+  query?: string;
+  error_type?: string;
+  error?: string;
+}
+
+export interface WebSearchStatus {
+  status: 'success' | 'partial' | 'degraded' | 'timeout' | 'skipped' | string;
+  elapsed_ms: number;
+  timed_out: boolean;
+  source_count: number;
+  attempts: WebSearchAttempt[];
 }
 
 // ===== v3 主链路分组:层 → L1 → L2 → L3 → 叶子(产品/企业) =====

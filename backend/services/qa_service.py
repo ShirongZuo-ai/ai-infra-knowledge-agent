@@ -161,7 +161,27 @@ def _filter_assessments(
     scoped = [
         item for item in candidates if item.get("target_entity_id") in target_node_ids
     ]
-    return scoped
+    return _prefer_specific_subnode_assessments(graph, scoped)
+
+
+def _prefer_specific_subnode_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    target_ids = {item.get("target_entity_id") for item in assessments}
+    parent_ids_with_children = {
+        edge.get("source")
+        for edge in graph.get("edges", [])
+        if edge.get("relation_type") == "HAS_SUBNODE"
+        and edge.get("source") in target_ids
+        and edge.get("target") in target_ids
+    }
+    if not parent_ids_with_children:
+        return assessments
+    return [
+        item for item in assessments
+        if item.get("target_entity_id") not in parent_ids_with_children
+    ]
 
 
 def _collect_evidence_for_assessments(

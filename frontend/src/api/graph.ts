@@ -55,9 +55,10 @@ export function getAnalysisReach(node: string, direction: 'upstream' | 'downstre
   return request<ReachPayload>(`/api/analysis/reach?${params.toString()}`);
 }
 
-export function runDecisionAnalysis(payload: DecisionRequestPayload) {
+export function runDecisionAnalysis(payload: DecisionRequestPayload, signal?: AbortSignal) {
   return request<DecisionPayload>('/api/decision-analysis', {
     method: 'POST',
     body: JSON.stringify(payload),
+    signal,
   });
 }

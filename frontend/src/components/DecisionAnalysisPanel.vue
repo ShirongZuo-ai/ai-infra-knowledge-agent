@@ -41,6 +41,7 @@
         <el-select v-model="capabilities" multiple collapse-tags collapse-tags-tooltip placeholder="企业能力">
           <el-option label="软件开发" value="软件开发" />
           <el-option label="系统集成" value="系统集成" />
+          <el-option label="芯片设计" value="芯片设计" />
           <el-option label="硬件制造" value="硬件制造" />
           <el-option label="运维服务" value="运维服务" />
           <el-option label="渠道销售" value="渠道销售" />
@@ -229,7 +230,7 @@ const retrievalOptions = [
 
 const question = ref(demoQuestions[0]);
 const retrievalMode = ref<RetrievalMode>('graph_only');
-const capabilities = ref<string[]>(['软件开发', '系统集成']);
+const capabilities = ref<string[]>([]);
 const budgetLevel = ref('medium');
 const riskPreference = ref('balanced');
 const timeHorizon = ref('medium');
@@ -237,6 +238,8 @@ const loading = ref(false);
 const error = ref('');
 const result = ref<DecisionPayload | null>(null);
 const showAllDemoQuestions = ref(false);
+const activeRequestId = ref(0);
+let activeController: AbortController | null = null;
 
 const dimensionLabels: Record<string, string> = {
   capability_fit: '企业能力匹配度',
@@ -396,10 +399,15 @@ function applyQuestion(value: string) {
 async function submit() {
   const value = question.value.trim();
   if (!value) return;
+  activeController?.abort();
+  const requestId = activeRequestId.value + 1;
+  activeRequestId.value = requestId;
+  const controller = new AbortController();
+  activeController = controller;
   loading.value = true;
   error.value = '';
   try {
-    result.value = await runDecisionAnalysis({
+    const response = await runDecisionAnalysis({
       question: value,
       scenario: 'market_entry',
       retrieval_mode: retrievalMode.value,
@@ -409,11 +417,20 @@ async function submit() {
         risk_preference: riskPreference.value,
         time_horizon: timeHorizon.value,
       },
-    });
+    }, controller.signal);
+    if (requestId === activeRequestId.value) {
+      result.value = response;
+    }
   } catch (caught) {
-    error.value = caught instanceof Error ? caught.message : '决策分析请求失败';
+    if (controller.signal.aborted) return;
+    if (requestId === activeRequestId.value) {
+      error.value = caught instanceof Error ? caught.message : '决策分析请求失败';
+    }
   } finally {
-    loading.value = false;
+    if (requestId === activeRequestId.value) {
+      loading.value = false;
+      activeController = null;
+    }
   }
 }
 </script>

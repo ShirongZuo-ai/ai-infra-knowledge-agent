@@ -56,6 +56,53 @@ def source(url: str, title: str = "AI infra market report") -> Dict[str, Any]:
     }
 
 
+def tiny_decision_graph(assessments: List[Dict[str, Any]]) -> Dict[str, Any]:
+    return {
+        "nodes": [
+            {
+                "id": "node_l2_ai_server",
+                "name": "AI服务器",
+                "type": "IndustryNode",
+                "layer": "中游设施层",
+                "node_l1": "服务器与整机集成",
+                "node_l2": "AI服务器",
+                "node_l3": "",
+                "segment": "AI服务器",
+                "summary": "AI服务器整机集成环节",
+                "evidence_ids": ["ev_1", "ev_2", "ev_3"],
+            }
+        ],
+        "edges": [],
+        "evidence": [
+            {"id": "ev_1", "title": "AI server market", "summary": "AI服务器市场增长"},
+            {"id": "ev_2", "title": "AI server vendors", "summary": "服务器厂商竞争"},
+            {"id": "ev_3", "title": "AI server supply", "summary": "上游芯片供给影响交付"},
+        ],
+        "assessments": assessments,
+    }
+
+
+def assessment(
+    item_id: str,
+    assessment_type: str,
+    evidence_ids: Optional[List[str]] = None,
+    target: str = "node_l2_ai_server",
+    score: int = 3,
+) -> Dict[str, Any]:
+    return {
+        "id": item_id,
+        "assessment_id": item_id,
+        "target_entity_id": target,
+        "type": assessment_type,
+        "assessment_type": assessment_type,
+        "value_level": "中",
+        "score": score,
+        "summary": f"{assessment_type} assessment",
+        "basis": "基于已有证据形成的测试判断。",
+        "evidence_ids": evidence_ids if evidence_ids is not None else ["ev_1"],
+    }
+
+
 class DecisionAnalysisTest(unittest.TestCase):
     def setUp(self) -> None:
         self.graph = load_graph()
@@ -294,6 +341,99 @@ class DecisionAnalysisTest(unittest.TestCase):
         self.assertGreater(len(result["limitations"]), 0)
         self.assertEqual(result["candidate_segments"], [])
 
+    def test_complete_candidate_assessments_raise_confidence(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph(
+                [
+                    assessment("a1", "利润池"),
+                    assessment("a2", "控制点强度"),
+                    assessment("a3", "进入壁垒"),
+                    assessment("a4", "风险水平"),
+                ]
+            ),
+            DecisionRequestData(
+                question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？",
+                constraints={"company_capabilities": ["芯片设计"], "budget_level": "medium"},
+            ),
+        )
+
+        self.assertEqual(result["recommendation"]["target_id"], "node_l2_ai_server")
+        self.assertEqual(result["confidence"]["level"], "medium")
+        self.assertEqual(result["confidence_breakdown"]["missing_dimensions"], [])
+        self.assertGreater(result["confidence"]["score"], 0.4)
+
+    def test_missing_assessment_dimension_is_reported(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph(
+                [
+                    assessment("a1", "利润池"),
+                    assessment("a2", "控制点强度"),
+                    assessment("a4", "风险水平"),
+                ]
+            ),
+            DecisionRequestData(question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？"),
+        )
+
+        self.assertIn("entry_barriers", result["confidence_breakdown"]["missing_dimensions"])
+        self.assertTrue(any("进入壁垒" in item for item in result["limitations"]))
+
+    def test_legacy_assessment_type_aliases_are_grouped(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph(
+                [
+                    assessment("a1", "profit_pool"),
+                    assessment("a2", "控制点分析"),
+                    assessment("a3", "entry_barrier"),
+                    assessment("a4", "risk_assessment"),
+                ]
+            ),
+            DecisionRequestData(question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？"),
+        )
+
+        self.assertEqual(result["confidence_breakdown"]["missing_dimensions"], [])
+        self.assertEqual(set(result["trace"]["matched_assessment_ids"]), {"a1", "a2", "a3", "a4"})
+
+    def test_assessment_target_must_match_candidate(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph(
+                [
+                    assessment("a1", "利润池", target="other_node"),
+                    assessment("a2", "控制点强度"),
+                ]
+            ),
+            DecisionRequestData(question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？"),
+        )
+
+        self.assertNotIn("a1", result["trace"]["matched_assessment_ids"])
+        self.assertIn("profit_pool", result["confidence_breakdown"]["missing_dimensions"])
+
+    def test_invalid_assessment_evidence_is_not_counted_as_coverage(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph(
+                [
+                    assessment("a1", "利润池", evidence_ids=["missing_ev"]),
+                    assessment("a2", "控制点强度"),
+                    assessment("a3", "进入壁垒"),
+                    assessment("a4", "风险水平"),
+                ]
+            ),
+            DecisionRequestData(question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？"),
+        )
+
+        self.assertNotIn("a1", result["trace"]["matched_assessment_ids"])
+        self.assertIn("profit_pool", result["confidence_breakdown"]["missing_dimensions"])
+
+    def test_web_success_does_not_make_missing_assessments_high_confidence(self) -> None:
+        result = analyze_market_entry(
+            tiny_decision_graph([]),
+            DecisionRequestData(question="元鉴神州定位AI芯片和服务器，应该进入哪个环节？", retrieval_mode="graph_web"),
+            web_provider=RecordingProvider([source("https://example.com/source")]),
+        )
+
+        self.assertEqual(result["retrieval_mode_used"], "graph_web")
+        self.assertLess(result["confidence"]["score"], 0.75)
+        self.assertIn("profit_pool", result["confidence_breakdown"]["missing_dimensions"])
+
     def test_trace_ids_exist_in_graph(self) -> None:
         result = analyze_market_entry(
             self.graph,
@@ -341,6 +481,48 @@ class DecisionAnalysisTest(unittest.TestCase):
         ask = client.post("/api/ask", json={"question": "AI服务器属于哪个环节？"})
         self.assertEqual(ask.status_code, 200)
         self.assertIn("answer", ask.json())
+
+    def test_api_frontend_payload_recommends_l2_ai_server(self) -> None:
+        client = TestClient(app)
+        payload = {
+            "question": "元鉴神州是一家定位于AI芯片和服务器的企业，拥有芯片设计团队和渠道资源，可投入5000万元，希望3年内达到盈亏平衡，目标是增长。应该优先进入AI基建产业链的哪个环节？",
+            "scenario": "market_entry",
+            "retrieval_mode": "graph_only",
+            "constraints": {
+                "company_capabilities": [],
+                "budget_level": "medium",
+                "risk_preference": "balanced",
+                "time_horizon": "medium",
+            },
+        }
+
+        response = client.post("/api/decision-analysis", json=payload)
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["recommendation"]["target_id"], "node_l2_ai_server")
+        self.assertEqual(data["recommendation"]["target_name"], "AI服务器")
+        self.assertEqual(data["confidence"]["level"], "medium")
+        self.assertEqual(data["confidence_breakdown"]["missing_dimensions"], [])
+
+    def test_api_does_not_recommend_l3_monitoring_alerts_by_default(self) -> None:
+        client = TestClient(app)
+        payload = {
+            "question": "元鉴神州是一家定位于AI芯片和服务器的企业，拥有芯片设计团队和渠道资源，可投入5000万元，希望3年内达到盈亏平衡，目标是增长。应该优先进入AI基建产业链的哪个环节？",
+            "scenario": "market_entry",
+            "retrieval_mode": "graph_only",
+            "constraints": {
+                "company_capabilities": ["软件开发", "系统集成"],
+                "budget_level": "medium",
+                "risk_preference": "balanced",
+                "time_horizon": "medium",
+            },
+        }
+
+        response = client.post("/api/decision-analysis", json=payload)
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertNotEqual(data["recommendation"]["target_id"], "node_l3_monitoring_alerts")
+        self.assertTrue(all(not item.get("node_l3") for item in data["candidate_segments"]))
 
 
 if __name__ == "__main__":

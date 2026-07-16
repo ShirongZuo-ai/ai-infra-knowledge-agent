@@ -36,6 +36,37 @@ ASSESSMENT_GROUPS = {
     "risks": {"风险水平"},
 }
 
+ASSESSMENT_TYPE_ALIASES = {
+    "profit_pool": "利润池",
+    "profit pool": "利润池",
+    "利润池": "利润池",
+    "利润池分析": "利润池",
+    "control_point": "控制点强度",
+    "control_points": "控制点强度",
+    "control point": "控制点强度",
+    "control points": "控制点强度",
+    "控制点": "控制点强度",
+    "控制点强度": "控制点强度",
+    "控制点分析": "控制点强度",
+    "entry_barrier": "进入壁垒",
+    "entry_barriers": "进入壁垒",
+    "entry barrier": "进入壁垒",
+    "entry barriers": "进入壁垒",
+    "barrier": "进入壁垒",
+    "barriers": "进入壁垒",
+    "进入壁垒": "进入壁垒",
+    "准入壁垒": "进入壁垒",
+    "壁垒": "进入壁垒",
+    "risk": "风险水平",
+    "risk_assessment": "风险水平",
+    "risk analysis": "风险水平",
+    "风险": "风险水平",
+    "风险水平": "风险水平",
+    "风险分析": "风险水平",
+}
+
+NON_ENTRY_NODE_L1 = {"客户与场景", "政策与标准", "资本与市场"}
+
 DECISION_WEIGHTS = {
     "capability_fit": 0.35,
     "profit_pool": 0.15,
@@ -174,6 +205,7 @@ def analyze_market_entry(
         "recommendation": recommendation,
         "next_actions": _build_next_actions(recommendation, limitations),
         "confidence": confidence,
+        "confidence_breakdown": confidence.get("breakdown", {}),
         "limitations": limitations,
         "trace": trace,
     }
@@ -187,6 +219,8 @@ def _parse_constraints(question: str, constraints: Dict[str, Any]) -> Dict[str, 
     for label in CAPABILITY_KEYWORDS:
         if label in question and label not in capabilities:
             capabilities.append(label)
+    if any(term in question for term in ["渠道资源", "渠道能力", "渠道销售", "销售渠道"]) and "渠道销售" not in capabilities:
+        capabilities.append("渠道销售")
     return {
         "company_capabilities": capabilities,
         "budget_level": constraints.get("budget_level") or _infer_budget(question),
@@ -224,6 +258,7 @@ def _rank_candidate_segments(
         node for node in nodes
         if node.get("type") == "IndustryNode"
         and (node.get("node_l2") or node.get("node_l3"))
+        and _is_entry_candidate_node(node)
     ]
     question_hits = _matched_node_ids(nodes, question)
     candidates = []
@@ -285,6 +320,12 @@ def _score_dimensions(
         "competition_risk": _assessment_dimension(groups["risks"], positive=False),
         "evidence_completeness": _dimension(min(100, len(evidence_ids) * 20) if evidence_ids else None, "按可追溯 evidence_id 数量估计证据完整度。", evidence_ids),
     }
+
+
+def _is_entry_candidate_node(node: Dict[str, Any]) -> bool:
+    if node.get("node_l1") in NON_ENTRY_NODE_L1:
+        return False
+    return bool(node.get("node_l2")) and not node.get("node_l3")
 
 
 def _apply_new_entrant_adjustments(
@@ -575,19 +616,55 @@ def _safe_web_error(error: BaseException) -> str:
 
 def _build_confidence(candidates: List[Dict[str, Any]], limitations: List[str], has_web_sources: bool) -> Dict[str, Any]:
     if not candidates:
-        return {"level": "low", "score": 0.2, "basis": ["没有可排序候选环节。"]}
+        return {
+            "level": "low",
+            "score": 0.2,
+            "basis": ["没有可排序候选环节。"],
+            "breakdown": {
+                "base": 0.2,
+                "evidence": 0,
+                "assessment": 0,
+                "external_search": 0,
+                "limitation_penalty": 0,
+                "missing_dimensions": [],
+                "final_score": 0.2,
+            },
+        }
+    top = candidates[0]
     evidence_count = len(candidates[0].get("evidence_ids", []))
     assessment_count = len(candidates[0].get("assessment_ids", []))
-    score = 0.35 + min(0.25, evidence_count * 0.03) + min(0.25, assessment_count * 0.03)
+    missing_dimensions = [
+        key for key, value in top.get("dimension_scores", {}).items()
+        if value.get("score") is None
+    ]
+    base = 0.35
+    evidence_contribution = min(0.25, evidence_count * 0.03)
+    assessment_contribution = min(0.25, assessment_count * 0.03)
+    external_contribution = 0.05 if has_web_sources else 0
+    limitation_penalty = min(0.20, len(limitations) * 0.04)
+    score = base + evidence_contribution + assessment_contribution
     if has_web_sources:
-        score += 0.05
+        score += external_contribution
     if limitations:
-        score -= min(0.20, len(limitations) * 0.04)
+        score -= limitation_penalty
     score = round(max(0.1, min(0.9, score)), 2)
     return {
         "level": "high" if score >= 0.75 else "medium" if score >= 0.5 else "low",
         "score": score,
-        "basis": [f"候选环节 evidence_id 数量：{evidence_count}", f"候选环节 assessment_id 数量：{assessment_count}"] + limitations[:2],
+        "basis": [
+            f"候选环节 evidence_id 数量：{evidence_count}",
+            f"候选环节 assessment_id 数量：{assessment_count}",
+            f"缺失维度：{','.join(DIMENSION_LABELS.get(item, item) for item in missing_dimensions) or '无'}",
+        ] + limitations[:2],
+        "breakdown": {
+            "base": base,
+            "evidence": round(evidence_contribution, 2),
+            "assessment": round(assessment_contribution, 2),
+            "external_search": external_contribution,
+            "limitation_penalty": round(limitation_penalty, 2),
+            "missing_dimensions": missing_dimensions,
+            "final_score": score,
+        },
     }
 
 
@@ -647,13 +724,28 @@ def _matched_node_ids(nodes: List[Dict[str, Any]], question: str) -> Set[str]:
     compact = re.sub(r"\s+", "", question.lower())
     return {
         node["id"] for node in nodes
-        if node.get("name") and re.sub(r"\s+", "", str(node["name"]).lower()) in compact
+        if node.get("name") and _node_name_matches_question(str(node["name"]), compact)
     }
+
+
+def _node_name_matches_question(name: str, compact_question: str) -> bool:
+    compact_name = re.sub(r"\s+", "", name.lower())
+    if compact_name in compact_question:
+        return True
+    if compact_name.startswith("ai") and "ai" in compact_question:
+        rest = compact_name[2:]
+        if rest and rest in compact_question:
+            return True
+    return False
 
 
 def _assessments_by_target(graph: Dict[str, List[Dict[str, Any]]]) -> Dict[str, List[Dict[str, Any]]]:
     result: Dict[str, List[Dict[str, Any]]] = {}
+    valid_evidence_ids = {item.get("id") for item in graph.get("evidence", []) if item.get("id")}
     for item in graph.get("assessments", []):
+        item_evidence_ids = set(item.get("evidence_ids", []))
+        if item_evidence_ids and not item_evidence_ids.intersection(valid_evidence_ids):
+            continue
         result.setdefault(item.get("target_entity_id", ""), []).append(item)
     return result
 
@@ -661,10 +753,16 @@ def _assessments_by_target(graph: Dict[str, List[Dict[str, Any]]]) -> Dict[str, 
 def _group_assessments(items: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
     groups = {key: [] for key in ASSESSMENT_GROUPS}
     for item in items:
+        normalized_type = _normalize_assessment_type(item.get("type") or item.get("assessment_type", ""))
         for key, types in ASSESSMENT_GROUPS.items():
-            if item.get("type") in types:
+            if normalized_type in types:
                 groups[key].append(item)
     return groups
+
+
+def _normalize_assessment_type(value: str) -> str:
+    text = str(value or "").strip()
+    return ASSESSMENT_TYPE_ALIASES.get(text, ASSESSMENT_TYPE_ALIASES.get(text.lower(), text))
 
 
 def _segment_evidence_ids(graph: Dict[str, List[Dict[str, Any]]], node: Dict[str, Any], groups: Dict[str, List[Dict[str, Any]]]) -> List[str]:
