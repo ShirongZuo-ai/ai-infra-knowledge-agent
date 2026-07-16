@@ -67,7 +67,10 @@
                     <header class="business-value-card__summary">
                       <div class="business-value-card__score">
                         <span class="business-value-card__label">综合商业价值</span>
-                        <strong>{{ entry.result.business_value.score }}<small>/100</small></strong>
+                        <strong>
+                          {{ businessValueScoreText(entry.result.business_value.score) }}
+                          <small v-if="typeof entry.result.business_value.score === 'number'">/100</small>
+                        </strong>
                       </div>
                       <div class="business-value-card__badges">
                         <el-tag size="small" type="success">等级 {{ entry.result.business_value.grade }}</el-tag>
@@ -414,6 +417,16 @@ function shouldUseContextSubject(question: string) {
     '智算中心',
     '云算力',
     '大模型',
+    'AI基建产业链',
+    'AI基建行业',
+    '整个AI基建',
+    '产业链',
+    '整个产业链',
+    '全产业链',
+    '产业整体',
+    '行业整体',
+    '整体商业价值',
+    '整体价值',
     '液冷',
     '浪潮信息',
     'NVIDIA',
@@ -512,6 +525,10 @@ function businessScopeLabel(scope: string) {
     return '继承产业环节';
   }
   return '评估范围待确认';
+}
+
+function businessValueScoreText(score?: number | null) {
+  return typeof score === 'number' ? `${score}` : '待明确';
 }
 
 function sourceScopeLabel(scope?: string) {
