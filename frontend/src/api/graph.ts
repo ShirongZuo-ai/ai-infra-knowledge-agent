@@ -2,6 +2,8 @@ import { request } from '@/api/http';
 import type {
   AgentPayload,
   AskPayload,
+  DecisionPayload,
+  DecisionRequestPayload,
   GraphPayload,
   HealthPayload,
   NodeDetailPayload,
@@ -51,4 +53,12 @@ export function getAnalysisPath(source: string, target: string, k = 3) {
 export function getAnalysisReach(node: string, direction: 'upstream' | 'downstream', depth = 3) {
   const params = new URLSearchParams({ node, direction, depth: String(depth) });
   return request<ReachPayload>(`/api/analysis/reach?${params.toString()}`);
+}
+
+export function runDecisionAnalysis(payload: DecisionRequestPayload, signal?: AbortSignal) {
+  return request<DecisionPayload>('/api/decision-analysis', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  });
 }

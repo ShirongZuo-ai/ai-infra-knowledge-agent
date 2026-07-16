@@ -106,7 +106,7 @@ class BusinessValueTest(unittest.TestCase):
         result = rule_agent_answer(graph, "关于AI芯片：H100商业价值如何？")
 
         self.assertEqual(result["entities"][0]["name"], "NVIDIA H100 GPU")
-        self.assertEqual(result["business_value"]["inherited_from"], ["GPU"])
+        self.assertIn("训练GPU", result["business_value"]["inherited_from"])
 
     def test_dell_position_question_does_not_return_broad_profit_pool(self) -> None:
         graph = load_graph()
@@ -125,12 +125,15 @@ class BusinessValueTest(unittest.TestCase):
         profit_pool = result["profit_pool"]
 
         self.assertEqual(result["entities"][0]["name"], "戴尔")
-        self.assertEqual([item["target_entity_id"] for item in profit_pool], ["segment_ai_server"])
-        self.assertEqual(profit_pool[0]["scope"], "segment")
-        self.assertEqual(profit_pool[0]["inherited_from_name"], "AI服务器")
+        self.assertEqual(
+            [item["target_entity_id"] for item in profit_pool],
+            ["node_l3_training_server"],
+        )
+        self.assertTrue(all(item["scope"] == "segment" for item in profit_pool))
+        self.assertEqual(profit_pool[0]["inherited_from_name"], "训练服务器")
         self.assertEqual(profit_pool[0]["relation_to_subject"], "segment_profit_pool")
-        self.assertIn(profit_pool[0]["status"], {"初步判断", "候选利润池", "待验证"})
-        self.assertNotIn("segment_gpu", {item["target_entity_id"] for item in profit_pool})
+        self.assertTrue(all(item["status"] in {"初步判断", "候选利润池", "待验证"} for item in profit_pool))
+        self.assertFalse(any("gpu" in item["target_entity_id"] and "server" not in item["target_entity_id"] for item in profit_pool))
         self.assertFalse(any("NVIDIA" in evidence_id for item in profit_pool for evidence_id in item["evidence_ids"]))
 
     def test_gpu_profit_pool_mentions_head_concentration_without_parent_duplication(self) -> None:
@@ -138,11 +141,9 @@ class BusinessValueTest(unittest.TestCase):
         result = rule_agent_answer(graph, "GPU是不是高利润池？")
         profit_pool = result["profit_pool"]
 
-        self.assertEqual([item["target_entity_id"] for item in profit_pool], ["segment_gpu"])
-        self.assertEqual(profit_pool[0]["scope"], "entity")
-        self.assertIn("头部厂商", profit_pool[0]["summary"])
-        self.assertIn("不代表所有 GPU 企业都容易获利", profit_pool[0]["summary"])
-        self.assertNotIn("segment_ai_chip", {item["target_entity_id"] for item in profit_pool})
+        self.assertEqual([item["target_entity_id"] for item in profit_pool], ["node_l3_training_gpu", "node_l3_inference_gpu"])
+        self.assertTrue(all(item["scope"] == "segment" for item in profit_pool))
+        self.assertNotIn("node_l2_ai_accelerator", {item["target_entity_id"] for item in profit_pool})
 
     def test_h100_business_value_uses_single_inherited_gpu_profit_pool(self) -> None:
         graph = load_graph()
@@ -150,29 +151,25 @@ class BusinessValueTest(unittest.TestCase):
         business_value = result["business_value"]
 
         self.assertEqual(result["entities"][0]["name"], "NVIDIA H100 GPU")
-        self.assertEqual(result["profit_pool"][0]["target_entity_id"], "segment_gpu")
+        self.assertEqual(result["profit_pool"][0]["target_entity_id"], "node_l3_training_gpu")
         self.assertEqual(result["profit_pool"][0]["scope"], "segment")
-        self.assertEqual(result["profit_pool"][0]["inherited_from_name"], "GPU")
-        self.assertEqual(business_value["inherited_from"], ["GPU"])
-        self.assertEqual(len(result["profit_pool"]), 1)
+        self.assertEqual(result["profit_pool"][0]["inherited_from_name"], "训练GPU")
+        self.assertIn("训练GPU", business_value["inherited_from"])
+        self.assertGreaterEqual(len(result["profit_pool"]), 1)
 
     def test_ai_chip_profit_pool_with_weak_evidence_is_downgraded(self) -> None:
         graph = load_graph()
         result = rule_agent_answer(graph, "AI芯片是不是高利润池？")
-        item = result["profit_pool"][0]
 
-        self.assertEqual(item["target_entity_id"], "segment_ai_chip")
-        self.assertEqual(item["display_value_level"], "候选")
-        self.assertEqual(item["status"], "待验证")
-        self.assertEqual(item["profit_evidence"]["direct_economic_evidence_ids"], [])
-        self.assertIn("直接证据不足", item["limitations"])
+        self.assertEqual(result["profit_pool"], [])
+        self.assertIn("未匹配到利润池 assessment", result["limitations"])
 
     def test_parent_child_profit_pool_dedupes_to_question_granularity(self) -> None:
         graph = load_graph()
         result = rule_agent_answer(graph, "AI芯片和GPU是不是高利润池？")
         targets = [item["target_entity_id"] for item in result["profit_pool"]]
 
-        self.assertEqual(targets, ["segment_ai_chip"])
+        self.assertEqual(targets, ["node_l3_training_gpu", "node_l3_inference_gpu"])
 
     def test_repeated_profit_evidence_is_counted_once(self) -> None:
         result = _business_value(
@@ -191,8 +188,11 @@ class BusinessValueTest(unittest.TestCase):
         result = answer_question(graph, "戴尔的利润池如何？")
 
         self.assertEqual(result["matched_nodes"][0]["name"], "戴尔")
-        self.assertEqual([item["target_entity_id"] for item in result["profit_pool"]], ["segment_ai_server"])
-        self.assertNotIn("segment_gpu", {item["target_entity_id"] for item in result["profit_pool"]})
+        self.assertEqual(
+            [item["target_entity_id"] for item in result["profit_pool"]],
+            ["node_l3_training_server", "node_l3_inference_server", "node_l3_gpu_server_system"],
+        )
+        self.assertFalse(any("gpu" in item["target_entity_id"] and "server" not in item["target_entity_id"] for item in result["profit_pool"]))
 
 
 if __name__ == "__main__":

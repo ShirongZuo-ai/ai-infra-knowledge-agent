@@ -48,27 +48,50 @@
           <el-card class="main-card" shadow="never">
             <el-tabs v-model="activeMainTab" class="main-tabs">
               <el-tab-pane label="产业拆解" name="tree">
-                <IndustryTree
-                  :taxonomy="taxonomy"
-                  :active="activeMainTab === 'tree'"
-                  @select-node="selectNode"
-                />
+                <div
+                  class="workbench-tab-content"
+                  :class="{ 'workbench-tab-content--scroll': activeMainTab === 'tree' }"
+                >
+                  <IndustryTree
+                    :taxonomy="taxonomy"
+                    :active="activeMainTab === 'tree'"
+                    @select-node="selectNode"
+                  />
+                </div>
               </el-tab-pane>
               <el-tab-pane label="产业地图" name="map">
-                <IndustryMap
-                  v-loading="loading"
-                  :layers="mapLayers"
-                  :selected-node-id="selectedNodeId"
-                  @select-node="selectNode"
-                />
+                <div
+                  class="workbench-tab-content"
+                  :class="{ 'workbench-tab-content--canvas': activeMainTab === 'map' }"
+                >
+                  <IndustryMap
+                    v-loading="loading"
+                    :layers="mapLayers"
+                    :selected-node-id="selectedNodeId"
+                    @select-node="selectNode"
+                  />
+                </div>
               </el-tab-pane>
               <el-tab-pane label="关系网络" name="network">
-                <RelationNetwork
-                  :graph="graph"
-                  :selected-node-id="selectedNodeId"
-                  :active="activeMainTab === 'network'"
-                  @select-node="selectNode"
-                />
+                <div
+                  class="workbench-tab-content"
+                  :class="{ 'workbench-tab-content--canvas': activeMainTab === 'network' }"
+                >
+                  <RelationNetwork
+                    :graph="graph"
+                    :selected-node-id="selectedNodeId"
+                    :active="activeMainTab === 'network'"
+                    @select-node="selectNode"
+                  />
+                </div>
+              </el-tab-pane>
+              <el-tab-pane label="战略决策" name="decision">
+                <div
+                  class="workbench-tab-content"
+                  :class="{ 'workbench-tab-content--scroll': activeMainTab === 'decision' }"
+                >
+                  <DecisionAnalysisPanel />
+                </div>
               </el-tab-pane>
             </el-tabs>
           </el-card>
@@ -109,6 +132,7 @@ import {
 import { onMounted, ref } from 'vue';
 
 import AgentFloatingChat from '@/components/AgentFloatingChat.vue';
+import DecisionAnalysisPanel from '@/components/DecisionAnalysisPanel.vue';
 import IndustryMap from '@/components/IndustryMap.vue';
 import IndustryTree from '@/components/IndustryTree.vue';
 import LayerSidebar from '@/components/LayerSidebar.vue';

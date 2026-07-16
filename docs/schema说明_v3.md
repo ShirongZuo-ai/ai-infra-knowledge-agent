@@ -363,6 +363,8 @@ assessment_id,target_entity_id,assessment_type,value_level,score,summary,basis,e
 `assessments.csv` 用于存放对产业节点、产品/服务、企业主体的商业分析判断。  
 它不记录客观事实本身，而是基于实体、关系和证据形成可解释的结论。
 
+当前后端标准识别的核心 `assessment_type` 枚举包括：`利润池`、`控制点强度`、`进入壁垒`、`风险水平`。历史或英文别名（如 `profit_pool`、`control_point`、`entry_barrier`、`risk_assessment`、`控制点分析`、`风险分析`）会在服务层归一到上述标准类型；新增数据应优先直接填写标准中文枚举。
+
 ---
 
 ## 12. 分析表填写方式（本次重点）

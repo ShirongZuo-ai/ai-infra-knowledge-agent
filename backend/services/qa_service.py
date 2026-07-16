@@ -122,13 +122,20 @@ def _segment_nodes_for_entities(
     graph: Dict[str, List[Dict[str, Any]]],
     nodes: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    segment_names = {node.get("segment") for node in nodes if node.get("segment")}
+    segment_names = set()
+    for node in nodes:
+        for key in ["node_l3", "segment", "node_l2"]:
+            value = node.get(key)
+            if value:
+                segment_names.add(value)
     return [
         node for node in graph.get("nodes", [])
-        if node.get("type") == "IndustrySegment"
+        if node.get("type") in {"IndustrySegment", "IndustryNode"}
         and (
             node.get("name") in segment_names
             or node.get("segment") in segment_names
+            or node.get("node_l2") in segment_names
+            or node.get("node_l3") in segment_names
             or node.get("id") in segment_names
         )
     ]
@@ -154,7 +161,27 @@ def _filter_assessments(
     scoped = [
         item for item in candidates if item.get("target_entity_id") in target_node_ids
     ]
-    return scoped
+    return _prefer_specific_subnode_assessments(graph, scoped)
+
+
+def _prefer_specific_subnode_assessments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    target_ids = {item.get("target_entity_id") for item in assessments}
+    parent_ids_with_children = {
+        edge.get("source")
+        for edge in graph.get("edges", [])
+        if edge.get("relation_type") == "HAS_SUBNODE"
+        and edge.get("source") in target_ids
+        and edge.get("target") in target_ids
+    }
+    if not parent_ids_with_children:
+        return assessments
+    return [
+        item for item in assessments
+        if item.get("target_entity_id") not in parent_ids_with_children
+    ]
 
 
 def _collect_evidence_for_assessments(

@@ -59,3 +59,79 @@ docs/Agent技术方案.md
 Agent 技术方案文档。用于说明 Agent 的整体流程、输入输出格式、如何检索图谱、如何引用证据、后续如何扩展。
 docs/schema说明_v2.md
 数据表字段说明。本文档用于统一 AI 基建产业链知识图谱的数据结构、实体颗粒度、关系定义、证据支撑和分析判断方式。
+
+## 第三周：新进入者战略决策分析
+
+本周新增聚焦场景：企业新进入 AI 基建产业链时，判断优先进入哪个细分环节、为什么、进入条件、关键控制点、主要风险和下一步行动。
+
+### 后端运行
+
+```bash
+python3 -m pip install -r backend/requirements.txt
+python3 scripts/convert_csv_to_graph.py
+python3 -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+健康检查：
+
+```bash
+curl http://127.0.0.1:8000/api/health
+```
+
+第三周接口：
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/decision-analysis \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "一家具有软件开发和系统集成能力、预算中等的企业，准备进入 AI 基建产业链，应该优先进入哪个环节？",
+    "retrieval_mode": "graph_only",
+    "constraints": {
+      "company_capabilities": ["软件开发", "系统集成"],
+      "budget_level": "medium",
+      "risk_preference": "balanced",
+      "time_horizon": "medium"
+    }
+  }'
+```
+
+`retrieval_mode` 可选：
+
+| 值 | 含义 |
+|---|---|
+| `graph_only` | 只使用本地图谱、关系、evidence 和 assessments |
+| `graph_web` | 先使用图谱生成决策骨架，再检索互联网补充；失败时自动降级为 `graph_only` |
+
+### 前端运行
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+打开 Vite 输出的本地地址后，在主工作台选择“战略决策”tab。默认演示问题为：
+
+> 一家具有软件开发和系统集成能力、预算中等的企业，准备进入 AI 基建产业链，应该优先进入哪个环节？
+
+### 配置
+
+`.env.example` 提供本地配置模板。不要提交真实 API Key。
+
+| 配置 | 用途 |
+|---|---|
+| `LLM_*` | 可选 DeepSeek 结构化生成，未配置或失败时使用后端 fallback |
+| `BRAVE_SEARCH_API_KEY` | 可选 Brave Search Key；配置后 `graph_web` 优先使用 Brave |
+| `WEB_SEARCH_CONNECT_TIMEOUT_SECONDS` | `graph_web` 单个 provider 连接/TLS 握手超时，默认 5 秒 |
+| `WEB_SEARCH_REQUEST_TIMEOUT_SECONDS` | `graph_web` 单个 provider 请求/读取超时，默认 8 秒 |
+| `WEB_SEARCH_TOTAL_TIMEOUT_SECONDS` | `graph_web` 外部检索阶段全局时间预算，默认 12 秒 |
+| `WEB_SEARCH_MIN_RESULTS` | Brave 结果达到该数量时跳过 fallback，默认 3 |
+| `VITE_API_BASE_URL` | 前端请求后端地址，见 `frontend/.env.example` |
+
+### 验证命令
+
+```bash
+python3 -m compileall backend
+python3 -m unittest discover backend/tests
+cd frontend && npm run type-check && npm run build
+```

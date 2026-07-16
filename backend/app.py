@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any, Dict, Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from backend.services.graph_loader import get_node_detail, load_graph
 from backend.services.agent_service import deepseek_agent_answer, rule_agent_answer
+from backend.services.decision_service import DecisionRequestData, analyze_market_entry
 from backend.services.graph_analysis import get_analyzer
 from backend.services.llm_client import LLMJSONParseError
 from backend.services.qa_service import answer_question
@@ -26,6 +27,13 @@ app.add_middleware(
 class AskRequest(BaseModel):
     question: str
     mode: str = "rules"
+
+
+class DecisionAnalysisRequest(BaseModel):
+    question: str
+    scenario: str = "market_entry"
+    retrieval_mode: Literal["graph_only", "graph_web"] = "graph_only"
+    constraints: Optional[Dict[str, Any]] = None
 
 
 @app.get("/api/health")
@@ -118,6 +126,26 @@ def ask(request: AskRequest) -> Dict[str, Any]:
             ).strip()
             return fallback
     raise HTTPException(status_code=400, detail="mode must be 'rules' or 'deepseek'")
+
+
+@app.post("/api/decision-analysis")
+def decision_analysis(request: DecisionAnalysisRequest) -> Dict[str, Any]:
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+    if request.scenario != "market_entry":
+        raise HTTPException(status_code=400, detail="scenario must be 'market_entry'")
+    try:
+        return analyze_market_entry(
+            load_graph(),
+            DecisionRequestData(
+                question=request.question,
+                scenario=request.scenario,
+                retrieval_mode=request.retrieval_mode,
+                constraints=request.constraints,
+            ),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/agent")
