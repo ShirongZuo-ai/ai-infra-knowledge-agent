@@ -1,5 +1,8 @@
 import os
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from html import unescape
 from typing import Any, Dict, List, Optional
@@ -7,13 +10,33 @@ from urllib.parse import parse_qs, quote, quote_plus, urlparse
 
 import httpx
 
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
 
 DEFAULT_WEB_SEARCH_MAX_RESULTS = 5
-DEFAULT_WEB_SEARCH_TIMEOUT_SECONDS = 8.0
+DEFAULT_WEB_SEARCH_CONNECT_TIMEOUT_SECONDS = 5.0
+DEFAULT_WEB_SEARCH_REQUEST_TIMEOUT_SECONDS = 8.0
+DEFAULT_WEB_SEARCH_TOTAL_TIMEOUT_SECONDS = 12.0
+DEFAULT_WEB_SEARCH_MIN_RESULTS = 3
+
+if load_dotenv:
+    load_dotenv()
 
 
 class WebSearchError(RuntimeError):
     pass
+
+
+@dataclass
+class WebSearchRunResult:
+    sources: List[Dict[str, Any]]
+    status: str
+    attempts: List[Dict[str, Any]]
+    elapsed_ms: int
+    timed_out: bool = False
 
 
 class WebSearchProvider:
@@ -30,18 +53,25 @@ class WebSearchProviderChain(WebSearchProvider):
         self.providers = providers
 
     def search(self, query: str, max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS) -> List[Dict[str, Any]]:
-        failures = []
-        for provider in self.providers:
-            provider_name = getattr(provider, "name", provider.__class__.__name__)
-            try:
-                results = provider.search(query, max_results=max_results)
-            except Exception as exc:
-                failures.append(f"{provider_name}: {exc}")
-                continue
-            if results:
-                return _dedupe_sources(results)[:max_results]
-            failures.append(f"{provider_name}: returned 0 results")
-        raise WebSearchError("all providers failed: " + " | ".join(failures))
+        result = self.search_many([query], max_results=max_results)
+        if result.sources:
+            return result.sources
+        raise WebSearchError(_attempts_summary(result.attempts) or "all providers failed")
+
+    def search_many(
+        self,
+        queries: List[str],
+        max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS,
+        min_results: Optional[int] = None,
+        total_timeout_seconds: Optional[float] = None,
+    ) -> WebSearchRunResult:
+        return search_with_budget(
+            self.providers,
+            queries,
+            max_results=max_results,
+            min_results=min_results,
+            total_timeout_seconds=total_timeout_seconds,
+        )
 
 
 class BraveSearchProvider(WebSearchProvider):
@@ -49,7 +79,7 @@ class BraveSearchProvider(WebSearchProvider):
 
     def __init__(self, api_key: str, timeout_seconds: Optional[float] = None) -> None:
         self.api_key = api_key
-        self.timeout_seconds = timeout_seconds or _web_search_timeout()
+        self.timeout_seconds = timeout_seconds or _web_search_request_timeout()
 
     def search(self, query: str, max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS) -> List[Dict[str, Any]]:
         if not query.strip():
@@ -63,7 +93,10 @@ class BraveSearchProvider(WebSearchProvider):
                     "Accept-Encoding": "gzip",
                     "X-Subscription-Token": self.api_key,
                 },
-                timeout=httpx.Timeout(self.timeout_seconds, connect=min(3.0, self.timeout_seconds)),
+                timeout=httpx.Timeout(
+                    self.timeout_seconds,
+                    connect=_web_search_connect_timeout(self.timeout_seconds),
+                ),
                 follow_redirects=True,
             )
             response.raise_for_status()
@@ -101,7 +134,7 @@ class DuckDuckGoLiteSearchProvider(WebSearchProvider):
     name = "duckduckgo_lite"
 
     def __init__(self, timeout_seconds: Optional[float] = None) -> None:
-        self.timeout_seconds = timeout_seconds or _web_search_timeout()
+        self.timeout_seconds = timeout_seconds or _web_search_request_timeout()
 
     def search(self, query: str, max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS) -> List[Dict[str, Any]]:
         if not query.strip():
@@ -112,7 +145,10 @@ class DuckDuckGoLiteSearchProvider(WebSearchProvider):
                 "https://duckduckgo.com/html/",
                 params={"q": query},
                 headers={"User-Agent": "ai-infra-knowledge-agent/1.0"},
-                timeout=httpx.Timeout(self.timeout_seconds, connect=min(3.0, self.timeout_seconds)),
+                timeout=httpx.Timeout(
+                    self.timeout_seconds,
+                    connect=_web_search_connect_timeout(self.timeout_seconds),
+                ),
                 follow_redirects=True,
             )
             response.raise_for_status()
@@ -129,7 +165,7 @@ class WikipediaSearchProvider(WebSearchProvider):
 
     def __init__(self, language: str = "zh", timeout_seconds: Optional[float] = None) -> None:
         self.language = language
-        self.timeout_seconds = timeout_seconds or _web_search_timeout()
+        self.timeout_seconds = timeout_seconds or _web_search_request_timeout()
 
     def search(self, query: str, max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS) -> List[Dict[str, Any]]:
         if not query.strip():
@@ -147,7 +183,10 @@ class WikipediaSearchProvider(WebSearchProvider):
                     "srlimit": min(max_results, 10),
                 },
                 headers={"User-Agent": "ai-infra-knowledge-agent/1.0"},
-                timeout=httpx.Timeout(self.timeout_seconds, connect=min(3.0, self.timeout_seconds)),
+                timeout=httpx.Timeout(
+                    self.timeout_seconds,
+                    connect=_web_search_connect_timeout(self.timeout_seconds),
+                ),
                 follow_redirects=True,
             )
             response.raise_for_status()
@@ -192,6 +231,192 @@ def get_default_web_search_provider() -> WebSearchProvider:
         ]
     )
     return WebSearchProviderChain(providers)
+
+
+def search_with_budget(
+    providers: List[WebSearchProvider],
+    queries: List[str],
+    max_results: int = DEFAULT_WEB_SEARCH_MAX_RESULTS,
+    min_results: Optional[int] = None,
+    total_timeout_seconds: Optional[float] = None,
+) -> WebSearchRunResult:
+    start = time.monotonic()
+    min_needed = min_results if min_results is not None else _web_search_min_results()
+    total_budget = total_timeout_seconds if total_timeout_seconds is not None else _web_search_total_timeout()
+    clean_queries = [query.strip() for query in queries if query.strip()]
+    if not providers or not clean_queries or total_budget <= 0:
+        return WebSearchRunResult([], "degraded", [], 0, timed_out=total_budget <= 0)
+
+    primary = providers[:1]
+    fallback = providers[1:]
+    attempts: List[Dict[str, Any]] = []
+    sources: List[Dict[str, Any]] = []
+    timed_out = False
+
+    primary_result = _run_provider_group(
+        primary,
+        clean_queries,
+        max_results=max_results,
+        deadline=start + total_budget,
+        stop_after_results=max(min_needed, 1),
+    )
+    attempts.extend(primary_result.attempts)
+    sources = _dedupe_sources(sources + primary_result.sources)[:max_results]
+    timed_out = timed_out or primary_result.timed_out
+
+    if len(sources) < min_needed and fallback and not timed_out:
+        fallback_result = _run_provider_group(
+            fallback,
+            clean_queries,
+            max_results=max_results,
+            deadline=start + total_budget,
+            stop_after_results=max_results,
+        )
+        attempts.extend(fallback_result.attempts)
+        sources = _dedupe_sources(sources + fallback_result.sources)[:max_results]
+        timed_out = timed_out or fallback_result.timed_out
+
+    elapsed_ms = int((time.monotonic() - start) * 1000)
+    if timed_out and not sources:
+        status = "timeout"
+    elif len(sources) >= min_needed:
+        status = "success"
+    elif sources:
+        status = "partial"
+    else:
+        status = "degraded"
+    return WebSearchRunResult(sources, status, attempts, elapsed_ms, timed_out=timed_out)
+
+
+def _run_provider_group(
+    providers: List[WebSearchProvider],
+    queries: List[str],
+    max_results: int,
+    deadline: float,
+    stop_after_results: int,
+) -> WebSearchRunResult:
+    attempts: List[Dict[str, Any]] = []
+    sources: List[Dict[str, Any]] = []
+    pending = {}
+    timed_out = False
+    cancelled_pending = False
+    started = time.monotonic()
+    max_workers = max(1, min(len(providers) * len(queries), 8))
+    executor = ThreadPoolExecutor(max_workers=max_workers)
+    try:
+        for provider in providers:
+            for query in queries:
+                pending[executor.submit(_search_provider_once, provider, query, max_results)] = (
+                    _provider_label(provider),
+                    query,
+                )
+
+        while pending:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                timed_out = True
+                break
+            done, _ = wait(pending, timeout=remaining, return_when=FIRST_COMPLETED)
+            if not done:
+                timed_out = True
+                break
+            for future in done:
+                pending.pop(future, None)
+                try:
+                    attempt, results = future.result()
+                except Exception as exc:
+                    provider_name, query = pending.get(future, ("unknown", ""))
+                    attempt = _attempt(provider_name, query, "error", 0, 0, exc)
+                    results = []
+                attempts.append(attempt)
+                sources = _dedupe_sources(sources + results)[:max_results]
+            if len(sources) >= stop_after_results:
+                cancelled_pending = bool(pending)
+                break
+    finally:
+        for future in pending:
+            future.cancel()
+        executor.shutdown(wait=False, cancel_futures=True)
+
+    pending_status = "timeout" if timed_out else "cancelled" if cancelled_pending else "cancelled"
+    for future, (provider_name, query) in pending.items():
+        attempts.append(_attempt(provider_name, query, pending_status, 0, int((time.monotonic() - started) * 1000)))
+    elapsed_ms = int((time.monotonic() - started) * 1000)
+    status = "timeout" if timed_out and not sources else "partial" if sources else "degraded"
+    if len(sources) >= stop_after_results:
+        status = "success"
+    return WebSearchRunResult(sources, status, attempts, elapsed_ms, timed_out=timed_out)
+
+
+def _search_provider_once(
+    provider: WebSearchProvider,
+    query: str,
+    max_results: int,
+) -> tuple:
+    start = time.monotonic()
+    provider_name = _provider_label(provider)
+    try:
+        results = _dedupe_sources(provider.search(query, max_results=max_results))[:max_results]
+    except Exception as exc:
+        elapsed_ms = int((time.monotonic() - start) * 1000)
+        status = "timeout" if _is_timeout_error(exc) else "error"
+        return _attempt(provider_name, query, status, 0, elapsed_ms, exc), []
+    elapsed_ms = int((time.monotonic() - start) * 1000)
+    status = "success" if results else "empty"
+    return _attempt(provider_name, query, status, len(results), elapsed_ms), results
+
+
+def _provider_label(provider: WebSearchProvider) -> str:
+    name = getattr(provider, "name", provider.__class__.__name__)
+    language = getattr(provider, "language", "")
+    return f"{name}_{language}" if language else str(name)
+
+
+def _attempt(
+    provider_name: str,
+    query: str,
+    status: str,
+    result_count: int,
+    elapsed_ms: int,
+    error: Optional[BaseException] = None,
+) -> Dict[str, Any]:
+    item: Dict[str, Any] = {
+        "provider": provider_name,
+        "status": status,
+        "result_count": result_count,
+        "elapsed_ms": elapsed_ms,
+        "query": query[:160],
+    }
+    if error:
+        item["error_type"] = error.__class__.__name__
+        item["error"] = _safe_error_message(error)
+    return item
+
+
+def _safe_error_message(error: BaseException) -> str:
+    message = str(error)
+    brave_key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+    if brave_key:
+        message = message.replace(brave_key, "[redacted]")
+    return message[:240]
+
+
+def _is_timeout_error(error: BaseException) -> bool:
+    text = f"{error.__class__.__name__} {error}".lower()
+    return "timeout" in text or "timed out" in text
+
+
+def _attempts_summary(attempts: List[Dict[str, Any]]) -> str:
+    parts = []
+    for item in attempts[:8]:
+        provider = item.get("provider", "provider")
+        status = item.get("status", "error")
+        count = item.get("result_count", 0)
+        elapsed = item.get("elapsed_ms", 0)
+        error_type = item.get("error_type")
+        suffix = f", {error_type}" if error_type else ""
+        parts.append(f"{provider}: {status}, results={count}, elapsed_ms={elapsed}{suffix}")
+    return " | ".join(parts)
 
 
 def _parse_duckduckgo_html(html: str, query: str, max_results: int) -> List[Dict[str, Any]]:
@@ -249,7 +474,10 @@ def _dedupe_sources(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     results = []
     for item in items:
         url = item.get("url")
+        title = str(item.get("title") or "").strip()
         if not _is_real_http_url(url) or url in seen:
+            continue
+        if not title and not str(url).strip():
             continue
         seen.add(url)
         results.append(item)
@@ -261,12 +489,46 @@ def _clean_html(value: str) -> str:
     return re.sub(r"\s+", " ", unescape(text)).strip()
 
 
-def _web_search_timeout() -> float:
-    raw_value = os.getenv("WEB_SEARCH_TIMEOUT_SECONDS", str(DEFAULT_WEB_SEARCH_TIMEOUT_SECONDS)).strip()
+def _web_search_request_timeout() -> float:
+    raw_value = os.getenv(
+        "WEB_SEARCH_REQUEST_TIMEOUT_SECONDS",
+        os.getenv("WEB_SEARCH_TIMEOUT_SECONDS", str(DEFAULT_WEB_SEARCH_REQUEST_TIMEOUT_SECONDS)),
+    ).strip()
     try:
         return float(raw_value)
     except ValueError:
-        return DEFAULT_WEB_SEARCH_TIMEOUT_SECONDS
+        return DEFAULT_WEB_SEARCH_REQUEST_TIMEOUT_SECONDS
+
+
+def _web_search_connect_timeout(total_timeout_seconds: float) -> float:
+    raw_value = os.getenv(
+        "WEB_SEARCH_CONNECT_TIMEOUT_SECONDS",
+        str(DEFAULT_WEB_SEARCH_CONNECT_TIMEOUT_SECONDS),
+    ).strip()
+    try:
+        connect_timeout = float(raw_value)
+    except ValueError:
+        connect_timeout = DEFAULT_WEB_SEARCH_CONNECT_TIMEOUT_SECONDS
+    return min(connect_timeout, total_timeout_seconds)
+
+
+def _web_search_total_timeout() -> float:
+    raw_value = os.getenv(
+        "WEB_SEARCH_TOTAL_TIMEOUT_SECONDS",
+        str(DEFAULT_WEB_SEARCH_TOTAL_TIMEOUT_SECONDS),
+    ).strip()
+    try:
+        return float(raw_value)
+    except ValueError:
+        return DEFAULT_WEB_SEARCH_TOTAL_TIMEOUT_SECONDS
+
+
+def _web_search_min_results() -> int:
+    raw_value = os.getenv("WEB_SEARCH_MIN_RESULTS", str(DEFAULT_WEB_SEARCH_MIN_RESULTS)).strip()
+    try:
+        return max(1, int(raw_value))
+    except ValueError:
+        return DEFAULT_WEB_SEARCH_MIN_RESULTS
 
 
 def build_market_entry_search_queries(limitations: List[str], candidate_names: List[str]) -> List[str]:

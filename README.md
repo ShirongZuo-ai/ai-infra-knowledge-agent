@@ -121,7 +121,11 @@ npm run dev
 | 配置 | 用途 |
 |---|---|
 | `LLM_*` | 可选 DeepSeek 结构化生成，未配置或失败时使用后端 fallback |
-| `WEB_SEARCH_TIMEOUT_SECONDS` | `graph_web` 免费 Web 检索超时 |
+| `BRAVE_SEARCH_API_KEY` | 可选 Brave Search Key；配置后 `graph_web` 优先使用 Brave |
+| `WEB_SEARCH_CONNECT_TIMEOUT_SECONDS` | `graph_web` 单个 provider 连接/TLS 握手超时，默认 5 秒 |
+| `WEB_SEARCH_REQUEST_TIMEOUT_SECONDS` | `graph_web` 单个 provider 请求/读取超时，默认 8 秒 |
+| `WEB_SEARCH_TOTAL_TIMEOUT_SECONDS` | `graph_web` 外部检索阶段全局时间预算，默认 12 秒 |
+| `WEB_SEARCH_MIN_RESULTS` | Brave 结果达到该数量时跳过 fallback，默认 3 |
 | `VITE_API_BASE_URL` | 前端请求后端地址，见 `frontend/.env.example` |
 
 ### 验证命令

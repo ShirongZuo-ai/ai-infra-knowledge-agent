@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Set
@@ -15,6 +16,7 @@ from backend.services.llm_client import (
 from backend.services.web_search import (
     WebSearchError,
     WebSearchProvider,
+    WebSearchProviderChain,
     build_market_entry_search_queries,
     get_default_web_search_provider,
 )
@@ -100,24 +102,36 @@ def analyze_market_entry(
 
     if retrieval_mode == "graph_web":
         provider = web_provider or get_default_web_search_provider()
-        provider_failures: List[str] = []
         query_names = [item["name"] for item in selected_candidates]
-        for query in build_market_entry_search_queries(limitations, query_names)[:5]:
-            try:
-                web_sources.extend(provider.search(query, max_results=3))
-            except (WebSearchError, Exception) as exc:
-                provider_failures.append(f"{query} -> {exc}")
-        web_sources = _dedupe_sources(web_sources)[:5]
+        queries = build_market_entry_search_queries(limitations, query_names)[:5]
+        web_search_result = _run_web_search(provider, queries)
+        web_sources = web_search_result.get("sources", [])
+        web_search_status = web_search_result.get("status", "degraded")
+        web_search_timed_out = bool(web_search_result.get("timed_out"))
+        provider_failures = _provider_failure_summaries(web_search_result.get("attempts", []))
         if web_sources:
-            if provider_failures:
-                limitations.append("部分外部检索 provider 失败，已使用可用来源继续分析：" + "；".join(provider_failures[:2]))
+            if web_search_status in {"partial", "timeout"} or provider_failures:
+                limitations.append(
+                    "部分外部检索 provider 失败或超时，已使用可用来源继续分析："
+                    + "；".join(provider_failures[:2])
+                )
         else:
-            if provider_failures:
+            if web_search_timed_out:
+                limitations.append("外部检索达到全局时间预算，已安全降级为基础模式：" + "；".join(provider_failures[:3]))
+            elif provider_failures:
                 limitations.append("外部检索全部失败，已安全降级为基础模式：" + "；".join(provider_failures[:3]))
             else:
                 limitations.append("升级模式未检索到可用外部来源，未伪造 URL，回答退化为仅基于图谱。")
             retrieval_mode_used = "graph_only"
             web_sources = []
+    else:
+        web_search_result = {
+            "status": "skipped",
+            "sources": [],
+            "attempts": [],
+            "elapsed_ms": 0,
+            "timed_out": False,
+        }
 
     recommendation = _build_recommendation(selected_candidates)
     answer = _generate_decision_answer(
@@ -146,6 +160,13 @@ def analyze_market_entry(
         "relations": context["relations"],
         "evidence": context["evidence"],
         "web_sources": web_sources if retrieval_mode_used == "graph_web" else [],
+        "web_search": {
+            "status": web_search_result.get("status", "skipped"),
+            "elapsed_ms": web_search_result.get("elapsed_ms", 0),
+            "timed_out": web_search_result.get("timed_out", False),
+            "source_count": len(web_sources) if retrieval_mode_used == "graph_web" else 0,
+            "attempts": web_search_result.get("attempts", []),
+        },
         "profit_pool": context["assessment_groups"]["profit_pool"],
         "control_points": context["assessment_groups"]["control_points"],
         "risk_factors": context["assessment_groups"]["risks"],
@@ -496,6 +517,60 @@ def _build_next_actions(recommendation: Dict[str, Any], limitations: List[str]) 
         "梳理上游依赖和关键控制点，形成进入前的资源缺口清单。",
         "针对局限项补充证据：" + (limitations[0] if limitations else "暂无优先缺口。"),
     ]
+
+
+def _run_web_search(provider: WebSearchProvider, queries: List[str]) -> Dict[str, Any]:
+    chain = provider if hasattr(provider, "search_many") else WebSearchProviderChain([provider])
+    try:
+        result = chain.search_many(queries, max_results=5)
+    except (WebSearchError, Exception) as exc:
+        return {
+            "status": "degraded",
+            "sources": [],
+            "elapsed_ms": 0,
+            "timed_out": False,
+            "attempts": [
+                {
+                    "provider": getattr(provider, "name", provider.__class__.__name__),
+                    "status": "error",
+                    "result_count": 0,
+                    "elapsed_ms": 0,
+                    "error_type": exc.__class__.__name__,
+                    "error": _safe_web_error(exc),
+                }
+            ],
+        }
+    return {
+        "status": result.status,
+        "sources": result.sources,
+        "elapsed_ms": result.elapsed_ms,
+        "timed_out": result.timed_out,
+        "attempts": result.attempts,
+    }
+
+
+def _provider_failure_summaries(attempts: List[Dict[str, Any]]) -> List[str]:
+    failures = []
+    for item in attempts:
+        status = item.get("status")
+        if status not in {"timeout", "empty", "error"}:
+            continue
+        provider = item.get("provider", "provider")
+        elapsed_ms = item.get("elapsed_ms", 0)
+        error_type = item.get("error_type")
+        if error_type:
+            failures.append(f"{provider} {status} ({error_type}, {elapsed_ms}ms)")
+        else:
+            failures.append(f"{provider} {status} ({elapsed_ms}ms)")
+    return failures
+
+
+def _safe_web_error(error: BaseException) -> str:
+    message = str(error)
+    brave_key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+    if brave_key:
+        message = message.replace(brave_key, "[redacted]")
+    return message[:240]
 
 
 def _build_confidence(candidates: List[Dict[str, Any]], limitations: List[str], has_web_sources: bool) -> Dict[str, Any]:
