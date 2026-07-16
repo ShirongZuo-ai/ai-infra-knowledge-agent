@@ -343,29 +343,6 @@ def convert_assessments(rows):
     return assessments
 
 
-def dedupe_edges(edges, warnings):
-    grouped = {}
-    duplicate_count = 0
-    for edge in edges:
-        key = (edge["source"], edge["target"], edge["type"])
-        existing = grouped.get(key)
-        if not existing:
-            grouped[key] = edge
-            continue
-        duplicate_count += 1
-        existing_evidence = set(existing.get("evidence_ids", []))
-        for evidence_id in edge.get("evidence_ids", []):
-            if evidence_id not in existing_evidence:
-                existing["evidence_ids"].append(evidence_id)
-                existing_evidence.add(evidence_id)
-        if len(edge.get("summary", "")) > len(existing.get("summary", "")):
-            existing["summary"] = edge["summary"]
-            existing["description"] = edge["description"]
-    if duplicate_count:
-        warnings.append(f"已合并 {duplicate_count} 条 source/target/type 完全相同的重复关系。")
-    return list(grouped.values())
-
-
 def dedupe_assessments(assessments, warnings):
     grouped = {}
     duplicate_count = 0
@@ -437,8 +414,6 @@ def convert(args):
     dropped = len(edges) - len(kept_edges)
     if dropped:
         warnings.append(f"已过滤 {dropped} 条悬空边(端点实体不存在)。")
-    kept_edges = dedupe_edges(kept_edges, warnings)
-
     converted_assessments = convert_assessments(assessments)
     kept_assessments = [
         item for item in converted_assessments

@@ -60,17 +60,33 @@ class DataIntegrityTest(unittest.TestCase):
         ]
         self.assertEqual(missing, [])
 
-    def test_runtime_graph_has_no_duplicate_relation_or_assessment_semantics(self) -> None:
-        relation_keys = [
-            (edge.get("source"), edge.get("target"), edge.get("type"))
-            for edge in self.graph["edges"]
-        ]
+    def test_runtime_graph_preserves_all_endpoint_valid_csv_relations(self) -> None:
+        import csv
+
+        with (PROJECT_ROOT / "data" / "entities.csv").open("r", encoding="utf-8-sig", newline="") as file:
+            entity_rows = list(csv.DictReader(file))
+        with (PROJECT_ROOT / "data" / "relations.csv").open("r", encoding="utf-8-sig", newline="") as file:
+            relation_rows = list(csv.DictReader(file))
+
+        entity_ids = {row["entity_id"].strip() for row in entity_rows}
+        valid_relation_ids = {
+            row["relation_id"].strip()
+            for row in relation_rows
+            if row["source_entity_id"].strip() in entity_ids
+            and row["target_entity_id"].strip() in entity_ids
+        }
+        graph_relation_ids = {edge["id"] for edge in self.graph["edges"]}
+
+        self.assertEqual(len(self.graph["nodes"]), len(entity_rows))
+        self.assertEqual(len(self.graph["edges"]), len(valid_relation_ids))
+        self.assertEqual(graph_relation_ids, valid_relation_ids)
+
+    def test_runtime_graph_has_no_duplicate_assessment_semantics(self) -> None:
         assessment_keys = [
             (item.get("target_entity_id"), item.get("type"), item.get("summary"))
             for item in self.graph["assessments"]
         ]
 
-        self.assertEqual(len(relation_keys), len(set(relation_keys)))
         self.assertEqual(len(assessment_keys), len(set(assessment_keys)))
 
     def test_csv_to_graph_generation_is_repeatable(self) -> None:
