@@ -147,6 +147,23 @@ BUSINESS_VALUE_TERMS = {
     "投资收益率",
     "市场份额",
 }
+INDUSTRY_BUSINESS_SCOPE_TERMS = {
+    "AI基建产业链",
+    "AI 基建产业链",
+    "AI基建行业",
+    "AI 基建行业",
+    "整个产业链",
+    "全产业链",
+    "产业整体",
+    "行业整体",
+    "整体商业价值",
+    "整体价值",
+    "产业总体",
+    "整个AI基建",
+    "整个 AI 基建",
+}
+SEGMENT_SCOPE_TERMS = {"环节", "细分环节", "赛道", "板块"}
+PRONOUN_CONTEXT_TERMS = {"它", "其", "该", "这个", "这"}
 PROFIT_TERMS = {"利润池", "利润", "高利润", "赚钱", "毛利", "价值", "利润空间"}
 CONTROL_TERMS = {"控制点", "卡点", "壁垒", "进入壁垒", "关键资源", "控制力"}
 RISK_TERMS = {"风险", "不确定性", "约束"}
@@ -282,7 +299,7 @@ def rule_agent_answer(
         return _industry_structure_answer(graph, question)
 
     nodes_by_id = _node_map(graph)
-    linked_ids = (intent or {}).get("entity_ids") or []
+    linked_ids = _validated_intent_entity_ids(graph, question, (intent or {}).get("entity_ids") or [])
     linked_nodes = [nodes_by_id[i] for i in linked_ids if i in nodes_by_id]
     context = build_agent_context(
         graph,
@@ -369,7 +386,21 @@ def build_agent_context(
     nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes))
     directly_matched_node_ids = _exact_question_node_ids(focus_question, nodes)
     direct_scope_nodes = [node for node in nodes if node.get("id") in directly_matched_node_ids]
-    primary_scope_nodes = direct_scope_nodes[:1] or nodes[:1]
+    business_scope = (
+        _resolve_business_value_scope(graph, question, context_entity, direct_scope_nodes)
+        if answer_type == ANSWER_TYPES["business_value"]
+        else {"scope": "default", "target_nodes": None, "assumption": ""}
+    )
+    if answer_type == ANSWER_TYPES["business_value"]:
+        scope_targets = business_scope.get("target_nodes")
+        if scope_targets is not None:
+            primary_scope_nodes = list(scope_targets)
+        elif business_scope.get("scope") == "industry":
+            primary_scope_nodes = []
+        else:
+            primary_scope_nodes = []
+    else:
+        primary_scope_nodes = direct_scope_nodes[:1] or nodes[:1]
     primary_segment_nodes = _segment_nodes_for_entities(graph, primary_scope_nodes)
     primary_scope_node_ids = {node["id"] for node in primary_scope_nodes}
     primary_segment_ids = {node["id"] for node in primary_segment_nodes}
@@ -389,8 +420,15 @@ def build_agent_context(
     new_segment_nodes = _segment_nodes_for_entities(graph, nodes)
     nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + new_segment_nodes))
     node_ids = {node["id"] for node in nodes}
-    analysis_node_ids = primary_scope_node_ids | primary_segment_ids
-    if not analysis_node_ids:
+    if answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "industry":
+        analysis_node_ids = _industry_business_node_ids(graph)
+    elif answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "unknown":
+        analysis_node_ids = set()
+    else:
+        analysis_node_ids = primary_scope_node_ids | primary_segment_ids
+    if not analysis_node_ids and not (
+        answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") in {"industry", "unknown"}
+    ):
         analysis_node_ids = node_ids
 
     value_role = _select_assessments(graph, VALUE_ROLE_ASSESSMENT_TYPES, analysis_node_ids)
@@ -452,20 +490,39 @@ def build_agent_context(
     domestic_substitution = _annotate_assessments(graph, domestic_substitution, scope_node_ids, scope_segment_ids)
     cooperation_value = _annotate_assessments(graph, cooperation_value, scope_node_ids, scope_segment_ids)
     risks = _annotate_assessments(graph, risks, scope_node_ids, scope_segment_ids)
-    business_value = calculate_business_value(
-        {
-            "value_role": value_role,
-            "profit_pool": profit_pool,
-            "control_points": control_points,
-            "market_opportunity": market_opportunity,
-            "entry_barriers": entry_barriers,
-            "domestic_substitution": domestic_substitution,
-            "cooperation_value": cooperation_value,
-            "risks": risks,
-        },
-        question_intent=answer_type or _classify_question(question),
-        target_scope="entry" if _is_entry_intent(question) else "general",
-    )
+    if answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "industry":
+        business_value = _build_industry_business_value(
+            graph,
+            {
+                "value_role": value_role,
+                "profit_pool": profit_pool,
+                "control_points": control_points,
+                "market_opportunity": market_opportunity,
+                "entry_barriers": entry_barriers,
+                "domestic_substitution": domestic_substitution,
+                "cooperation_value": cooperation_value,
+                "risks": risks,
+            },
+        )
+    elif answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "unknown":
+        business_value = _unknown_business_value()
+    else:
+        business_value = calculate_business_value(
+            {
+                "value_role": value_role,
+                "profit_pool": profit_pool,
+                "control_points": control_points,
+                "market_opportunity": market_opportunity,
+                "entry_barriers": entry_barriers,
+                "domestic_substitution": domestic_substitution,
+                "cooperation_value": cooperation_value,
+                "risks": risks,
+            },
+            question_intent=answer_type or _classify_question(question),
+            target_scope="entry" if _is_entry_intent(question) else "general",
+        )
+        if answer_type == ANSWER_TYPES["business_value"]:
+            business_value = _apply_business_scope_metadata(business_value, business_scope)
     visible_profit_pool = (
         profit_pool
         if answer_type in {ANSWER_TYPES["profit"], ANSWER_TYPES["business_value"]}
@@ -480,7 +537,15 @@ def build_agent_context(
         + _evidence_for_assessments(graph, assessments)
     )
 
-    nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + _nodes_for_assessments(graph, assessments)))
+    if answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "industry":
+        nodes = _sort_nodes_for_question(
+            focus_question,
+            _dedupe_by_id(_industry_business_nodes(graph) + nodes + _nodes_for_assessments(graph, assessments)),
+        )
+    elif answer_type == ANSWER_TYPES["business_value"] and business_scope.get("scope") == "unknown":
+        nodes = []
+    else:
+        nodes = _sort_nodes_for_question(focus_question, _dedupe_by_id(nodes + _nodes_for_assessments(graph, assessments)))
     entities = _expand_entities_from_relations(graph, nodes, relations)
     entities = _sort_nodes_for_question(focus_question, entities)
 
@@ -501,8 +566,255 @@ def build_agent_context(
         "cooperation_value": cooperation_value,
         "risks": risks,
         "business_value": business_value,
+        "business_value_scope": business_scope,
     }
     return _cap_context(context, answer_type or ANSWER_TYPES["position"])
+
+
+def _validated_intent_entity_ids(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+    entity_ids: List[str],
+) -> List[str]:
+    nodes_by_id = _node_map(graph)
+    focus_question = _focus_question_for_direct_match(question, [nodes_by_id[i] for i in entity_ids if i in nodes_by_id])
+    valid = []
+    for node_id in entity_ids:
+        node = nodes_by_id.get(node_id)
+        if not node:
+            continue
+        if node_id in _exact_question_node_ids(focus_question, [node]):
+            valid.append(node_id)
+    return _dedupe_values(valid)
+
+
+def _resolve_business_value_scope(
+    graph: Dict[str, List[Dict[str, Any]]],
+    question: str,
+    context_entity: Optional[Dict[str, Any]],
+    direct_scope_nodes: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    compact = re.sub(r"\s+", "", question)
+    if _is_industry_business_scope(question):
+        return {
+            "scope": "industry",
+            "target_nodes": _industry_business_nodes(graph),
+            "target_name": "AI 基建产业链",
+            "basis": "问题明确询问整个 AI 基建产业链或产业整体。",
+            "explicit": True,
+        }
+
+    target = direct_scope_nodes[0] if direct_scope_nodes else context_entity
+    if target:
+        scope = "segment" if _is_segment_scope_question(question, target) else "entity"
+        return {
+            "scope": scope,
+            "target_nodes": [target],
+            "target_id": target.get("id"),
+            "target_name": target.get("name"),
+            "basis": "问题中明确出现分析主体。" if direct_scope_nodes else "问题使用当前上下文主体。",
+            "explicit": bool(direct_scope_nodes),
+        }
+
+    if any(term in compact for term in PRONOUN_CONTEXT_TERMS) and not context_entity:
+        return {
+            "scope": "unknown",
+            "target_nodes": [],
+            "target_id": None,
+            "target_name": "未指定对象",
+            "basis": "问题使用指代词但没有可用上下文主体。",
+            "explicit": False,
+        }
+
+    return {
+        "scope": "unknown",
+        "target_nodes": [],
+        "target_id": None,
+        "target_name": "未指定对象",
+        "basis": "问题没有明确产业、环节或实体主体。",
+        "explicit": False,
+    }
+
+
+def _is_industry_business_scope(question: str) -> bool:
+    compact = re.sub(r"\s+", "", question)
+    return any(re.sub(r"\s+", "", term) in compact for term in INDUSTRY_BUSINESS_SCOPE_TERMS)
+
+
+def _is_segment_scope_question(question: str, target: Dict[str, Any]) -> bool:
+    compact = re.sub(r"\s+", "", question)
+    if not any(term in compact for term in SEGMENT_SCOPE_TERMS):
+        return False
+    return target.get("type") in {"IndustryNode", "IndustrySegment"}
+
+
+def _industry_business_nodes(graph: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    nodes = [
+        node for node in graph.get("nodes", [])
+        if node.get("type") in {"IndustryNode", "IndustrySegment"}
+        and node.get("node_l2")
+        and not node.get("node_l3")
+    ]
+    return _sort_nodes_for_question("AI 基建产业链", _dedupe_by_id(nodes))
+
+
+def _industry_business_node_ids(graph: Dict[str, List[Dict[str, Any]]]) -> Set[str]:
+    return {node["id"] for node in _industry_business_nodes(graph)}
+
+
+def _build_industry_business_value(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: Dict[str, List[Dict[str, Any]]],
+) -> Dict[str, Any]:
+    nodes_by_id = _node_map(graph)
+    industry_assessments = {
+        key: [_as_industry_segment_assessment(item, nodes_by_id) for item in items]
+        for key, items in assessments.items()
+    }
+    calculated = calculate_business_value(
+        industry_assessments,
+        question_intent=ANSWER_TYPES["business_value"],
+        target_scope="general",
+    )
+    if not calculated:
+        return {
+            "scope": "industry",
+            "target_id": None,
+            "target_name": "AI 基建产业链",
+            "score": None,
+            "grade": "待验证",
+            "confidence": "低",
+            "summary": "当前图谱缺少足够产业级 assessment，无法形成稳定产业级商业价值判断。",
+            "dimensions": {},
+            "core_dimensions": [],
+            "auxiliary_dimensions": [],
+            "strengths": [],
+            "risks": ["产业级 assessment 覆盖不足"],
+            "recommendation": "请补充更多二级产业环节的价值、利润池、控制点、市场空间、进入壁垒和风险 assessment。",
+            "inherited_from": [],
+            "representative_segments": [],
+            "evidence_ids": [],
+            "assessment_count": 0,
+            "evidence_count": 0,
+            "limitations": "产业级分析不会默认选取单一节点代表全产业链。",
+        }
+
+    representative_segments = _representative_business_segments(graph, industry_assessments)
+    calculated.update(
+        {
+            "scope": "industry",
+            "target_id": None,
+            "target_name": "AI 基建产业链",
+            "summary": _industry_business_summary(calculated, representative_segments),
+            "recommendation": (
+                "AI 基建产业链具备多环节布局价值，但不同二级环节在利润池、控制点、进入壁垒和风险上差异明显，"
+                "应按自身资源选择细分切入点。"
+            ),
+            "inherited_from": [],
+            "representative_segments": representative_segments,
+            "limitations": (
+                "产业级结论基于多个二级产业环节的 assessments 汇总，不代表单一节点、企业或产品的财务估值；"
+                "当前图谱仍可能存在部分环节 assessment 覆盖不足。"
+            ),
+        }
+    )
+    return calculated
+
+
+def _as_industry_segment_assessment(item: Dict[str, Any], nodes_by_id: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    copied = dict(item)
+    target_id = copied.get("target_entity_id")
+    copied["scope"] = "segment"
+    copied["inherited_from"] = target_id
+    copied["inherited_from_name"] = nodes_by_id.get(target_id, {}).get("name") or target_id
+    return copied
+
+
+def _representative_business_segments(
+    graph: Dict[str, List[Dict[str, Any]]],
+    assessments: Dict[str, List[Dict[str, Any]]],
+) -> List[Dict[str, Any]]:
+    nodes_by_id = _node_map(graph)
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for items in assessments.values():
+        for item in items:
+            grouped.setdefault(item.get("target_entity_id", ""), []).append(item)
+
+    representatives = []
+    for target_id, items in grouped.items():
+        node = nodes_by_id.get(target_id, {})
+        scores = [_normalize_assessment_score(item) for item in items]
+        supported = [score for score in scores if score is not None]
+        representatives.append(
+            {
+                "id": target_id,
+                "name": node.get("name") or target_id,
+                "assessment_count": len(items),
+                "average_score": round(sum(supported) / len(supported)) if supported else None,
+                "assessment_types": _dedupe_values(item.get("type") or item.get("assessment_type") for item in items),
+            }
+        )
+    return sorted(
+        representatives,
+        key=lambda item: (item["average_score"] is not None, item["average_score"] or 0, item["assessment_count"]),
+        reverse=True,
+    )[:8]
+
+
+def _industry_business_summary(
+    business_value: Dict[str, Any],
+    representative_segments: List[Dict[str, Any]],
+) -> str:
+    names = "、".join(item["name"] for item in representative_segments[:5])
+    grade = business_value.get("grade")
+    score = business_value.get("score")
+    score_text = f"综合评分约 {score}，等级 {grade}" if score is not None else f"综合等级 {grade}"
+    return (
+        f"AI 基建产业链{score_text}；该结论综合多个二级产业环节的 assessments，"
+        f"代表性环节包括：{names or '当前图谱覆盖有限'}。"
+    )
+
+
+def _unknown_business_value() -> Dict[str, Any]:
+    return {
+        "scope": "unknown",
+        "target_id": None,
+        "target_name": "未指定对象",
+        "score": None,
+        "grade": "待明确",
+        "confidence": "低",
+        "summary": "问题未指定企业、产品、技术、产业环节或产业整体，未自动选择搜索结果节点。",
+        "dimensions": {},
+        "core_dimensions": [],
+        "auxiliary_dimensions": [],
+        "strengths": [],
+        "risks": [],
+        "recommendation": "请指定分析对象，例如某个企业、产品、技术、细分环节，或明确询问整个 AI 基建产业链。",
+        "scope_assumption": "unknown",
+        "inherited_from": [],
+        "representative_segments": [],
+        "evidence_ids": [],
+        "assessment_count": 0,
+        "evidence_count": 0,
+        "limitations": "未静默使用检索排序第一的节点作为商业价值分析主体。",
+    }
+
+
+def _apply_business_scope_metadata(
+    business_value: Optional[Dict[str, Any]],
+    scope: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    if not business_value:
+        return business_value
+    resolved_scope = scope.get("scope")
+    if resolved_scope in {"entity", "segment"}:
+        business_value = dict(business_value)
+        business_value["scope"] = resolved_scope
+        business_value["target_id"] = scope.get("target_id")
+        business_value["target_name"] = scope.get("target_name")
+        if resolved_scope == "segment":
+            business_value["summary"] = business_value.get("summary", "").replace("来源为节点直接评估", "来源为产业环节评估")
+    return business_value
 
 
 def deepseek_agent_answer(graph: Dict[str, List[Dict[str, Any]]], question: str) -> Dict[str, Any]:
@@ -1634,18 +1946,27 @@ def _build_business_value_answer(
     business_value: Optional[Dict[str, Any]],
 ) -> str:
     primary = nodes[0] if nodes else {}
-    primary_name = primary.get("name") or "该节点"
+    primary_name = business_value.get("target_name") if business_value else primary.get("name")
+    primary_name = primary_name or "该节点"
     if not business_value:
         return (
             f"当前图谱暂时无法对{primary_name}形成商业价值评分：缺少可用的价值作用、利润池、控制点、市场空间、"
             "进入壁垒、合作价值、国产替代机会或风险 assessment，不能默认给出高价值结论。"
         )
+    if business_value.get("scope") == "unknown":
+        return (
+            "当前问题没有明确商业价值分析对象，系统没有自动使用检索排序第一的节点代替回答。"
+            f"{business_value.get('recommendation')}"
+        )
 
-    source_text = (
-        f"该判断来自产业环节继承评估（{', '.join(business_value.get('inherited_from', []))}），"
-        if business_value.get("scope") == "segment"
-        else "该判断包含节点直接评估，"
-    )
+    if business_value.get("scope") == "industry":
+        segments = "、".join(item.get("name", "") for item in business_value.get("representative_segments", [])[:5])
+        source_text = f"该判断来自产业级多环节汇总（代表性环节：{segments or '当前图谱覆盖有限'}），"
+    elif business_value.get("scope") == "segment":
+        inherited = "、".join(business_value.get("inherited_from", []))
+        source_text = f"该判断来自产业环节评估{f'（{inherited}）' if inherited else ''}，"
+    else:
+        source_text = "该判断包含节点直接评估，"
     strengths = "、".join(business_value.get("strengths", [])[:3]) or "现有优势维度有限"
     risks_text = "、".join(business_value.get("risks", [])[:2]) or "当前未匹配到突出的风险项"
     relation_text = "；".join(
@@ -1653,8 +1974,13 @@ def _build_business_value_answer(
         for relation in relations[:2]
         if relation.get("summary") or relation.get("description")
     )
+    score_text = (
+        f"评分 {business_value.get('score')}"
+        if business_value.get("score") is not None
+        else "评分待补充"
+    )
     parts = [
-        f"综合来看，{primary_name}商业价值等级为 {business_value.get('grade')}，评分 {business_value.get('score')}，置信度为{business_value.get('confidence')}。",
+        f"综合来看，{primary_name}商业价值等级为 {business_value.get('grade')}，{score_text}，置信度为{business_value.get('confidence')}。",
         f"{source_text}主要价值来源包括：{strengths}。",
     ]
     if value_role:

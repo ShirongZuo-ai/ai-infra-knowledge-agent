@@ -167,7 +167,7 @@ export interface BusinessValueDimension {
 }
 
 export interface BusinessValuePayload {
-  score: number;
+  score: number | null;
   grade: string;
   confidence: string;
   summary: string;

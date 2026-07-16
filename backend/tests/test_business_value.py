@@ -194,6 +194,72 @@ class BusinessValueTest(unittest.TestCase):
         )
         self.assertFalse(any("gpu" in item["target_entity_id"] and "server" not in item["target_entity_id"] for item in result["profit_pool"]))
 
+    def test_industry_business_value_uses_industry_scope(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(
+            graph,
+            "AI 基建产业链的商业价值如何？",
+            intent={"intent": "商业价值", "entity_ids": ["node_l2_liquid_system"], "pair_ids": []},
+        )
+        business_value = result["business_value"]
+
+        self.assertEqual(business_value["scope"], "industry")
+        self.assertEqual(business_value["target_name"], "AI 基建产业链")
+        self.assertGreaterEqual(business_value["assessment_count"], 1)
+        self.assertNotIn("综合来看，液冷系统", result["answer"])
+        self.assertIn("AI 基建产业链", result["answer"])
+
+    def test_entity_business_value_uses_explicit_entity_scope(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(graph, "液冷系统的商业价值如何？")
+        business_value = result["business_value"]
+
+        self.assertEqual(result["entities"][0]["name"], "液冷系统")
+        self.assertEqual(business_value["scope"], "entity")
+        self.assertEqual(business_value["target_name"], "液冷系统")
+
+    def test_segment_business_value_uses_explicit_segment_scope(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(graph, "AI 服务器环节的商业价值如何？")
+        business_value = result["business_value"]
+
+        self.assertEqual(result["entities"][0]["name"], "AI服务器")
+        self.assertEqual(business_value["scope"], "segment")
+        self.assertEqual(business_value["target_name"], "AI服务器")
+        self.assertIn("产业环节评估", result["answer"])
+
+    def test_context_pronoun_business_value_uses_context_entity(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(graph, "关于液冷系统：它的商业价值如何？")
+        business_value = result["business_value"]
+
+        self.assertEqual(result["entities"][0]["name"], "液冷系统")
+        self.assertEqual(business_value["scope"], "entity")
+        self.assertEqual(business_value["target_name"], "液冷系统")
+
+    def test_ambiguous_business_value_does_not_use_search_first_node(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(graph, "商业价值如何？")
+        business_value = result["business_value"]
+
+        self.assertEqual(result["entities"], [])
+        self.assertEqual(business_value["scope"], "unknown")
+        self.assertEqual(business_value["target_name"], "未指定对象")
+        self.assertIsNone(business_value["score"])
+        self.assertIn("没有明确商业价值分析对象", result["answer"])
+
+    def test_bad_llm_link_is_ignored_when_not_explicit_in_question(self) -> None:
+        graph = load_graph()
+        result = rule_agent_answer(
+            graph,
+            "AI 基建产业链的商业价值如何？",
+            intent={"intent": "商业价值", "entity_ids": ["tech_zero_trust_security"], "pair_ids": []},
+        )
+
+        self.assertEqual(result["business_value"]["scope"], "industry")
+        self.assertEqual(result["business_value"]["target_name"], "AI 基建产业链")
+        self.assertNotEqual(result["entities"][0]["id"], "tech_zero_trust_security")
+
 
 if __name__ == "__main__":
     unittest.main()
